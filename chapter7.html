@@ -31,10 +31,12 @@ footer{text-align:center;padding:20px;color:#7d7663;font-size:13px}
 .head{text-align:center;padding-top:14px}
 #musicBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:#101820;color:#e8e2cf;border:1px solid #c9a227;border-radius:24px;padding:10px 16px;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5);font-family:Georgia,serif}
 
-html{background:#07090d}
-body{background-color:#07090d;background-image:linear-gradient(rgba(7,9,13,.66),rgba(7,9,13,.74)),url('archimedes-bg.jpg');background-size:cover;background-position:center 15%;background-repeat:no-repeat;background-attachment:fixed;min-height:100vh}
+.bgfix{position:fixed;inset:0;z-index:0;overflow:hidden;background:#07090d}
+.bgfix img{width:100%;height:100%;object-fit:cover;object-position:center 15%;opacity:.68;display:block}
+.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,9,13,.38),rgba(7,9,13,.55))}
+main,footer{position:relative;z-index:1}
 </style></head>
-<body><nav class="toolbar"><a class="brand" href="index.html">GARDEN OF WORLDS</a>
+<body><div class="bgfix"><img src="archimedes-bg.jpg" alt=""></div><nav class="toolbar"><a class="brand" href="index.html">GARDEN OF WORLDS</a>
 <div class="tools"><a href="index.html">Novel Home</a><a href="characters.html">Characters</a><a href="sigils.html">Sigils</a><a href="map.html">Map</a></div></nav>
 <main><h1>Chapter 7 — The River Job</h1>
 <p>The rain had been falling on Isabela for three days, and by the fourth morning it had opinions.</p>
