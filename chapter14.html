@@ -7,6 +7,8 @@ body{margin:0;background:#07090d;color:#e8e4d8;font-family:Georgia,'Times New Ro
 .toolbar .tools{display:flex;gap:6px 14px;flex-wrap:wrap}
 .toolbar .tools a{color:#e8e4d8;text-decoration:none;font-size:14px;letter-spacing:1px}
 .toolbar .tools a:hover{color:#c9a227}
+#musicBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:rgba(10,13,18,.82);color:#b9b2a0;border:1px solid #2c3a2e;border-radius:999px;padding:7px 13px;font-family:Georgia,serif;font-size:12px;letter-spacing:1px;cursor:pointer}
+#musicBtn:hover{color:#c9a227;border-color:#c9a227}
 .chapmenu{position:relative}
 .chapmenu summary{cursor:pointer;list-style:none;color:#e8e4d8;font-size:14px;letter-spacing:1px}
 .chapmenu summary::-webkit-details-marker{display:none}
@@ -126,4 +128,12 @@ main,footer{position:relative;z-index:1}
 <p>"Tomorrow," Atom said, "I'll need the council at dawn. And every tamer in Alaya. And Kiko's goats, and Rosa's stores, and about forty people who think I'm mad."</p>
 <p>"They've thought that before," Alex said. "It hasn't slowed you yet. Stations, boy."</p>
 <p><em>Stations,</em> said Greed, out of the dark at Atom's side, where he had been standing so still and so large that the dusk had simply included him — and if the word was new in his mouth, and borrowed, and entirely his own, none of the three of them remarked on it, because the night was full, and tomorrow was going to be fuller.</p>
-<hr /><div class="nav"><a href="chapter13.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter15.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer></body></html>
+<hr /><div class="nav"><a href="chapter13.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter15.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="musicBtn" onclick="toggleMusic()">&#127925; Music: Off</button>
+<audio id="bgm" loop preload="none" src="music.mp3"></audio>
+<script>
+var bgm=document.getElementById('bgm'),mBtn=document.getElementById('musicBtn');
+function setBtn(){mBtn.innerHTML=bgm.paused?'&#127925; Music: Off':'&#127925; Music: On';}
+function toggleMusic(){if(bgm.paused){bgm.play();localStorage.setItem('gowmusic','on');}else{bgm.pause();localStorage.setItem('gowmusic','off');}setBtn();}
+if(localStorage.getItem('gowmusic')==='on'){var p=bgm.play();if(p){p.then(setBtn).catch(function(){});}}
+bgm.addEventListener('play',setBtn);bgm.addEventListener('pause',setBtn);
+</script></body></html>
