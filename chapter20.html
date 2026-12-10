@@ -47,15 +47,108 @@ footer{text-align:center;padding:20px;color:#7d7663;font-size:13px}
 .tagline{color:#b9b2a0;font-size:15px;line-height:1.7;text-align:center;max-width:520px;margin:10px auto 26px}
 .credit{text-align:center;color:#7d7663;letter-spacing:1px;font-size:14px}
 .head{text-align:center;padding-top:14px}
+/* === Reader themes, settings & accessibility (persisted via localStorage 'gowReader') === */
+:root{--bg:#07090d;--surface:#0a0d12;--card:#0d120c;--mainbg:rgba(6,8,11,.84);--text:#e8e4d8;--body:#ddd7c6;--muted:#b9b2a0;--faint:#a79d84;--border:#2c3a2e;--accent:#c9a227;--accent-text:#0a0d12;--ov1:rgba(7,9,13,.45);--ov2:rgba(7,9,13,.62);--fs:17px;--lh:1.85;--read-font:Georgia,'Times New Roman',serif}
+html[data-theme="dark"]{--bg:#000000;--surface:#060606;--card:#0a0a0a;--mainbg:rgba(0,0,0,.92);--ov1:rgba(0,0,0,.55);--ov2:rgba(0,0,0,.78)}
+html[data-theme="light"]{--bg:#f4efe3;--surface:#ece4cf;--card:#faf6ec;--mainbg:rgba(250,246,236,.95);--text:#2a2519;--body:#3a3320;--muted:#5d5646;--faint:#5d5646;--border:#c6ba9c;--accent:#8a6d1c;--accent-text:#fff8e7;--ov1:rgba(244,239,227,.50);--ov2:rgba(244,239,227,.74)}
+html[data-font="sans"]{--read-font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+body{background:var(--bg);color:var(--text)}
+.toolbar{background:var(--surface);border-bottom-color:var(--border)}
+.toolbar .brand{color:var(--accent)}
+.toolbar .tools a{color:var(--text)}
+.toolbar .tools a:hover,.chapmenu summary:hover{color:var(--accent)}
+.toolbar .tools a.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.chapmenu summary{color:var(--text)}
+.chapmenu summary.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.chapmenu .drop{background:var(--card);border-color:var(--border)}
+.chapmenu .drop a{border-bottom-color:var(--border)}
+.chapmenu .drop a span{color:var(--faint)}
+.chapmenu .drop .acthead{color:var(--accent);background:var(--surface);border-bottom-color:var(--border)}
+main{background:var(--mainbg)}
+h1{color:var(--accent)}
+h3{color:var(--accent)}
+p,li{color:var(--body);font-size:var(--fs);line-height:var(--lh);font-family:var(--read-font)}
+a{color:var(--accent)}
+hr{border-top-color:var(--border)}
+th,td{border-color:var(--border)}
+th{color:var(--accent)}
+blockquote{border-left-color:var(--accent);color:var(--muted)}
+.card{background:var(--card);border-color:var(--border)}
+.card .num{color:var(--faint)}
+.card .title{color:var(--text)}
+.card .sub{color:var(--muted)}
+a.card:hover{border-color:var(--accent)}
+.nav{border-top-color:var(--border)}
+.topnav{border-bottom-color:var(--border)}
+footer{color:var(--faint)}
+.tagline{color:var(--muted)}
+.credit{color:var(--faint)}
+.kicker{color:var(--accent)}
+.grouphead{color:var(--accent)}
+.continuebtn{background:var(--accent);color:var(--accent-text)}
+.continuebtn:hover{background:var(--accent);filter:brightness(1.12)}
+#progressBar{background:var(--accent)}
+#musicBtn{position:static;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:9px 13px;min-height:44px;font-size:12px}
+#musicBtn:hover{color:var(--accent);border-color:var(--accent)}
+.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--accent);color:var(--accent-text);padding:12px 18px;font-size:15px;text-decoration:none}
+.skip:focus{left:10px;top:10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.menubtn{display:none;background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-family:Georgia,serif;font-size:15px;letter-spacing:1px;cursor:pointer;min-height:44px}
+.menubtn:hover{color:var(--accent);border-color:var(--accent)}
+.rdrop{min-width:300px;padding:14px}
+.rdrop .rrow{margin-bottom:12px}
+.rdrop .rrow:last-child{margin-bottom:2px}
+.rdrop .rlabel{display:block;font-size:11px;letter-spacing:2px;color:var(--faint);margin-bottom:6px}
+.rdrop .rbtns{display:flex;gap:6px;flex-wrap:wrap}
+.rbtn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:Georgia,serif;font-size:13.5px;cursor:pointer;min-height:44px}
+.rbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.chapsearch{width:calc(100% - 24px);margin:10px 12px;padding:11px 12px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;font-family:Georgia,serif;font-size:15px;box-sizing:border-box}
+.searchwrap{margin:20px 0 6px}
+.searchwrap label{display:block;font-size:11px;letter-spacing:3px;color:var(--accent);margin-bottom:8px}
+.searchwrap input{width:100%;box-sizing:border-box;padding:13px 14px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;font-family:Georgia,serif;font-size:16px}
+.chapmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 10px;color:var(--muted);font-size:13.5px}
+.bmbtn{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:9px 15px;font-family:Georgia,serif;font-size:13.5px;cursor:pointer;min-height:44px}
+.bmbtn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+#toTop{position:fixed;left:14px;bottom:14px;z-index:50;width:48px;height:48px;border-radius:50%;background:var(--surface);color:var(--muted);border:1px solid var(--border);font-size:19px;cursor:pointer;display:none}
+#toTop:hover{color:var(--accent);border-color:var(--accent)}
+.actprog{font-size:12.5px;color:var(--faint);letter-spacing:1px;margin:-6px 0 16px}
+.actprog .bar{height:5px;background:var(--surface);border:1px solid var(--border);border-radius:3px;margin-top:5px;overflow:hidden}
+.actprog .bar i{display:block;height:100%;background:var(--accent)}
+.spotlight{position:relative;z-index:2;clear:both;border:1px solid var(--accent);background:var(--card);padding:22px;margin:30px 0 12px;text-align:center}
+.spotlight img{width:100%;max-width:340px;height:auto;display:block;margin:0 auto 14px;border:1px solid var(--border)}
+.spotlight .sname{font-size:24px;letter-spacing:3px;color:var(--text)}
+.spotlight .stitle{color:var(--accent);letter-spacing:2px;font-size:13px;margin-top:4px}
+.spotlight p{font-size:15.5px}
+.spotlight .quote{font-style:italic;color:var(--muted)}
+.bmremove{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:6px 11px;cursor:pointer;font-family:Georgia,serif;min-height:40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (max-width:760px){
+.menubtn{display:inline-block}
+.toolbar .tools{display:none;width:100%;flex-direction:column;align-items:stretch;gap:2px}
+.toolbar .tools.open{display:flex}
+.toolbar .tools>a{min-height:44px;display:flex;align-items:center;padding:10px 7px}
+.toolbar .tools .chapmenu summary{min-height:44px;display:flex;align-items:center}
+.chapmenu .drop{position:static;max-height:55vh;box-shadow:none;width:auto;min-width:0}
+.rdrop{min-width:0}
+#musicBtn{align-self:flex-start}
+}
 
-.bgfix{position:fixed;inset:0;z-index:0;overflow:hidden;background:#07090d}
+.bgfix{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
 .bgfix img{width:100%;height:100%;object-fit:cover;object-position:center 15%;opacity:.45;display:block}
-.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,9,13,.45),rgba(7,9,13,.62))}
+.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ov1),var(--ov2))}
 main,footer{position:relative;z-index:1}
-</style></head>
-<body><div class="bgfix"><img src="archimedes-bg.jpg" alt=""></div><nav class="toolbar"><a class="brand" href="index.html">GARDEN OF WORLDS</a>
-<div class="tools"><details class="chapmenu"><summary>Chapters &#9662;</summary><div class="drop"><div class="acthead">ACT I — THE UNCHOSEN</div><a href="chapter1.html">The Gardener and the Unchosen<span>CHAPTER 1</span></a><a href="chapter2.html">The Greediest Bear<span>CHAPTER 2</span></a><a href="chapter3.html">The Ordinary Tamer<span>CHAPTER 3</span></a><a href="chapter4.html">The First Test<span>CHAPTER 4</span></a><a href="chapter5.html">The Permit<span>CHAPTER 5</span></a><a href="chapter6.html">Small Jobs<span>CHAPTER 6</span></a><a href="chapter7.html">The River Job<span>CHAPTER 7</span></a><a href="chapter8.html">What the Mountain Keeps<span>CHAPTER 8</span></a><a href="chapter9.html">Forty Silver<span>CHAPTER 9</span></a><a href="chapter10.html">The Long Road<span>CHAPTER 10</span></a><a href="chapter11.html">The Winter Sum<span>CHAPTER 11</span></a><a href="chapter12.html">Three Years<span>CHAPTER 12</span></a><a href="chapter13.html">The Grown Pair<span>CHAPTER 13</span></a><a href="chapter14.html">The Grey Sow<span>CHAPTER 14</span></a><a href="chapter15.html">Stations<span>CHAPTER 15</span></a><div class="acthead">ACT II — THE GUILD</div><a href="chapter16.html">The River Season<span>CHAPTER 16</span></a><a href="chapter17.html">What the Water Gives<span>CHAPTER 17</span></a><a href="chapter18.html">Stations at the Ford<span>CHAPTER 18</span></a><a href="chapter19.html">Pedigree Weather<span>CHAPTER 19</span></a><a href="chapter20.html">The Door, Offered<span>CHAPTER 20</span></a><a href="chapter21.html">The Wallow Rota<span>CHAPTER 21</span></a><a href="chapter22.html">Luke's Winter<span>CHAPTER 22</span></a><a href="chapter23.html">The High Pass<span>CHAPTER 23</span></a><a href="chapter24.html">The Boy the Fee Ate<span>CHAPTER 24</span></a><a href="chapter25.html">What Corin Offered<span>CHAPTER 25</span></a><a href="chapter26.html">The Sum, Again<span>CHAPTER 26</span></a><a href="chapter27.html">The Salt Shore<span>CHAPTER 27</span></a><a href="chapter28.html">The Tiger in the Salt<span>CHAPTER 28</span></a><a href="chapter29.html">The River Plains<span>CHAPTER 29</span></a><a href="chapter30.html">The Bull of the Plains<span>CHAPTER 30</span></a><a href="chapter31.html">The Coast Road<span>CHAPTER 31</span></a><a href="chapter32.html">The Bird in the Storm<span>CHAPTER 32</span></a><a href="chapter33.html">The Crossing<span>CHAPTER 33</span></a><a href="chapter34.html">The Gorilla Chooses<span>CHAPTER 34</span></a><a href="chapter35.html">The Wild South<span>CHAPTER 35</span></a><a href="chapter36.html">The Mantis in the Deep Green<span>CHAPTER 36</span></a><a href="chapter37.html">The Long Road Home<span>CHAPTER 37</span></a><a href="chapter38.html">URSUS<span>CHAPTER 38</span></a><a href="chapter39.html">The Job Nobody Priced<span>CHAPTER 39</span></a><a href="chapter40.html">Stations, Again<span>CHAPTER 40</span></a></div></details><a href="index.html">Novel Home</a><a href="characters.html">Characters</a><a href="sigils.html">Sigils</a><a href="map.html">Map</a></div></nav><div id="progressBar"></div>
-<main><div class="kicker">ACT II · THE GUILD</div><h1>Chapter 20 — The Door, Offered</h1><div class="topnav"><a href="chapter19.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter21.html">Next chapter →</a></div>
+</style><script>(function(){try{var s=JSON.parse(localStorage.getItem('gowReader')||'{}');var d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.font)d.setAttribute('data-font',s.font);if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh',s.lh);}catch(e){}})();</script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="bgfix" aria-hidden="true"><img src="archimedes-bg.jpg" alt=""></div>
+<header><nav class="toolbar" aria-label="Main"><a class="brand" href="index.html">GARDEN OF WORLDS</a>
+<button id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="mainMenu">&#9776; Menu</button>
+<div class="tools" id="mainMenu"><a href="index.html">Home</a><details class="chapmenu"><summary class="active" aria-current="page" aria-label="Open the chapter list">Chapters &#9662;</summary><div class="drop"><input class="chapsearch" type="search" placeholder="Jump to a chapter…" aria-label="Search chapters by number or title"><div class="acthead">ACT I — THE UNCHOSEN</div><a href="chapter1.html">The Gardener and the Unchosen<span>CHAPTER 1</span></a><a href="chapter2.html">The Greediest Bear<span>CHAPTER 2</span></a><a href="chapter3.html">The Ordinary Tamer<span>CHAPTER 3</span></a><a href="chapter4.html">The First Test<span>CHAPTER 4</span></a><a href="chapter5.html">The Permit<span>CHAPTER 5</span></a><a href="chapter6.html">Small Jobs<span>CHAPTER 6</span></a><a href="chapter7.html">The River Job<span>CHAPTER 7</span></a><a href="chapter8.html">What the Mountain Keeps<span>CHAPTER 8</span></a><a href="chapter9.html">Forty Silver<span>CHAPTER 9</span></a><a href="chapter10.html">The Long Road<span>CHAPTER 10</span></a><a href="chapter11.html">The Winter Sum<span>CHAPTER 11</span></a><a href="chapter12.html">Three Years<span>CHAPTER 12</span></a><a href="chapter13.html">The Grown Pair<span>CHAPTER 13</span></a><a href="chapter14.html">The Grey Sow<span>CHAPTER 14</span></a><a href="chapter15.html">Stations<span>CHAPTER 15</span></a><div class="acthead">ACT II — THE GUILD</div><a href="chapter16.html">The River Season<span>CHAPTER 16</span></a><a href="chapter17.html">What the Water Gives<span>CHAPTER 17</span></a><a href="chapter18.html">Stations at the Ford<span>CHAPTER 18</span></a><a href="chapter19.html">Pedigree Weather<span>CHAPTER 19</span></a><a href="chapter20.html">The Door, Offered<span>CHAPTER 20</span></a><a href="chapter21.html">The Wallow Rota<span>CHAPTER 21</span></a><a href="chapter22.html">Luke's Winter<span>CHAPTER 22</span></a><a href="chapter23.html">The High Pass<span>CHAPTER 23</span></a><a href="chapter24.html">The Boy the Fee Ate<span>CHAPTER 24</span></a><a href="chapter25.html">What Corin Offered<span>CHAPTER 25</span></a><a href="chapter26.html">The Sum, Again<span>CHAPTER 26</span></a><a href="chapter27.html">The Salt Shore<span>CHAPTER 27</span></a><a href="chapter28.html">The Tiger in the Salt<span>CHAPTER 28</span></a><a href="chapter29.html">The River Plains<span>CHAPTER 29</span></a><a href="chapter30.html">The Bull of the Plains<span>CHAPTER 30</span></a><a href="chapter31.html">The Coast Road<span>CHAPTER 31</span></a><a href="chapter32.html">The Bird in the Storm<span>CHAPTER 32</span></a><a href="chapter33.html">The Crossing<span>CHAPTER 33</span></a><a href="chapter34.html">The Gorilla Chooses<span>CHAPTER 34</span></a><a href="chapter35.html">The Wild South<span>CHAPTER 35</span></a><a href="chapter36.html">The Mantis in the Deep Green<span>CHAPTER 36</span></a><a href="chapter37.html">The Long Road Home<span>CHAPTER 37</span></a><a href="chapter38.html">URSUS<span>CHAPTER 38</span></a><a href="chapter39.html">The Job Nobody Priced<span>CHAPTER 39</span></a><a href="chapter40.html">Stations, Again<span>CHAPTER 40</span></a><div class="acthead">ACT III — THE EMPIRE</div><a href="chapter41.html">The Weight of the Register<span>CHAPTER 41</span></a><a href="chapter42.html">Work That Isn't Seen<span>CHAPTER 42</span></a><a href="chapter43.html">The Kind Prince<span>CHAPTER 43</span></a><a href="chapter44.html">The Paper War<span>CHAPTER 44</span></a><a href="chapter45.html">The Worst of the Brothers<span>CHAPTER 45</span></a><a href="chapter46.html">The Survey<span>CHAPTER 46</span></a><a href="chapter47.html">The Charter Duel<span>CHAPTER 47</span></a><a href="chapter48.html">The Warning<span>CHAPTER 48</span></a><a href="chapter49.html">The Shield<span>CHAPTER 49</span></a><a href="chapter50.html">The Captain's Measure<span>CHAPTER 50</span></a><a href="chapter51.html">Rain Over Lamina<span>CHAPTER 51</span></a><a href="chapter52.html">The Silk Court<span>CHAPTER 52</span></a><a href="chapter53.html">The File<span>CHAPTER 53</span></a><a href="chapter54.html">The Appointment<span>CHAPTER 54</span></a><a href="chapter55.html">The Eve of the Banner<span>CHAPTER 55</span></a><a href="chapter56.html">The First Banner<span>CHAPTER 56</span></a><a href="chapter57.html">The Hills' Case<span>CHAPTER 57</span></a><a href="chapter58.html">The Salt Queen Rises<span>CHAPTER 58</span></a><a href="chapter59.html">The King at Sea<span>CHAPTER 59</span></a><a href="chapter60.html">The Tree Line Closes<span>CHAPTER 60</span></a><a href="chapter61.html">The Loyal Declarations<span>CHAPTER 61</span></a><a href="chapter62.html">The Guilds Choose<span>CHAPTER 62</span></a><a href="chapter63.html">First Blood<span>CHAPTER 63</span></a><a href="chapter64.html">The Divided Map<span>CHAPTER 64</span></a><a href="chapter65.html">The March East<span>CHAPTER 65</span></a><a href="chapter66.html">The East Opens<span>CHAPTER 66</span></a><a href="chapter67.html">The Hills Refuse<span>CHAPTER 67</span></a><a href="chapter68.html">The Emperor's Hand<span>CHAPTER 68</span></a><a href="chapter69.html">The Salt War<span>CHAPTER 69</span></a><a href="chapter70.html">The Dike Battle<span>CHAPTER 70</span></a><a href="chapter71.html">The Road Home<span>CHAPTER 71</span></a><a href="chapter72.html">The Long Sail<span>CHAPTER 72</span></a><a href="chapter73.html">The Deep Green War<span>CHAPTER 73</span></a><a href="chapter74.html">Graciano's Day<span>CHAPTER 74</span></a><a href="chapter75.html">The Plains<span>CHAPTER 75</span></a><div class="acthead">ACT IV — THE CONTINENT</div><a href="chapter76.html">The Counting<span>CHAPTER 76</span></a><a href="chapter77.html">The Empty Chairs<span>CHAPTER 77</span></a><a href="chapter78.html">Sebu's Terms<span>CHAPTER 78</span></a><a href="chapter79.html">The Hills' Duke<span>CHAPTER 79</span></a><a href="chapter80.html">Salt and Grain<span>CHAPTER 80</span></a><a href="chapter81.html">The Healers' Reckoning<span>CHAPTER 81</span></a><a href="chapter82.html">The Correction at Work<span>CHAPTER 82</span></a><a href="chapter83.html">The Steered Contract<span>CHAPTER 83</span></a><a href="chapter84.html">The Companies<span>CHAPTER 84</span></a><a href="chapter85.html">The Asking<span>CHAPTER 85</span></a><a href="chapter86.html">The Warden's Book<span>CHAPTER 86</span></a><a href="chapter87.html">The Night Thunder<span>CHAPTER 87</span></a><a href="chapter88.html">The Grandfather's Circuit<span>CHAPTER 88</span></a><a href="chapter89.html">The Pearl of the Pans<span>CHAPTER 89</span></a><a href="chapter90.html">The Hungry Year<span>CHAPTER 90</span></a><a href="chapter91.html">The Green Sacrifice<span>CHAPTER 91</span></a><a href="chapter92.html">The Harbour Mother<span>CHAPTER 92</span></a><a href="chapter93.html">The Lake That Breathes<span>CHAPTER 93</span></a><a href="chapter94.html">The Strait's Weather<span>CHAPTER 94</span></a><a href="chapter95.html">The Storm's Eye<span>CHAPTER 95</span></a><a href="chapter96.html">The Sweet Spring<span>CHAPTER 96</span></a><a href="chapter97.html">The Landlord's Rent<span>CHAPTER 97</span></a><a href="chapter98.html">The Forest's Terms<span>CHAPTER 98</span></a><a href="chapter99.html">The Light Out of Season<span>CHAPTER 99</span></a><a href="chapter100.html">The Roost Restored<span>CHAPTER 100</span></a><a href="chapter101.html">The Mountain Walks<span>CHAPTER 101</span></a><a href="chapter102.html">The Road Moved<span>CHAPTER 102</span></a><a href="chapter103.html">The Stirring at the Heart<span>CHAPTER 103</span></a><a href="chapter104.html">The Road to the Moon Lake<span>CHAPTER 104</span></a><a href="chapter105.html">The First Keeper<span>CHAPTER 105</span></a><a href="chapter106.html">The Testing<span>CHAPTER 106</span></a><a href="chapter107.html">The Understanding<span>CHAPTER 107</span></a><a href="chapter108.html">The Submission<span>CHAPTER 108</span></a><a href="chapter109.html">The Acknowledgement<span>CHAPTER 109</span></a><a href="chapter110.html">The Quiet Continent<span>CHAPTER 110</span></a></div></details><a href="characters.html">Characters</a><a href="sigils.html">Sigils</a><a href="map.html">Map</a><a href="index.html#bookmarks">Bookmarks</a><details class="chapmenu readerset"><summary aria-label="Reader settings">Reader &#9881;</summary><div class="drop rdrop" role="group" aria-label="Reader settings">
+<div class="rrow"><span class="rlabel">THEME</span><div class="rbtns"><button class="rbtn" data-theme-set="dim" aria-pressed="false">Dim</button><button class="rbtn" data-theme-set="dark" aria-pressed="false">Dark</button><button class="rbtn" data-theme-set="light" aria-pressed="false">Light</button></div></div>
+<div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
+<div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
+<div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
+</div></details></div></nav><div id="progressBar"></div></header>
+<main id="content"><div class="kicker">ACT II · THE GUILD</div><h1>Chapter 20 — The Door, Offered</h1><div class="topnav"><a href="chapter19.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter21.html">Next chapter →</a></div><div class="chapmeta"><span>&#9201; ~32 min read</span><button class="bmbtn" data-bm="20" data-title="The Door, Offered" data-url="chapter20.html" aria-pressed="false">&#128278; Bookmark this chapter</button></div>
 <p>The offer came up the mountain on a market morning, and Atom saw its boots before he saw anything else.</p>
 <p>He was on his knees behind Rosa's counter at the time, shoulder-deep in the low cupboard, trying to persuade a sack of dried river-reed to live where Rosa said it lived, and the boots came in through the shop door the way bad weather comes through a shutter nobody latched — completely, and with opinions about the floor. Valley boots. Polished boots. The polish on them had clearly been introduced to mud at some point in its life, had considered the acquaintance, and had declined it.</p>
 <p>"Good morning," said the man in the boots, addressing the shop in general. "I'm looking for a tamer named Atom. Of the — ah — the boar business. I was told this shop would know him."</p>
@@ -177,12 +270,63 @@ main,footer{position:relative;z-index:1}
 <p>He would be seventeen in the winter. The wall was still forty. The tin was sixteen, counted twice.</p>
 <p>The question was bigger than that morning, and — for the first time in years — so was he.</p>
 <p><em>End of Chapter 20</em></p>
-<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 20, \"t\": \"The Door, Offered\", \"url\": \"chapter20.html\"}");}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter19.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter21.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="musicBtn" onclick="toggleMusic()">&#127925; Music: Off</button>
-<audio id="bgm" loop preload="none" src="music.mp3"></audio>
-<script>
-var bgm=document.getElementById('bgm'),mBtn=document.getElementById('musicBtn');
-function setBtn(){mBtn.innerHTML=bgm.paused?'&#127925; Music: Off':'&#127925; Music: On';}
-function toggleMusic(){if(bgm.paused){bgm.play();localStorage.setItem('gowmusic','on');}else{bgm.pause();localStorage.setItem('gowmusic','off');}setBtn();}
-if(localStorage.getItem('gowmusic')==='on'){var p=bgm.play();if(p){p.then(setBtn).catch(function(){});}}
-bgm.addEventListener('play',setBtn);bgm.addEventListener('pause',setBtn);
+<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 20, \"t\": \"The Door, Offered\", \"url\": \"chapter20.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(20)===-1){_rd.push(20);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter19.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter21.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><script>
+(function(){
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var mb=document.getElementById('menuBtn'),mm=document.getElementById('mainMenu');
+if(mb&&mm){mb.addEventListener('click',function(){var open=mm.classList.toggle('open');mb.setAttribute('aria-expanded',String(open));mb.textContent=open?'\u2715 Close':'\u2630 Menu';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.classList.contains('open')){mm.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='\u2630 Menu';mb.focus();}});}
+var S=load('gowReader',{});
+function applyS(){var d=document.documentElement;
+if(S.theme)d.setAttribute('data-theme',S.theme);else d.removeAttribute('data-theme');
+if(S.font)d.setAttribute('data-font',S.font);else d.removeAttribute('data-font');
+if(S.fs)d.style.setProperty('--fs',S.fs+'px');else d.style.removeProperty('--fs');
+if(S.lh)d.style.setProperty('--lh',S.lh);else d.style.removeProperty('--lh');
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',String((S.theme||'dim')===b.getAttribute('data-theme-set')));});
+document.querySelectorAll('[data-font-set]').forEach(function(b){b.setAttribute('aria-pressed',String((S.font||'serif')===b.getAttribute('data-font-set')));});
+document.querySelectorAll('[data-lh-set]').forEach(function(b){b.setAttribute('aria-pressed',String(String(S.lh||'1.85')===b.getAttribute('data-lh-set')));});
+save('gowReader',S);}
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){S.theme=b.getAttribute('data-theme-set');applyS();});});
+document.querySelectorAll('[data-font-set]').forEach(function(b){b.addEventListener('click',function(){S.font=b.getAttribute('data-font-set');applyS();});});
+document.querySelectorAll('[data-lh-set]').forEach(function(b){b.addEventListener('click',function(){S.lh=b.getAttribute('data-lh-set');applyS();});});
+document.querySelectorAll('[data-fs]').forEach(function(b){b.addEventListener('click',function(){var dlt=parseInt(b.getAttribute('data-fs'),10);var cur=S.fs||17;S.fs=dlt===0?17:Math.min(22,Math.max(14,cur+dlt));applyS();});});
+applyS();
+document.querySelectorAll('.chapsearch').forEach(function(inp){
+inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();var drop=inp.parentElement;
+drop.querySelectorAll('a').forEach(function(a){a.style.display=(!q||a.textContent.toLowerCase().indexOf(q)>-1)?'':'none';});
+drop.querySelectorAll('.acthead').forEach(function(h){var vis=false;var el=h.nextSibling;
+while(el&&!(el.classList&&el.classList.contains('acthead'))){if(el.tagName==='A'&&el.style.display!=='none')vis=true;el=el.nextSibling;}
+h.style.display=vis?'':'none';});});});
+var BMS=load('gowBookmarks',[]);
+document.querySelectorAll('.bmbtn').forEach(function(btn){
+var n=parseInt(btn.getAttribute('data-bm'),10);
+function paint(){var on=BMS.some(function(b){return b.n===n;});btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'\uD83D\uDD16 Bookmarked':'\uD83D\uDD16 Bookmark this chapter';}
+btn.addEventListener('click',function(){var i=BMS.findIndex(function(b){return b.n===n;});
+if(i>-1)BMS.splice(i,1);else BMS.push({n:n,t:btn.getAttribute('data-title'),url:btn.getAttribute('data-url')});
+save('gowBookmarks',BMS);paint();});
+paint();});
+var tt=document.getElementById('toTop');
+if(tt){window.addEventListener('scroll',function(){tt.style.display=window.scrollY>600?'block':'none';},{passive:true});
+tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+var isx=document.getElementById('idxSearch');
+if(isx){isx.addEventListener('input',function(){var q=isx.value.trim().toLowerCase();
+document.querySelectorAll('.actgroup').forEach(function(g){var vis=0;
+g.querySelectorAll('a.card').forEach(function(c){var m=!q||(c.getAttribute('data-search')||'').indexOf(q)>-1;c.style.display=m?'':'none';if(m)vis++;});
+g.style.display=vis?'':'none';});});}
+document.querySelectorAll('.actprog').forEach(function(el){
+var lo=parseInt(el.getAttribute('data-lo'),10),hi=parseInt(el.getAttribute('data-hi'),10);var read=load('gowRead',[]);
+var cnt=0;for(var i=lo+1;i<=hi;i++){if(read.indexOf(i)>-1)cnt++;}
+var tot=hi-lo;el.innerHTML='You have read '+cnt+' of '+tot+' chapters in this act<div class="bar"><i style="width:'+(tot?Math.round(cnt/tot*100):0)+'%"></i></div>';});
+var bml=document.getElementById('bmList');
+if(bml){function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function renderBM(){var items=load('gowBookmarks',[]);var sec=document.getElementById('bookmarks');
+if(!items.length){sec.style.display='none';return;}
+sec.style.display='block';
+bml.innerHTML=items.slice().sort(function(a,b){return a.n-b.n;}).map(function(b){
+return '<div class="card" style="cursor:default"><span class="num">CHAPTER '+b.n+'</span><span class="title">'+esc(b.t)+'</span><span class="sub"><a href="'+b.url+'">Resume reading \u2192</a> &nbsp; <button class="bmremove" data-rm="'+b.n+'">Remove</button></span></div>';}).join('');
+bml.querySelectorAll('[data-rm]').forEach(function(btn){btn.addEventListener('click',function(){
+var n=parseInt(btn.getAttribute('data-rm'),10);save('gowBookmarks',load('gowBookmarks',[]).filter(function(b){return b.n!==n;}));renderBM();});});}
+renderBM();}
+})();
 </script></body></html>
