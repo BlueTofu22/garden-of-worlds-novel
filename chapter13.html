@@ -7,6 +7,14 @@ body{margin:0;background:#07090d;color:#e8e4d8;font-family:Georgia,'Times New Ro
 .toolbar .tools{display:flex;gap:6px 14px;flex-wrap:wrap}
 .toolbar .tools a{color:#e8e4d8;text-decoration:none;font-size:14px;letter-spacing:1px}
 .toolbar .tools a:hover{color:#c9a227}
+.chapmenu{position:relative}
+.chapmenu summary{cursor:pointer;list-style:none;color:#e8e4d8;font-size:14px;letter-spacing:1px}
+.chapmenu summary::-webkit-details-marker{display:none}
+.chapmenu summary:hover{color:#c9a227}
+.chapmenu .drop{position:absolute;right:0;top:calc(100% + 10px);background:#0d120c;border:1px solid #2c3a2e;min-width:270px;max-height:70vh;overflow:auto;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.chapmenu .drop a{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid #22301f;font-size:14px;letter-spacing:0}
+.chapmenu .drop a:last-child{border-bottom:none}
+.chapmenu .drop a span{color:#7d7663;font-size:11px;letter-spacing:1px;white-space:nowrap}
 main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
 h1{font-size:28px;letter-spacing:2px;color:#c9a227;font-weight:normal;line-height:1.3}
 h2{font-size:21px;color:#e8e4d8;font-weight:normal;margin-top:36px;line-height:1.4}
@@ -29,7 +37,6 @@ footer{text-align:center;padding:20px;color:#7d7663;font-size:13px}
 .tagline{color:#b9b2a0;font-size:15px;line-height:1.7;text-align:center;max-width:520px;margin:10px auto 26px}
 .credit{text-align:center;color:#7d7663;letter-spacing:1px;font-size:14px}
 .head{text-align:center;padding-top:14px}
-#musicBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:#101820;color:#e8e2cf;border:1px solid #c9a227;border-radius:24px;padding:10px 16px;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5);font-family:Georgia,serif}
 
 .bgfix{position:fixed;inset:0;z-index:0;overflow:hidden;background:#07090d}
 .bgfix img{width:100%;height:100%;object-fit:cover;object-position:center 15%;opacity:.92;display:block}
@@ -37,7 +44,7 @@ footer{text-align:center;padding:20px;color:#7d7663;font-size:13px}
 main,footer{position:relative;z-index:1}
 </style></head>
 <body><div class="bgfix"><img src="archimedes-bg.jpg" alt=""></div><nav class="toolbar"><a class="brand" href="index.html">GARDEN OF WORLDS</a>
-<div class="tools"><a href="index.html">Novel Home</a><a href="characters.html">Characters</a><a href="sigils.html">Sigils</a><a href="map.html">Map</a></div></nav>
+<div class="tools"><details class="chapmenu"><summary>Chapters &#9662;</summary><div class="drop"><a href="chapter1.html">The Gardener and the Unchosen<span>CHAPTER 1</span></a><a href="chapter2.html">The Greediest Bear<span>CHAPTER 2</span></a><a href="chapter3.html">The Ordinary Tamer<span>CHAPTER 3</span></a><a href="chapter4.html">The First Test<span>CHAPTER 4</span></a><a href="chapter5.html">The Permit<span>CHAPTER 5</span></a><a href="chapter6.html">Small Jobs<span>CHAPTER 6</span></a><a href="chapter7.html">The River Job<span>CHAPTER 7</span></a><a href="chapter8.html">What the Mountain Keeps<span>CHAPTER 8</span></a><a href="chapter9.html">Forty Silver<span>CHAPTER 9</span></a><a href="chapter10.html">The Long Road<span>CHAPTER 10</span></a><a href="chapter11.html">The Winter Sum<span>CHAPTER 11</span></a><a href="chapter12.html">Three Years<span>CHAPTER 12</span></a><a href="chapter13.html">The Grown Pair<span>CHAPTER 13</span></a><a href="chapter14.html">The Grey Sow<span>CHAPTER 14</span></a><a href="chapter15.html">Stations<span>CHAPTER 15</span></a></div></details><a href="index.html">Novel Home</a><a href="characters.html">Characters</a><a href="sigils.html">Sigils</a><a href="map.html">Map</a></div></nav>
 <main><h1>Chapter 13 — The Grown Pair</h1>
 <p>The saddle took Isko three days, and on the third day he sent word up to Rosa's shop by Pilar, in the tone of a man announcing a birth or a building: <em>Tell the boy it's ready. Tell him to bring the vehicle.</em></p>
 <p>Atom had known, since the evening on the road home, that the morning existed. He had not known it would have an audience.</p>
@@ -142,12 +149,4 @@ main,footer{position:relative;z-index:1}
 <p>"Tomorrow," he said, "you'll show me the tracks. And the spring run. <em>Before</em> the council, Kiko. Before anybody sends anywhere."</p>
 <p><em>Food?</em> said Greed, into the quiet, hopefully, because some announcements a bear files under his own system, and his system was consistent, and it had never once been wrong about what a boy needed to hear at the end of a long day.</p>
 <p>"Tomorrow there'll be work," Atom told him, and scratched the place behind the great ear. "Eat tonight."</p>
-<hr /><div class="nav"><a href="chapter12.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter14.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="musicBtn" onclick="toggleMusic()">&#127925; Music: Off</button>
-<audio id="bgm" loop preload="none" src="music.mp3"></audio>
-<script>
-var bgm=document.getElementById('bgm'),mBtn=document.getElementById('musicBtn');
-function setBtn(){mBtn.innerHTML=bgm.paused?'&#127925; Music: Off':'&#127925; Music: On';}
-function toggleMusic(){if(bgm.paused){bgm.play();localStorage.setItem('gowmusic','on');}else{bgm.pause();localStorage.setItem('gowmusic','off');}setBtn();}
-if(localStorage.getItem('gowmusic')==='on'){var p=bgm.play();if(p){p.then(setBtn).catch(function(){});}}
-bgm.addEventListener('play',setBtn);bgm.addEventListener('pause',setBtn);
-</script></body></html>
+<hr /><div class="nav"><a href="chapter12.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter14.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer></body></html>
