@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 98 — The Forest&#x27;s Terms — Garden of Worlds Novel</title><style>
+body{margin:0;background:#07090d;color:#e8e4d8;font-family:Georgia,'Times New Roman',serif}
+.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 16px;background:#0a0d12;border-bottom:1px solid #2c3a2e}
+.toolbar .brand{color:#c9a227;text-decoration:none;letter-spacing:3px;font-size:15px}
+.toolbar .tools{display:flex;gap:2px 10px;flex-wrap:wrap;align-items:center}
+.toolbar .tools a{color:#e8e4d8;text-decoration:none;font-size:14px;letter-spacing:1px;padding:11px 7px;display:inline-block}
+.toolbar .tools a:hover{color:#c9a227}
+#musicBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:rgba(10,13,18,.82);color:#b9b2a0;border:1px solid #2c3a2e;border-radius:999px;padding:7px 13px;font-family:Georgia,serif;font-size:12px;letter-spacing:1px;cursor:pointer}
+#musicBtn:hover{color:#c9a227;border-color:#c9a227}
+.chapmenu{position:relative}
+.chapmenu summary{cursor:pointer;list-style:none;color:#e8e4d8;font-size:14px;letter-spacing:1px;padding:11px 7px}
+.chapmenu summary::-webkit-details-marker{display:none}
+.chapmenu summary:hover{color:#c9a227}
+.chapmenu .drop{position:absolute;right:0;top:calc(100% + 10px);background:#0d120c;border:1px solid #2c3a2e;min-width:270px;max-height:70vh;overflow:auto;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.chapmenu .drop a{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid #22301f;font-size:14px;letter-spacing:0}
+.chapmenu .drop a:last-child{border-bottom:none}
+.chapmenu .drop a span{color:#7d7663;font-size:11px;letter-spacing:1px;white-space:nowrap}
+.chapmenu .drop .acthead{color:#c9a227;font-size:11px;letter-spacing:3px;padding:13px 14px 7px;border-bottom:1px solid #22301f;background:#0a0d12}
+#progressBar{position:fixed;top:0;left:0;height:3px;width:0;background:#c9a227;z-index:60}
+.kicker{color:#c9a227;font-size:12px;letter-spacing:4px;text-align:center;margin:2px 0 10px}
+.topnav{display:flex;justify-content:space-between;gap:12px;margin:14px 0 26px;padding-bottom:13px;border-bottom:1px solid #2c3a2e}
+.topnav a{font-size:13.5px;text-decoration:none}
+.grouphead{color:#c9a227;font-size:15px;letter-spacing:3px;margin:36px 0 16px}
+.continuebtn{display:block;text-align:center;background:#c9a227;color:#0a0d12;padding:14px 20px;font-size:16px;letter-spacing:1px;text-decoration:none;border-radius:6px;margin:24px 0 6px}
+.continuebtn:hover{background:#dcb93a}
+main{max-width:680px;margin:0 auto;padding:28px 24px 60px;background:rgba(6,8,11,.84);box-shadow:0 0 44px rgba(0,0,0,.55)}
+h1{font-size:28px;letter-spacing:2px;color:#c9a227;font-weight:normal;line-height:1.3}
+h2{font-size:21px;color:#e8e4d8;font-weight:normal;margin-top:36px;line-height:1.4}
+h3{font-size:17px;color:#c9a227;font-weight:normal;margin-top:28px}
+p,li{font-size:17px;line-height:1.85;color:#ddd7c6}
+a{color:#c9a227}
+hr{border:none;border-top:1px solid #2c3a2e;margin:36px 0}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px}
+th,td{border:1px solid #2c3a2e;padding:8px 10px;text-align:left;line-height:1.5;vertical-align:top}
+th{color:#c9a227;letter-spacing:1px}
+blockquote{border-left:3px solid #c9a227;margin:20px 0;padding:4px 0 4px 18px;color:#b9b2a0;font-style:italic}
+.card{display:block;border:1px solid #2c3a2e;background:#0d120c;padding:20px 22px;margin:0 0 16px;text-decoration:none}
+.card .num{font-size:12px;letter-spacing:2px;color:#7d7663}
+.card .title{display:block;margin-top:6px;font-size:20px;color:#e8e4d8}
+.card .sub{display:block;margin-top:6px;font-size:13px;color:#b9b2a0;line-height:1.5}
+a.card:hover{border-color:#c9a227}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid #2c3a2e}
+.nav a{font-size:15px;text-decoration:none}
+footer{text-align:center;padding:20px;color:#7d7663;font-size:13px}
+.tagline{color:#b9b2a0;font-size:15px;line-height:1.7;text-align:center;max-width:520px;margin:10px auto 26px}
+.credit{text-align:center;color:#7d7663;letter-spacing:1px;font-size:14px}
+.head{text-align:center;padding-top:14px}
+/* === Reader themes, settings & accessibility (persisted via localStorage 'gowReader') === */
+:root{--bg:#07090d;--surface:#0a0d12;--card:#0d120c;--mainbg:rgba(6,8,11,.84);--text:#e8e4d8;--body:#ddd7c6;--muted:#b9b2a0;--faint:#a79d84;--border:#2c3a2e;--accent:#c9a227;--accent-text:#0a0d12;--ov1:rgba(7,9,13,.45);--ov2:rgba(7,9,13,.62);--fs:17px;--lh:1.85;--read-font:Georgia,'Times New Roman',serif}
+html[data-theme="dark"]{--bg:#000000;--surface:#060606;--card:#0a0a0a;--mainbg:rgba(0,0,0,.92);--ov1:rgba(0,0,0,.55);--ov2:rgba(0,0,0,.78)}
+html[data-theme="light"]{--bg:#f4efe3;--surface:#ece4cf;--card:#faf6ec;--mainbg:rgba(250,246,236,.95);--text:#2a2519;--body:#3a3320;--muted:#5d5646;--faint:#5d5646;--border:#c6ba9c;--accent:#8a6d1c;--accent-text:#fff8e7;--ov1:rgba(244,239,227,.50);--ov2:rgba(244,239,227,.74)}
+html[data-font="sans"]{--read-font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+body{background:var(--bg);color:var(--text)}
+.toolbar{background:var(--surface);border-bottom-color:var(--border)}
+.toolbar .brand{color:var(--accent)}
+.toolbar .tools a{color:var(--text)}
+.toolbar .tools a:hover,.chapmenu summary:hover{color:var(--accent)}
+.toolbar .tools a.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.chapmenu summary{color:var(--text)}
+.chapmenu summary.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.chapmenu .drop{background:var(--card);border-color:var(--border)}
+.chapmenu .drop a{border-bottom-color:var(--border)}
+.chapmenu .drop a span{color:var(--faint)}
+.chapmenu .drop .acthead{color:var(--accent);background:var(--surface);border-bottom-color:var(--border)}
+main{background:var(--mainbg)}
+h1{color:var(--accent)}
+h3{color:var(--accent)}
+p,li{color:var(--body);font-size:var(--fs);line-height:var(--lh);font-family:var(--read-font)}
+a{color:var(--accent)}
+hr{border-top-color:var(--border)}
+th,td{border-color:var(--border)}
+th{color:var(--accent)}
+blockquote{border-left-color:var(--accent);color:var(--muted)}
+.card{background:var(--card);border-color:var(--border)}
+.card .num{color:var(--faint)}
+.card .title{color:var(--text)}
+.card .sub{color:var(--muted)}
+a.card:hover{border-color:var(--accent)}
+.nav{border-top-color:var(--border)}
+.topnav{border-bottom-color:var(--border)}
+footer{color:var(--faint)}
+.tagline{color:var(--muted)}
+.credit{color:var(--faint)}
+.kicker{color:var(--accent)}
+.grouphead{color:var(--accent)}
+.continuebtn{background:var(--accent);color:var(--accent-text)}
+.continuebtn:hover{background:var(--accent);filter:brightness(1.12)}
+#progressBar{background:var(--accent)}
+#musicBtn{position:static;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:9px 13px;min-height:44px;font-size:12px}
+#musicBtn:hover{color:var(--accent);border-color:var(--accent)}
+.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--accent);color:var(--accent-text);padding:12px 18px;font-size:15px;text-decoration:none}
+.skip:focus{left:10px;top:10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.menubtn{display:none;background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-family:Georgia,serif;font-size:15px;letter-spacing:1px;cursor:pointer;min-height:44px}
+.menubtn:hover{color:var(--accent);border-color:var(--accent)}
+.rdrop{min-width:300px;padding:14px}
+.rdrop .rrow{margin-bottom:12px}
+.rdrop .rrow:last-child{margin-bottom:2px}
+.rdrop .rlabel{display:block;font-size:11px;letter-spacing:2px;color:var(--faint);margin-bottom:6px}
+.rdrop .rbtns{display:flex;gap:6px;flex-wrap:wrap}
+.rbtn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:Georgia,serif;font-size:13.5px;cursor:pointer;min-height:44px}
+.rbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.chapsearch{width:calc(100% - 24px);margin:10px 12px;padding:11px 12px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;font-family:Georgia,serif;font-size:15px;box-sizing:border-box}
+.searchwrap{margin:20px 0 6px}
+.searchwrap label{display:block;font-size:11px;letter-spacing:3px;color:var(--accent);margin-bottom:8px}
+.searchwrap input{width:100%;box-sizing:border-box;padding:13px 14px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;font-family:Georgia,serif;font-size:16px}
+.chapmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 10px;color:var(--muted);font-size:13.5px}
+.bmbtn{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:9px 15px;font-family:Georgia,serif;font-size:13.5px;cursor:pointer;min-height:44px}
+.bmbtn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+#toTop{position:fixed;left:14px;bottom:14px;z-index:50;width:48px;height:48px;border-radius:50%;background:var(--surface);color:var(--muted);border:1px solid var(--border);font-size:19px;cursor:pointer;display:none}
+#toTop:hover{color:var(--accent);border-color:var(--accent)}
+.actprog{font-size:12.5px;color:var(--faint);letter-spacing:1px;margin:-6px 0 16px}
+.actprog .bar{height:5px;background:var(--surface);border:1px solid var(--border);border-radius:3px;margin-top:5px;overflow:hidden}
+.actprog .bar i{display:block;height:100%;background:var(--accent)}
+.spotlight{position:relative;z-index:2;clear:both;border:1px solid var(--accent);background:var(--card);padding:22px;margin:30px 0 12px;text-align:center}
+.spotlight img{width:100%;max-width:340px;height:auto;display:block;margin:0 auto 14px;border:1px solid var(--border)}
+.spotlight .sname{font-size:24px;letter-spacing:3px;color:var(--text)}
+.spotlight .stitle{color:var(--accent);letter-spacing:2px;font-size:13px;margin-top:4px}
+.spotlight p{font-size:15.5px}
+.spotlight .quote{font-style:italic;color:var(--muted)}
+.bmremove{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:6px 11px;cursor:pointer;font-family:Georgia,serif;min-height:40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (max-width:760px){
+.menubtn{display:inline-block}
+.toolbar .tools{display:none;width:100%;flex-direction:column;align-items:stretch;gap:2px}
+.toolbar .tools.open{display:flex}
+.toolbar .tools>a{min-height:44px;display:flex;align-items:center;padding:10px 7px}
+.toolbar .tools .chapmenu summary{min-height:44px;display:flex;align-items:center}
+.chapmenu .drop{position:static;max-height:55vh;box-shadow:none;width:auto;min-width:0}
+.rdrop{min-width:0}
+#musicBtn{align-self:flex-start}
+}
+
+.bgfix{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
+.bgfix img{width:100%;height:100%;object-fit:cover;object-position:center 15%;opacity:.45;display:block}
+.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ov1),var(--ov2))}
+main,footer{position:relative;z-index:1}
+</style><script>(function(){try{var s=JSON.parse(localStorage.getItem('gowReader')||'{}');var d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.font)d.setAttribute('data-font',s.font);if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh',s.lh);}catch(e){}})();</script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="bgfix" aria-hidden="true"><img src="archimedes-bg.jpg" alt=""></div>
+<header><nav class="toolbar" aria-label="Main"><a class="brand" href="index.html">GARDEN OF WORLDS</a>
+<button id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="mainMenu">&#9776; Menu</button>
+<div class="tools" id="mainMenu"><a href="index.html">Home</a><details class="chapmenu"><summary class="active" aria-current="page" aria-label="Open the chapter list">Chapters &#9662;</summary><div class="drop"><input class="chapsearch" type="search" placeholder="Jump to a chapter…" aria-label="Search chapters by number or title"><div class="acthead">ACT I — THE UNCHOSEN</div><a href="chapter1.html">The Gardener and the Unchosen<span>CHAPTER 1</span></a><a href="chapter2.html">The Greediest Bear<span>CHAPTER 2</span></a><a href="chapter3.html">The Ordinary Tamer<span>CHAPTER 3</span></a><a href="chapter4.html">The First Test<span>CHAPTER 4</span></a><a href="chapter5.html">The Permit<span>CHAPTER 5</span></a><a href="chapter6.html">Small Jobs<span>CHAPTER 6</span></a><a href="chapter7.html">The River Job<span>CHAPTER 7</span></a><a href="chapter8.html">What the Mountain Keeps<span>CHAPTER 8</span></a><a href="chapter9.html">Forty Silver<span>CHAPTER 9</span></a><a href="chapter10.html">The Long Road<span>CHAPTER 10</span></a><a href="chapter11.html">The Winter Sum<span>CHAPTER 11</span></a><a href="chapter12.html">Three Years<span>CHAPTER 12</span></a><a href="chapter13.html">The Grown Pair<span>CHAPTER 13</span></a><a href="chapter14.html">The Grey Sow<span>CHAPTER 14</span></a><a href="chapter15.html">Stations<span>CHAPTER 15</span></a><div class="acthead">ACT II — THE GUILD</div><a href="chapter16.html">The River Season<span>CHAPTER 16</span></a><a href="chapter17.html">What the Water Gives<span>CHAPTER 17</span></a><a href="chapter18.html">Stations at the Ford<span>CHAPTER 18</span></a><a href="chapter19.html">Pedigree Weather<span>CHAPTER 19</span></a><a href="chapter20.html">The Door, Offered<span>CHAPTER 20</span></a><a href="chapter21.html">The Wallow Rota<span>CHAPTER 21</span></a><a href="chapter22.html">Luke's Winter<span>CHAPTER 22</span></a><a href="chapter23.html">The High Pass<span>CHAPTER 23</span></a><a href="chapter24.html">The Boy the Fee Ate<span>CHAPTER 24</span></a><a href="chapter25.html">What Corin Offered<span>CHAPTER 25</span></a><a href="chapter26.html">The Sum, Again<span>CHAPTER 26</span></a><a href="chapter27.html">The Salt Shore<span>CHAPTER 27</span></a><a href="chapter28.html">The Tiger in the Salt<span>CHAPTER 28</span></a><a href="chapter29.html">The River Plains<span>CHAPTER 29</span></a><a href="chapter30.html">The Bull of the Plains<span>CHAPTER 30</span></a><a href="chapter31.html">The Coast Road<span>CHAPTER 31</span></a><a href="chapter32.html">The Bird in the Storm<span>CHAPTER 32</span></a><a href="chapter33.html">The Crossing<span>CHAPTER 33</span></a><a href="chapter34.html">The Gorilla Chooses<span>CHAPTER 34</span></a><a href="chapter35.html">The Wild South<span>CHAPTER 35</span></a><a href="chapter36.html">The Mantis in the Deep Green<span>CHAPTER 36</span></a><a href="chapter37.html">The Long Road Home<span>CHAPTER 37</span></a><a href="chapter38.html">URSUS<span>CHAPTER 38</span></a><a href="chapter39.html">The Job Nobody Priced<span>CHAPTER 39</span></a><a href="chapter40.html">Stations, Again<span>CHAPTER 40</span></a><div class="acthead">ACT III — THE EMPIRE</div><a href="chapter41.html">The Weight of the Register<span>CHAPTER 41</span></a><a href="chapter42.html">Work That Isn't Seen<span>CHAPTER 42</span></a><a href="chapter43.html">The Kind Prince<span>CHAPTER 43</span></a><a href="chapter44.html">The Paper War<span>CHAPTER 44</span></a><a href="chapter45.html">The Worst of the Brothers<span>CHAPTER 45</span></a><a href="chapter46.html">The Survey<span>CHAPTER 46</span></a><a href="chapter47.html">The Charter Duel<span>CHAPTER 47</span></a><a href="chapter48.html">The Warning<span>CHAPTER 48</span></a><a href="chapter49.html">The Shield<span>CHAPTER 49</span></a><a href="chapter50.html">The Captain's Measure<span>CHAPTER 50</span></a><a href="chapter51.html">Rain Over Lamina<span>CHAPTER 51</span></a><a href="chapter52.html">The Silk Court<span>CHAPTER 52</span></a><a href="chapter53.html">The File<span>CHAPTER 53</span></a><a href="chapter54.html">The Appointment<span>CHAPTER 54</span></a><a href="chapter55.html">The Eve of the Banner<span>CHAPTER 55</span></a><a href="chapter56.html">The First Banner<span>CHAPTER 56</span></a><a href="chapter57.html">The Hills' Case<span>CHAPTER 57</span></a><a href="chapter58.html">The Salt Queen Rises<span>CHAPTER 58</span></a><a href="chapter59.html">The King at Sea<span>CHAPTER 59</span></a><a href="chapter60.html">The Tree Line Closes<span>CHAPTER 60</span></a><a href="chapter61.html">The Loyal Declarations<span>CHAPTER 61</span></a><a href="chapter62.html">The Guilds Choose<span>CHAPTER 62</span></a><a href="chapter63.html">First Blood<span>CHAPTER 63</span></a><a href="chapter64.html">The Divided Map<span>CHAPTER 64</span></a><a href="chapter65.html">The March East<span>CHAPTER 65</span></a><a href="chapter66.html">The East Opens<span>CHAPTER 66</span></a><a href="chapter67.html">The Hills Refuse<span>CHAPTER 67</span></a><a href="chapter68.html">The Emperor's Hand<span>CHAPTER 68</span></a><a href="chapter69.html">The Salt War<span>CHAPTER 69</span></a><a href="chapter70.html">The Dike Battle<span>CHAPTER 70</span></a><a href="chapter71.html">The Road Home<span>CHAPTER 71</span></a><a href="chapter72.html">The Long Sail<span>CHAPTER 72</span></a><a href="chapter73.html">The Deep Green War<span>CHAPTER 73</span></a><a href="chapter74.html">Graciano's Day<span>CHAPTER 74</span></a><a href="chapter75.html">The Plains<span>CHAPTER 75</span></a><div class="acthead">ACT IV — THE CONTINENT</div><a href="chapter76.html">The Counting<span>CHAPTER 76</span></a><a href="chapter77.html">The Empty Chairs<span>CHAPTER 77</span></a><a href="chapter78.html">Sebu's Terms<span>CHAPTER 78</span></a><a href="chapter79.html">The Hills' Duke<span>CHAPTER 79</span></a><a href="chapter80.html">Salt and Grain<span>CHAPTER 80</span></a><a href="chapter81.html">The Healers' Reckoning<span>CHAPTER 81</span></a><a href="chapter82.html">The Correction at Work<span>CHAPTER 82</span></a><a href="chapter83.html">The Steered Contract<span>CHAPTER 83</span></a><a href="chapter84.html">The Companies<span>CHAPTER 84</span></a><a href="chapter85.html">The Asking<span>CHAPTER 85</span></a><a href="chapter86.html">The Warden's Book<span>CHAPTER 86</span></a><a href="chapter87.html">The Night Thunder<span>CHAPTER 87</span></a><a href="chapter88.html">The Grandfather's Circuit<span>CHAPTER 88</span></a><a href="chapter89.html">The Pearl of the Pans<span>CHAPTER 89</span></a><a href="chapter90.html">The Hungry Year<span>CHAPTER 90</span></a><a href="chapter91.html">The Green Sacrifice<span>CHAPTER 91</span></a><a href="chapter92.html">The Harbour Mother<span>CHAPTER 92</span></a><a href="chapter93.html">The Lake That Breathes<span>CHAPTER 93</span></a><a href="chapter94.html">The Strait's Weather<span>CHAPTER 94</span></a><a href="chapter95.html">The Storm's Eye<span>CHAPTER 95</span></a><a href="chapter96.html">The Sweet Spring<span>CHAPTER 96</span></a><a href="chapter97.html">The Landlord's Rent<span>CHAPTER 97</span></a><a href="chapter98.html">The Forest's Terms<span>CHAPTER 98</span></a><a href="chapter99.html">The Light Out of Season<span>CHAPTER 99</span></a><a href="chapter100.html">The Roost Restored<span>CHAPTER 100</span></a><a href="chapter101.html">The Mountain Walks<span>CHAPTER 101</span></a><a href="chapter102.html">The Road Moved<span>CHAPTER 102</span></a><a href="chapter103.html">The Stirring at the Heart<span>CHAPTER 103</span></a><a href="chapter104.html">The Road to the Moon Lake<span>CHAPTER 104</span></a><a href="chapter105.html">The First Keeper<span>CHAPTER 105</span></a><a href="chapter106.html">The Testing<span>CHAPTER 106</span></a><a href="chapter107.html">The Understanding<span>CHAPTER 107</span></a><a href="chapter108.html">The Submission<span>CHAPTER 108</span></a><a href="chapter109.html">The Acknowledgement<span>CHAPTER 109</span></a><a href="chapter110.html">The Quiet Continent<span>CHAPTER 110</span></a></div></details><a href="characters.html">Characters</a><a href="sigils.html">Sigils</a><a href="map.html">Map</a><a href="index.html#bookmarks">Bookmarks</a><details class="chapmenu readerset"><summary aria-label="Reader settings">Reader &#9881;</summary><div class="drop rdrop" role="group" aria-label="Reader settings">
+<div class="rrow"><span class="rlabel">THEME</span><div class="rbtns"><button class="rbtn" data-theme-set="dim" aria-pressed="false">Dim</button><button class="rbtn" data-theme-set="dark" aria-pressed="false">Dark</button><button class="rbtn" data-theme-set="light" aria-pressed="false">Light</button></div></div>
+<div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
+<div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
+<div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
+</div></details></div></nav><div id="progressBar"></div></header>
+<main id="content"><div class="kicker">ACT IV · THE CONTINENT</div><h1>Chapter 98 — The Forest's Terms</h1><div class="topnav"><a href="chapter97.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter99.html">Next chapter →</a></div><div class="chapmeta"><span>&#9201; ~34 min read</span><button class="bmbtn" data-bm="98" data-title="The Forest&#x27;s Terms" data-url="chapter98.html" aria-pressed="false">&#128278; Bookmark this chapter</button></div>
+<p>On the third morning after the marsh took hold again, the Kabilan spring ran clear, and Teresa proved it the way she had proved everything in the deep green since she was tall enough to carry the basket: she drank from it first, standing in the shallows in her bare feet, with the whole camp watching and nobody saying a word, because Teresa drinking first was not a ceremony. It was a measurement.</p>
+<p>Then she filled the cup a second time, carried it up the bank without spilling a drop, and set it down in front of Atom, who was sitting on the post's step with the day's count half-done in his head and Greed's travelling harness across his knees, checking the straps the way he always checked the straps, himself, with his hands and not his eyes.</p>
+<p>"Clear," Teresa said.</p>
+<p>"That's the whole report?" Atom said.</p>
+<p>"That's the whole spring," Teresa said, which from Teresa was an oration, and she went back down to wash the cup.</p>
+<p><em>She is right and she is showing off,</em> Greed sent, from the shade of the post's lean-to, where he had arranged himself with the care of a creature who has done three days of growing work in a poisoned marsh and intends to be seen resting. <em>Both things. A trapper's showing off is just accuracy with witnesses. Drink it, tamer. She carried it up the bank like it was evidence at a trial, and it is. It is evidence the forest has started paying its own bills again.</em></p>
+<p>"It tastes like water," Atom said aloud, having drunk. "Cold, a little green at the back, no honey in it anywhere. Greed says it's evidence."</p>
+<p>"It is the first cup in — " Rizal looked up from the road book, where he had been entering the morning in the book's plain hand. "The relief wardens' first entry, when they came up at the peace, said the spring ran clear but the birds had not half returned. Then the sweetness came, spoonful by spoonful, all through the tasking's first year, and nobody's book called it anything but a taste. This is the first morning since the war that the word for this spring in any book is just its name." He wrote it. "Kabilan spring. Clear. Entered."</p>
+<p>"Enter the birds too," Atom said. "They were loud enough about it at dawn."</p>
+<p>"Birds, returned, loud," Rizal said, writing. "The book notes the guildmaster was woken by evidence."</p>
+<p>The marsh had done it. Three days of work up at the spring's source, where the filter-marsh had stood before the forest war's last season burned it for charcoal. The landlord had withdrawn by degrees into the deep green's heart as the water cleaned itself. Not tamed. Not beaten. Answered. The book had the word, and the word had held for three mornings now, and a held word in Daval was worth more than a speech in Lamina.</p>
+<p>But a spring running clear was not a settlement. It was only the ground a settlement could stand on. Everybody in the deep green had been waiting — the timber factors with their ledgers, the charcoal burners with their cold kilns, the villages with their wells tasting right again and their roofs still leaking from the war — for somebody to say, in a book that bound men and not just water, what the forest would be allowed to give and what it would be allowed to keep.</p>
+<p>The saying of it was set for noon, at the crossing post, the only roof under which the forest's business had ever been written down. Atom had asked for noon the way he asked for everything on this tasking: in the open, with the count aloud, and every case made by the man who believed it most.</p>
+<p>"They'll come up the road by tens," Diego said. He was sitting on the post's other step with Balat's lead across his knees, mending a strap with the absorbed competence of a man whose hands had outlived his company. The great pangolin lay along the post's shaded side like a piece of the forest floor that had decided to stay, scales ticking softly as he breathed. "The factors first, because factors walk like they're already late. The charcoal men behind, because charcoal men walk like the road owes them. And the duke's people last and slowest, because—" he tested the strap, and the thorn worked into its leather caught the light, "—because nobody in Daval yet knows how a duke walks in Daval, guildmaster. That's rather the question of the day, isn't it. Whether we have one."</p>
+<p>"We have one," Atom said. "The question is what kind."</p>
+<p>"Then the day's well named," Diego said, and went back to his strap.</p>
+<hr />
+<p>The timber case was made by Factor Katigbak, and Atom had asked him to make it at his best, and the man was too much of a factor to insult a fair hearing with a poor argument.</p>
+<p>He was a coast man, grey at the temples, with ink on his fingers that no amount of forest travel had washed out, and he laid his ledger on the post's table and opened it the way other men drew swords.</p>
+<p>"Let us not begin with greed, since that is where this argument usually begins and it is a lazy place," Katigbak said. "Let us begin with roofs. Daval has eleven thousand roofs, by the dukedom's own count, and the war put holes in four thousand of them, and a roof is not a luxury to a family with the rains coming — it is the difference between a house and a pond. Timber roofs Daval. Timber builds the boats that carry Daval's rice to the coast towns and bring back salt and iron and medicine. Timber feeds the charcoal kilns, and charcoal feeds every forge from here to the coast, including—" he inclined his head, precisely, toward the green, "—the forge in the forest we are all too polite to mention, whose master walked out of the trees three days ago. No charcoal, no forge. No forge, no tools. No tools, no roofs. That is the chain, and it is not made of greed. It is made of rain."</p>
+<p>He turned a page.</p>
+<p>"Now the war. The war cut this forest hard — nobody at this table denies it, and I will deny it less than anyone, because my house signed half the requisitions. But hear the whole of it. The cutting was not Daval robbing Daval. It was the Empire at war, taking timber the way it took grain and sons, by paper, at prices the paper set. The marsh at the Kabilan spring was burned for charcoal in the war's last season by an imperial charcoal detail with an imperial order in its officer's pocket. And now the peace proposes to make Daval pay for it a second time, in limits, forever, while Pampaga's plains and Pangasin's pans are asked for nothing but what they grow back in a year. A forest grows back in fifty. Enter your limits in the book, guildmaster, and you enter this beside them, whether you write it or not: that the poorest kingdom in the south is to be kept poor in the name of a lizard, and its people are to roof their houses with what the landlord leaves them."</p>
+<p>He closed the ledger, gently.</p>
+<p>"That is the case as its makers make it. I will add, in my own name—" and here the factor's voice changed, the way Captain Dimalanta's had changed on a harbour's steps in another kingdom, "—that I walked up here this morning past the Kabilan spring, and I drank from it because my guide drank from it, and it tasted like water, and I have not tasted water in this valley for a year that did not taste, a little, of honey. I am a factor. I price things. I do not know the price of that. But I know it was not there before the guild came, and I have put it in my own book, in my own hand, so that whatever this table decides, my house's ledger will not be able to pretend it didn't happen."</p>
+<p>"Thank you, Factor," Atom said. "That's the case at its best, and the book has it. Every word." Rizal's pencil had not stopped. "Now the charcoal men. Who speaks?"</p>
+<p>The charcoal burners' headman was a broad, smoke-cured man named Kulas, whose kilns had stood cold since the spring first sweetened, because no man burns charcoal out of a forest whose wells are turning to honey without wondering what he is selling. He did not make a speech. He made a count, which in Daval amounted to the same thing.</p>
+<p>"Forty-one kilns in the valley, mine and my brothers'," Kulas said. "Sixty families eat from the kilns when the kilns are lit. We are not the war, guildmaster. We cut the fallen and the thinned, the way our fathers taught us — a charcoal man who kills his forest kills his own kiln, and we are not fools, whatever the coast thinks. But this new sweetness — nobody taught us that. The wells went sweet and the beasts went drowsy and my own youngest slept through his chores two days running and a thing a man can't see and can't fight and can't price is a thing a man fears, and feared men do stupid work. Tell us what the forest may give and we'll take it and be glad of the telling. Tell us nothing, and some fool with a debt will cut too deep some winter night, and we'll all drink honey again. That's the charcoal men's case. We want the limit, guildmaster. We want it written where a fool can be shown it."</p>
+<p>"Entered," Atom said. "Now the forest's case, and I'll ask the two people here who can make it. Teresa first. Then—" he looked toward the green, where the trees stood in their noon stillness, "—then the Compact, if the Compact is still within hearing."</p>
+<p>Teresa stood up. She looked at the table — the factor, the headman, the duke's clerk with his clean book, Rizal with his road book, Diego with his strap — the way she looked at weather she intended to walk through.</p>
+<p>"The forest is not a storehouse," Teresa said. "It is a body. The marsh was its kidney. You burned the kidney for charcoal to make spears. The landlord is its—" she searched, once, for the word, and found the one the whole valley already used "—its warden. The poison is its blood. When the kidney went, the blood went sweet, and the landlord did what a warden does. It came to collect."</p>
+<p>She sat down.</p>
+<p>"That's the forest's case?" Katigbak said, after a moment.</p>
+<p>"That's the whole of it," Teresa said. "The rest is arithmetic."</p>
+<p>And out of the green, unhurried, at the exact hour he was needed and not one word before it, came Panday Pira.</p>
+<p>He came the way he had come three days before, out of the trees with his great tamaraw behind him, the broad grey-braided master of the Deep Green Compact with his hammer at his belt, and if the forest had a second voice it was his — a guildmaster of Daval speaking for Daval's oldest guild, and the table made room for him the way water makes room for a stone. His tamaraw settled at the clearing's edge with the deep, earth-moving sigh of an old Earth beast lying down in its own country.</p>
+<p>"The arithmetic, then," Pira said, "since the trapper has given you the truth and truths want numbers the way roofs want nails.The deep green can give, every year, what grows in a year. No more. That is not a law of the Empire's or the guild's or the duke's. It is a law of the wood. The great hardwoods grow a finger's width. The softwoods, a hand. The bamboo, faster than a boy. Cut the year's growth and the forest stands forever and Daval roofs forever, and the factor's ledger grows fat at the pace of a forest. Cut more — cut the standing wood, the filter-marshes, the spring-woods, the landlord's own stretch — and you are not harvesting, you are spending, and spending ends. The war spent. The war is over. The spending is over, or the sweetness comes back, and next time the landlord will not wait for a guild to grow its kidney back. The limit is not a punishment, Factor. It is a fence at the edge of a cliff your own ledger cannot see the bottom of. I have buried two charcoal men who fell off it in my father's time, in the sweet years before the wardens. Kulas knows their names."</p>
+<p>"I know their names," Kulas said quietly.</p>
+<p>"Then the limit," Atom said, "is the forest's own number, counted by the forest's own guild, and the question for this table is only whether men will write down what the wood has already decided. Factor — your case said a limit entered forever makes Daval pay twice for the war. The Compact's count says the limit isn't ours to give or withhold. It only asks whether Daval meets it with its eyes open, in its own book, or meets it the way it met the sweetness. Answer at your best."</p>
+<p>Katigbak was silent a while. He looked at his ledger. He looked at the cup of spring water Teresa had set on the table's edge, which nobody had moved, because in Daval you did not move evidence.</p>
+<p>"Then let the limit be entered," he said at last, "and let my house's objection be entered beside it, in full, so that the book is honest about what it cost and who said so. And let this be entered too: the limit binds the factors first. No house buys beyond the count, or charcoal burned beyond the count. If the limit is the forest's law, it is not a law for poor men only, and I will not have it said in fifty years that Katigbak's house signed with one hand and bought with the other. My prices will be set by the count, in the open, the way the guild sets its rate. That is not surrender, guildmaster. That is a factor discovering that a forest that stands forever is worth more than a forest that falls once."</p>
+<p><em>It is also what the kidney was telling you,</em> Greed sent, <em>but nobody at this table needs to hear the bear's opinion of kidneys. The factor has lost fairly and priced his losing, which is more dignity than most men manage winning. Write it all down, tamer. Especially his objection. A book that only keeps the winning side is a song, not a book.</em></p>
+<p>"Greed says write it all down," Atom said aloud. "Especially the objection. He says a book that only keeps the winning side is a song, not a book."</p>
+<p>"The book agrees with the bear," Rizal said, and turned the page, and the pencil went on.</p>
+<hr />
+<p>The duke's people came up the road last and slowest, as Diego had promised, and when they came into the clearing Atom understood why the whole valley had been holding its breath about the question of the day.</p>
+<p>Bago of Daval was nineteen years old.</p>
+<p>He was Kudarat's nephew — the dead duke's sister's son, raised at the coast in a factor's town, blooded in nothing, proclaimed duke of the deep green in Lamina because the line required a duke and the line, after the war, had come down to him. He came up the Kabilan road on foot, which nobody had expected; his horse was led behind by his one attendant, a grey Daval clerk named Pio, who carried the dukedom's new book under his arm wrapped in oilcloth against the forest damp. The young duke carried his own pack.</p>
+<p>He stopped at the clearing's edge and looked at the table — the factor, the charcoal headman, the master of the Compact, the trapper-founder of URSUS, the captain of the broken Thornpath, and a bear the size of a cart lying in the post's shade — and Atom watched him do the thing that told him more about the boy than any report from Lamina had.</p>
+<p>He did not speak first. He waited to be spoken to, in a place that was not his, among people who had been deciding his dukedom's future all morning. It was the manners of a guest, and the green knew the difference between a guest and a claimant the way it knew the difference between rain and a bucket.</p>
+<p>"Duke," Atom said. "You've come up on the day of the terms."</p>
+<p>"I was told the terms would be spoken today," Bago said, "and that they would bind the dukedom. I thought the dukedom should be standing in the room when its binding was spoken. I was advised to wait at the coast and receive the book when it was sealed. I have received a great many things that way since the proclamation. Sealed books. Sealed orders. A seal of my own, which I have used twice, both times on paper other men wrote." He looked at the table, and then, with the courage of the very young, directly at Teresa. "I am told the forest has a vote in Daval that Lamina does not have. I have come to find out if it votes for me."</p>
+<p>The clearing was very quiet. Even Balat's scales had stilled.</p>
+<p>"It doesn't vote," Teresa said. "It lets, or it doesn't."</p>
+<p>"Then I ask to be let," Bago said, "or not, in the open, the way everything else has been done today. What is the test?"</p>
+<p>"There isn't a test," Teresa said. "There's a walk. The landlord's stretch — from the crossing to the spring's source and through the marsh ground to the deep edge, where the old trees start. It's the ground the landlord walks. Men walk it who have business there. The wardens walked it. Agapito walked it for thirty years. You'll walk it with me, at the forest's pace, and do what I do, and the forest will do what it does. That's the whole of it. There is no speech at the end of it, Duke. Lamina will want a speech. There isn't one."</p>
+<p>"Then Lamina will have to manage without," Bago said, and set his pack down by the post's step, and took off the good coast coat with the dukedom's braid on it, and folded it — carefully, because it was a good coat and somebody's work — and laid it on top of the pack. Underneath he wore a plain shirt, already sweating through. "My clerk stays?"</p>
+<p>"Your clerk stays," Teresa said. "The book stays. Books don't walk the stretch. It's the one mercy the forest shows paperwork." A pause. "Boots off at the marsh. The new growth won't bear a boot, and you'll want to feel where it's soft."</p>
+<p>"Yes," Bago said. "All right."</p>
+<p><em>Oh, I like him,</em> Greed sent, with the warmth of a bear who has watched a great many powerful men enter forests. <em>He folds the coat. Nineteen years old and frightened out of his skin and he folds the coat before he takes it off his back, because somebody made it and it is good work. The forest notices hands, tamer. It has no use for speeches but it notices hands. Do not tell him I said so. If he walks it knowing a bear is grading him he will walk it like an examination, and the forest does not let examinations walk it. It lets walkers.</em></p>
+<p>"Greed says good luck," Atom said aloud.</p>
+<p>"That is not what he said," Teresa said, not turning around.</p>
+<p>"No," Atom agreed. "But it's what he meant, translated for examinations."</p>
+<p>They went down the path to the crossing in the early afternoon, the trapper and the duke, Dahon riding Teresa's shoulder like a black-green ornament that happened to be one of the most dangerous beasts in the south, and the whole clearing watched them go in the silence men keep for a thing they cannot help with. Atom did not go. That was the point of the walk, and everybody at the table knew it, and nobody said it: the guild could answer a Guardian's grievance, grow a marsh, count a forest — but it could not approve a duke. That was the forest's business, transacted in the forest's grammar, and the most powerful tamer on the road knew better than to stand inside a sentence that wasn't his.</p>
+<p>"How long?" Katigbak asked, quietly, when the path had taken them.</p>
+<p>"As long as the stretch takes," Pira said. "Agapito used to say the walk is an hour for a warden and a day for a stranger, and the forest decides which one you are by the spring. Sit down, Factor. Drink the spring's water. It tastes like water. In Daval, these days, that's a vintage."</p>
+<hr />
+<p>Atom did the rest of the day's work in the clearing, because work was what there was, and because a man waiting for a forest's verdict does it best with his hands full.</p>
+<p>They settled the keeper-post first, since it was the smallest thing and the foundation of all the rest. Agapito's post at the Kabilan crossing had stood unrelieved since the war spent the wardens; the guild's two relief wardens, sent up at the peace at the guild's rate until Lamina remembered its posts, had kept it between them ever since — and Lamina, in two years of peace, had not remembered. So the remembering was done in Daval, in Daval's book, at Daval's table.</p>
+<p>"The post is re-manned permanently," Atom said, for the book. "Not relieved. Manned. The keeper holds it under the wardens' standing instructions, which name this guild for reports of this kind. The keeper's wages are the dukedom's charge now, at the warden's rate, entered in Daval's book, because a post paid for by a guild's charity is a post that ends when the charity does, and this post does not end. Marcela has kept this post for two years on relief wages and a held breath. The post is hers if she'll hold it as keeper, permanent, at the dukedom's charge. The guild asks. The dukedom will answer when its duke comes back from his walk. Enter it as asked and awaiting."</p>
+<p>"I'll hold it," Marcela said, the way wardens said things, as if the sentence had been standing in her a long time and she was only now letting it out of the door. "I came up here as a relief, guildmaster. Two years. My relief never came, and somewhere in the second year I stopped listening for it on the road. This is my post. The book is in my hand. I'll hold it till a keeper comes up the road to relieve me properly, with the word in his mouth and the standing instructions in his pack, and not before." She paused. "The other relief goes home to Batanga with the guild's thanks and his wages counted. He has a daughter. He's been a good warden and a homesick one, and the post only needs one keeper now that it's a keeping and not a siege."</p>
+<p>"Entered," Rizal said. "Both halves."</p>
+<p>"And beside the post," Atom said, "the station."</p>
+<p>He turned to Diego, and the clearing turned with him, because everybody in Daval had known since the Thornpath came out of the green at the tasking's start — fifty-one men of sixty-three, counted out in the open, their captain's wanting answered by a guild that took them at the rate under their own name — that the question of Diego was the question of what a broken guild is <em>for</em>, in a peace.</p>
+<p>"Diego," Atom said. "The Daval road needs wardens the way the post needs a keeper. Not soldiers — the war's done asking for soldiers. Wardens of the road: the crossing kept, the stations walked, travellers brought through the green the way Agapito's line brought them through for thirty years, the landlord's stretch walked by men the forest knows. The guild's companies walk the whole continent and can't be Daval's road-wardens besides. The Thornpath can. Daval work, under Daval's book, at the rate, permanent — a station beside the keeper's post, under your own name and your own captain, beside this guild and not beneath it. The broken guild re-founded on the thing it was always best at, which is this road. What does the Thornpath say?"</p>
+<p>Diego had been very still, and stillness from Diego was a river doing its thinking underground.</p>
+<p>He stood up. On Atom's belt, where it had ridden since the war's last road, hung Diego's water-skin — <em>remember the name when the wanting starts</em>. Atom unhooked it and held it out across the post's step, and the thorn worked into its strap caught the light again, and Diego looked at it for a long moment before he took it.</p>
+<p>"I carried that skin empty through the worst year of my life," Diego said, "and gave it to you on a road in the war because you were the only man I knew whose wanting I trusted. You remembered the name. The wanting started, and the name was remembered, and my fifty-one got work and honour and a captain's pride back out of it. And now you offer us the road itself." He turned the skin over in his hands. "A station beside Agapito's post. Wardens of the Daval road. Under our own name."</p>
+<p>"Under your own name," Atom said. "The Thornpath Company, wardens of the Daval road, entered in Daval's book and the wardens' instructions both. The thorn stays in the strap, Captain. It's in the book that way. Men will read it in fifty years and know whose station it was."</p>
+<p>"Then the Thornpath accepts," Diego said. "We didn't survive the war to be pitied, and we didn't survive it to be absorbed, and we didn't survive it to be thanked and sent home. We survived it to be <em>used</em> — at the work we're for. You've handed us the work we're for, in the country we're from, under the name we bled for." He went down the post's steps to the spring's edge — the spring that had run sweet with poison a season ago and ran clear now — and knelt and filled the water-skin, and drank from it standing, and strapped it on his own belt where it belonged. "The wanting's done, Atom. The skin's full. That's the whole report."</p>
+<p><em>That,</em> Greed sent, quietly, <em>is a man setting down a stone he has carried so long his shoulder had grown around it. Look at him stand straighter. The book should say the Thornpath was re-founded today. It should not say anything about shoulders. Some things a book keeps by not writing them. But between you and me, tamer — I watched him walk into this clearing with fifty-one men and a wanting, and I am watching him now. This is the better picture.</em></p>
+<p>"The book says the Thornpath was re-founded today," Atom said aloud. "Wardens of the Daval road, station beside the keeper's post, under their own name. The rest of it the book keeps the valley's way."</p>
+<p>"The valley's way is noted," Rizal said, and if his voice was not entirely steady, the pencil was.</p>
+<hr />
+<p>They came back out of the green in the long light before dusk, and the clearing knew before it saw them. It knew by the birds. The birds along the landlord's stretch had gone quiet when the walk went in. And the quiet lifted as they came, in a slow ripple down the stretch, the evening chorus starting up section by section behind them like lamps being lit along a road a procession has passed.</p>
+<p>"They're coming back through a forest that's talking," the Compact's master said. "In my father's time they had a word for that. It means the walker is <em>in</em> the forest, not on it. Enter that in whatever book it belongs in."</p>
+<p>Teresa came out of the trees first, Dahon on her shoulder, her boots in her hand and her feet bare and mud to the ankle, exactly as she had gone in. Behind her came the Duke of Daval, also barefoot, also mud to the ankle, carrying his boots in one hand and a basket in the other. Teresa's basket, the one she had carried into these trees since she was a girl, full now with the marsh's first cuttings. The duke was carrying the founder's basket, at the founder's pace, and if he had been told to do it the book never learned it, because Teresa did not give orders she could give by example: you carried what the work needed carried, and rank was not among the things the work needed.</p>
+<p>Bago set the basket down at the post's step with the care of a man setting down something he had been trusted with. He was soaked through with forest damp, scratched along one forearm by thorn, and standing — Atom saw it plainly, and so did everyone — entirely differently than he had stood at noon. Not taller. <em>Planted.</em> Like a thing the ground had agreed to hold.</p>
+<p>"Report," Atom said, because somebody had to say something and the guild's grammar was the only one handy. "For the book."</p>
+<p>"He walked it," Teresa said.</p>
+<p>She said it the way she had said <em>clear</em>, at the spring, at dawn. A measurement. The clearing let out a breath it had been holding since noon — Kulas laughed once, out loud, with relief, and caught himself; Katigbak closed his eyes briefly, like a man whose own difficult sum has come out in somebody else's favour and who is discovering he does not mind.</p>
+<p>"All of it?" Pira asked. "The source, the marsh ground, the deep edge?"</p>
+<p>"All of it," Teresa said. "He went barefoot at the marsh without being told twice. He stepped around the new growth where a man in boots would have stepped through it and never known. At the source he waited the way you wait. Without filling it. The landlord was at the deep edge. It watched him from the treeline the whole length of the old trees. It could have closed the path. The path stayed open. It let him walk its stretch, Duke and all, and it went back into the green when we turned for home, at its own pace, like a landlord who has seen the new tenant and decided the tenancy stands." She looked at Bago, once, directly. "He didn't speak to it. He didn't reach for it. He didn't perform anything. He walked like the ground was listening. It was."</p>
+<p><em>It was,</em> Greed sent, from the shade, in the tone of a creature delivering a verdict he has been turning over all afternoon. <em>I felt the deep edge of this forest settle, tamer, the way you feel a house settle when the right person comes home to it. Not joy. The green does not do joy for dukes. Agreement. The young one put his whole weight down only where the ground said yes, and he does not know he did it, which is the entire qualification. The forest has approved worse men for worse reasons. Today it approved a walker. Enter him.</em></p>
+<p>"Greed says enter him," Atom said aloud.</p>
+<p>"Entered how?" Pio said, pencil up, a clerk at the edge of the largest sentence of his life. "In Lamina they'll want the form of it. Duke Bago, seated by— by what authority do I write? The Emperor proclaimed him. Is this— a confirmation? A coronation? What is the forest's act called, in a book?"</p>
+<p>"It isn't called anything in Lamina's grammar," Atom said. "That's the point of it, and it's why the seat is here and not there. Write it in Daval's book, in Daval's grammar. Duke Bago walked the landlord's stretch with the trapper of URSUS and was let walk it, and takes his seat in the keeping of the deep green, bound to its terms. If Lamina wants a word for it, Lamina can invent one at its leisure. Daval has the fact."</p>
+<p>"And the terms bind him first," Katigbak said — and the factor said it looking at the young duke, not at Atom, making it a statement of the coast's respect and not the guild's instruction. "Before they bind a single charcoal man. That's how the book must read, or the limit is a tax and not a law. The dukedom's own cutting, the dukedom's own works, the dukedom's own roofs — under the count, first, in the open, every year. Say it yourself, Duke. It will read better in the book in your voice than in ours."</p>
+<p>Bago looked at the table. He was nineteen, and barefoot, and scratched, and he had just been approved by a colossal lizard in the only vote his kingdom's oldest law held, and Atom watched him understand — all at once, the way the young understand things, completely and forever — that this was the dukedom: not the seal, not the braid on the folded coat, but this table, this count, this forest, and his own name at the head of the binding.</p>
+<p>"The terms bind the dukedom first," Bago said. "My house cuts under the count, buys under the count, and answers for the count, before any man in Daval is asked to. The limits are entered in Daval's book over my name, and my name is at the head of them, and if the dukedom breaks them the dukedom answers to—" he hesitated, and looked, not at Atom, but at the green "—to the landlord. In the landlord's currency. I've tasted the water today at the source and at the spring, and I know what the currency is. Enter it."</p>
+<p>Pio wrote it. His hand shook for the first three words and then steadied, the way hands do when the sentence gets important enough to hold them.</p>
+<p>And then the terms themselves were entered, in the order the forest keeps its accounts: the year's growth and no more, counted by the Compact's measure, stand by stand; the spring-woods, the filter-marshes and the landlord's stretch closed to the axe forever, as the forest's own ground; the charcoal count set against the fallen and the thinned, Kulas's name beside it; the factors bound first among merchants, Katigbak's objection entered in full beside his house's undertaking; the keeper's post re-manned permanently, Marcela keeper, at the dukedom's charge; the Thornpath station beside it, under its own name; and above them all, at the head of the settlement, the acknowledgement no man at the table had quite known how to say until Teresa said it in four words at noon: <strong>the landlord is the forest's warden</strong>, and men's keeping in Daval is held under his, and Daval's book would carry both keepings in the one record.</p>
+<p>"Read it back," Bago said, when the writing was done, and Pio read it back, all of it, in the clearing, in the dusk coming down, and nobody interrupted and nobody amended, and at the end of the reading the young duke took the dukedom's seal out of his folded coat — the seal he had used twice, both times on other men's paper — and sealed his own book, on his own terms, in a forest clearing, barefoot.</p>
+<p>"That's the first time it's been used properly," he said, half to himself. "My advisers will have a stroke. Enter that too. No — don't enter that."</p>
+<p>"Not entered," Pio said gravely, and did not smile until the duke did.</p>
+<hr />
+<p>The count was made at dusk, aloud, on the post's step, the way the guild made every count: Teresa's company and Atom and Greed at the rate for the Daval work, three silver a day per working pair, the days of the marsh and the terms counted in the open; the Thornpath at the rate beside them, under their own name, their station's wages passing to the dukedom's book from tomorrow; the Compact's hands entered as the forest's own guild lending its count and its master, at Pira's word that the forest's work was the forest's wages, which nobody argued with. And at the bottom of the strongbox, untouched by the count as they had lain through a war and a peace and a continent's worth of roads, lay Lola Ising's two silver. Unspent. The book did not remark on them.</p>
+<p>Then Marcela opened the Kabilan book.</p>
+<p>It was the post's own book, the keeper's book, come down through thirty years of wardens' hands with its one word a year — <em>sleeping, sleeping, sleeping</em> — until the war broke the line and the relief came, and the entries had grown strange: the hollow quiet, the spring running clear, the birds half-returned, and then the sweet year, entered in tastes and drowsiness and a blank where the word should be, because the relief warden had not known how to fill it.</p>
+<p>She turned to the new page. The clearing had gone quiet again — the last quiet of the day, the best one, with the lamps lit in the post's window and the green going dark beyond the lamplight.</p>
+<p>"The year's entry is due under one word. That's the standing instruction. One word, once a year, in the keeper's hand." She looked at the blank she had kept. "I know the word now. I've known it since the marsh took hold, if I'm honest, but a keeper writes it when it's true and not when it's hoped, and it's true tonight — the post manned, the road wardened, the landlord at his keeping and the dukedom bound to it, and the spring running clear over all of it."</p>
+<p>She wrote it, in her careful relief warden's hand, one word, the first entry of the restored keeping:</p>
+<p><em>keeping.</em></p>
+<p>"There," she said. "It's one word again at last. It took the book long enough to learn a new one. Thirty years of <em>sleeping</em>, and then the war, and then the blank — and now this. The next keeper stands on that. Let her stand well."</p>
+<p><em>Sleeping was the old word because sleeping was the old truth,</em> Greed sent, as Atom checked the bear's straps one last time by lamplight, for the night. <em>The ancients slept and men watched them sleep and called it keeping, and it was not keeping, it was waiting. This—</em> the send went out toward the dark green <em>—this is keeping. The word fits the work now. Tell the warden the bear approves of her hand. It is a plain hand and it writes plain true things, and there are not enough of either in the world's books.</em></p>
+<p>"Greed says he approves of your hand, Keeper," Atom said aloud. "Plain hand, plain true things."</p>
+<p>"Tell the bear the keeper approves of his growing," Marcela said, without looking up from the book she was closing. "Plain work, plainly done. There aren't enough of either of those either."</p>
+<p>They went down the Daval road in the morning — Teresa's company, and Atom, and Rizal with two books now where the road had given him one — past the Thornpath's new station, where Diego's men were already clearing the station ground with the proprietary violence of men building their own home, and Balat lay in the new sun like a foundation stone that breathed. Diego stood at the station's edge with his full water-skin on his belt and watched the guild pass, and raised a hand, and Atom raised one back, and nothing else was said, because everything else had been.</p>
+<p>Far behind them, over the green, a thin line of smoke stood up into the morning where no smoke had stood for two years — the Compact's forge, breathing again at the forest's edge. Teresa saw it. Teresa, who had set her own fire at that forge in another season, looked at the smoke for the length of three strides, said nothing at all, and walked on — and the book entered the smoke without comment, as a thing seen on the Daval road, at a founder's pace, in its own good time.</p>
+<p>Daval was quiet behind them. The south of the continent had its keeping again — post, station, limit and law — and the road north was open, and the guild went up it at the forest's pace, which Teresa set, and nobody hurried her.</p>
+<p><em>End of Chapter 98</em></p>
+<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 98, \"t\": \"The Forest's Terms\", \"url\": \"chapter98.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(98)===-1){_rd.push(98);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter97.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter99.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><script>
+(function(){
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var mb=document.getElementById('menuBtn'),mm=document.getElementById('mainMenu');
+if(mb&&mm){mb.addEventListener('click',function(){var open=mm.classList.toggle('open');mb.setAttribute('aria-expanded',String(open));mb.textContent=open?'\u2715 Close':'\u2630 Menu';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.classList.contains('open')){mm.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='\u2630 Menu';mb.focus();}});}
+var S=load('gowReader',{});
+function applyS(){var d=document.documentElement;
+if(S.theme)d.setAttribute('data-theme',S.theme);else d.removeAttribute('data-theme');
+if(S.font)d.setAttribute('data-font',S.font);else d.removeAttribute('data-font');
+if(S.fs)d.style.setProperty('--fs',S.fs+'px');else d.style.removeProperty('--fs');
+if(S.lh)d.style.setProperty('--lh',S.lh);else d.style.removeProperty('--lh');
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',String((S.theme||'dim')===b.getAttribute('data-theme-set')));});
+document.querySelectorAll('[data-font-set]').forEach(function(b){b.setAttribute('aria-pressed',String((S.font||'serif')===b.getAttribute('data-font-set')));});
+document.querySelectorAll('[data-lh-set]').forEach(function(b){b.setAttribute('aria-pressed',String(String(S.lh||'1.85')===b.getAttribute('data-lh-set')));});
+save('gowReader',S);}
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){S.theme=b.getAttribute('data-theme-set');applyS();});});
+document.querySelectorAll('[data-font-set]').forEach(function(b){b.addEventListener('click',function(){S.font=b.getAttribute('data-font-set');applyS();});});
+document.querySelectorAll('[data-lh-set]').forEach(function(b){b.addEventListener('click',function(){S.lh=b.getAttribute('data-lh-set');applyS();});});
+document.querySelectorAll('[data-fs]').forEach(function(b){b.addEventListener('click',function(){var dlt=parseInt(b.getAttribute('data-fs'),10);var cur=S.fs||17;S.fs=dlt===0?17:Math.min(22,Math.max(14,cur+dlt));applyS();});});
+applyS();
+document.querySelectorAll('.chapsearch').forEach(function(inp){
+inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();var drop=inp.parentElement;
+drop.querySelectorAll('a').forEach(function(a){a.style.display=(!q||a.textContent.toLowerCase().indexOf(q)>-1)?'':'none';});
+drop.querySelectorAll('.acthead').forEach(function(h){var vis=false;var el=h.nextSibling;
+while(el&&!(el.classList&&el.classList.contains('acthead'))){if(el.tagName==='A'&&el.style.display!=='none')vis=true;el=el.nextSibling;}
+h.style.display=vis?'':'none';});});});
+var BMS=load('gowBookmarks',[]);
+document.querySelectorAll('.bmbtn').forEach(function(btn){
+var n=parseInt(btn.getAttribute('data-bm'),10);
+function paint(){var on=BMS.some(function(b){return b.n===n;});btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'\uD83D\uDD16 Bookmarked':'\uD83D\uDD16 Bookmark this chapter';}
+btn.addEventListener('click',function(){var i=BMS.findIndex(function(b){return b.n===n;});
+if(i>-1)BMS.splice(i,1);else BMS.push({n:n,t:btn.getAttribute('data-title'),url:btn.getAttribute('data-url')});
+save('gowBookmarks',BMS);paint();});
+paint();});
+var tt=document.getElementById('toTop');
+if(tt){window.addEventListener('scroll',function(){tt.style.display=window.scrollY>600?'block':'none';},{passive:true});
+tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+var isx=document.getElementById('idxSearch');
+if(isx){isx.addEventListener('input',function(){var q=isx.value.trim().toLowerCase();
+document.querySelectorAll('.actgroup').forEach(function(g){var vis=0;
+g.querySelectorAll('a.card').forEach(function(c){var m=!q||(c.getAttribute('data-search')||'').indexOf(q)>-1;c.style.display=m?'':'none';if(m)vis++;});
+g.style.display=vis?'':'none';});});}
+document.querySelectorAll('.actprog').forEach(function(el){
+var lo=parseInt(el.getAttribute('data-lo'),10),hi=parseInt(el.getAttribute('data-hi'),10);var read=load('gowRead',[]);
+var cnt=0;for(var i=lo+1;i<=hi;i++){if(read.indexOf(i)>-1)cnt++;}
+var tot=hi-lo;el.innerHTML='You have read '+cnt+' of '+tot+' chapters in this act<div class="bar"><i style="width:'+(tot?Math.round(cnt/tot*100):0)+'%"></i></div>';});
+var bml=document.getElementById('bmList');
+if(bml){function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function renderBM(){var items=load('gowBookmarks',[]);var sec=document.getElementById('bookmarks');
+if(!items.length){sec.style.display='none';return;}
+sec.style.display='block';
+bml.innerHTML=items.slice().sort(function(a,b){return a.n-b.n;}).map(function(b){
+return '<div class="card" style="cursor:default"><span class="num">CHAPTER '+b.n+'</span><span class="title">'+esc(b.t)+'</span><span class="sub"><a href="'+b.url+'">Resume reading \u2192</a> &nbsp; <button class="bmremove" data-rm="'+b.n+'">Remove</button></span></div>';}).join('');
+bml.querySelectorAll('[data-rm]').forEach(function(btn){btn.addEventListener('click',function(){
+var n=parseInt(btn.getAttribute('data-rm'),10);save('gowBookmarks',load('gowBookmarks',[]).filter(function(b){return b.n!==n;}));renderBM();});});}
+renderBM();}
+})();
+</script></body></html>
