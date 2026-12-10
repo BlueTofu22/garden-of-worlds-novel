@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 41 — The Weight of the Register — Garden of Worlds Novel</title><style>
+body{margin:0;background:#07090d;color:#e8e4d8;font-family:Georgia,'Times New Roman',serif}
+.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 16px;background:#0a0d12;border-bottom:1px solid #2c3a2e}
+.toolbar .brand{color:#c9a227;text-decoration:none;letter-spacing:3px;font-size:15px}
+.toolbar .tools{display:flex;gap:2px 10px;flex-wrap:wrap;align-items:center}
+.toolbar .tools a{color:#e8e4d8;text-decoration:none;font-size:14px;letter-spacing:1px;padding:11px 7px;display:inline-block}
+.toolbar .tools a:hover{color:#c9a227}
+#musicBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:rgba(10,13,18,.82);color:#b9b2a0;border:1px solid #2c3a2e;border-radius:999px;padding:7px 13px;font-family:Georgia,serif;font-size:12px;letter-spacing:1px;cursor:pointer}
+#musicBtn:hover{color:#c9a227;border-color:#c9a227}
+.chapmenu{position:relative}
+.chapmenu summary{cursor:pointer;list-style:none;color:#e8e4d8;font-size:14px;letter-spacing:1px;padding:11px 7px}
+.chapmenu summary::-webkit-details-marker{display:none}
+.chapmenu summary:hover{color:#c9a227}
+.chapmenu .drop{position:absolute;right:0;top:calc(100% + 10px);background:#0d120c;border:1px solid #2c3a2e;min-width:270px;max-height:70vh;overflow:auto;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.chapmenu .drop a{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid #22301f;font-size:14px;letter-spacing:0}
+.chapmenu .drop a:last-child{border-bottom:none}
+.chapmenu .drop a span{color:#7d7663;font-size:11px;letter-spacing:1px;white-space:nowrap}
+.chapmenu .drop .acthead{color:#c9a227;font-size:11px;letter-spacing:3px;padding:13px 14px 7px;border-bottom:1px solid #22301f;background:#0a0d12}
+#progressBar{position:fixed;top:0;left:0;height:3px;width:0;background:#c9a227;z-index:60}
+.kicker{color:#c9a227;font-size:12px;letter-spacing:4px;text-align:center;margin:2px 0 10px}
+.topnav{display:flex;justify-content:space-between;gap:12px;margin:14px 0 26px;padding-bottom:13px;border-bottom:1px solid #2c3a2e}
+.topnav a{font-size:13.5px;text-decoration:none}
+.grouphead{color:#c9a227;font-size:15px;letter-spacing:3px;margin:36px 0 16px}
+.continuebtn{display:block;text-align:center;background:#c9a227;color:#0a0d12;padding:14px 20px;font-size:16px;letter-spacing:1px;text-decoration:none;border-radius:6px;margin:24px 0 6px}
+.continuebtn:hover{background:#dcb93a}
+main{max-width:680px;margin:0 auto;padding:28px 24px 60px;background:rgba(6,8,11,.84);box-shadow:0 0 44px rgba(0,0,0,.55)}
+h1{font-size:28px;letter-spacing:2px;color:#c9a227;font-weight:normal;line-height:1.3}
+h2{font-size:21px;color:#e8e4d8;font-weight:normal;margin-top:36px;line-height:1.4}
+h3{font-size:17px;color:#c9a227;font-weight:normal;margin-top:28px}
+p,li{font-size:17px;line-height:1.85;color:#ddd7c6}
+a{color:#c9a227}
+hr{border:none;border-top:1px solid #2c3a2e;margin:36px 0}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px}
+th,td{border:1px solid #2c3a2e;padding:8px 10px;text-align:left;line-height:1.5;vertical-align:top}
+th{color:#c9a227;letter-spacing:1px}
+blockquote{border-left:3px solid #c9a227;margin:20px 0;padding:4px 0 4px 18px;color:#b9b2a0;font-style:italic}
+.card{display:block;border:1px solid #2c3a2e;background:#0d120c;padding:20px 22px;margin:0 0 16px;text-decoration:none}
+.card .num{font-size:12px;letter-spacing:2px;color:#7d7663}
+.card .title{display:block;margin-top:6px;font-size:20px;color:#e8e4d8}
+.card .sub{display:block;margin-top:6px;font-size:13px;color:#b9b2a0;line-height:1.5}
+a.card:hover{border-color:#c9a227}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid #2c3a2e}
+.nav a{font-size:15px;text-decoration:none}
+footer{text-align:center;padding:20px;color:#7d7663;font-size:13px}
+.tagline{color:#b9b2a0;font-size:15px;line-height:1.7;text-align:center;max-width:520px;margin:10px auto 26px}
+.credit{text-align:center;color:#7d7663;letter-spacing:1px;font-size:14px}
+.head{text-align:center;padding-top:14px}
+/* === Reader themes, settings & accessibility (persisted via localStorage 'gowReader') === */
+:root{--bg:#07090d;--surface:#0a0d12;--card:#0d120c;--mainbg:rgba(6,8,11,.84);--text:#e8e4d8;--body:#ddd7c6;--muted:#b9b2a0;--faint:#a79d84;--border:#2c3a2e;--accent:#c9a227;--accent-text:#0a0d12;--ov1:rgba(7,9,13,.45);--ov2:rgba(7,9,13,.62);--fs:17px;--lh:1.85;--read-font:Georgia,'Times New Roman',serif}
+html[data-theme="dark"]{--bg:#000000;--surface:#060606;--card:#0a0a0a;--mainbg:rgba(0,0,0,.92);--ov1:rgba(0,0,0,.55);--ov2:rgba(0,0,0,.78)}
+html[data-theme="light"]{--bg:#f4efe3;--surface:#ece4cf;--card:#faf6ec;--mainbg:rgba(250,246,236,.95);--text:#2a2519;--body:#3a3320;--muted:#5d5646;--faint:#5d5646;--border:#c6ba9c;--accent:#8a6d1c;--accent-text:#fff8e7;--ov1:rgba(244,239,227,.50);--ov2:rgba(244,239,227,.74)}
+html[data-font="sans"]{--read-font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+body{background:var(--bg);color:var(--text)}
+.toolbar{background:var(--surface);border-bottom-color:var(--border)}
+.toolbar .brand{color:var(--accent)}
+.toolbar .tools a{color:var(--text)}
+.toolbar .tools a:hover,.chapmenu summary:hover{color:var(--accent)}
+.toolbar .tools a.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.chapmenu summary{color:var(--text)}
+.chapmenu summary.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.chapmenu .drop{background:var(--card);border-color:var(--border)}
+.chapmenu .drop a{border-bottom-color:var(--border)}
+.chapmenu .drop a span{color:var(--faint)}
+.chapmenu .drop .acthead{color:var(--accent);background:var(--surface);border-bottom-color:var(--border)}
+main{background:var(--mainbg)}
+h1{color:var(--accent)}
+h3{color:var(--accent)}
+p,li{color:var(--body);font-size:var(--fs);line-height:var(--lh);font-family:var(--read-font)}
+a{color:var(--accent)}
+hr{border-top-color:var(--border)}
+th,td{border-color:var(--border)}
+th{color:var(--accent)}
+blockquote{border-left-color:var(--accent);color:var(--muted)}
+.card{background:var(--card);border-color:var(--border)}
+.card .num{color:var(--faint)}
+.card .title{color:var(--text)}
+.card .sub{color:var(--muted)}
+a.card:hover{border-color:var(--accent)}
+.nav{border-top-color:var(--border)}
+.topnav{border-bottom-color:var(--border)}
+footer{color:var(--faint)}
+.tagline{color:var(--muted)}
+.credit{color:var(--faint)}
+.kicker{color:var(--accent)}
+.grouphead{color:var(--accent)}
+.continuebtn{background:var(--accent);color:var(--accent-text)}
+.continuebtn:hover{background:var(--accent);filter:brightness(1.12)}
+#progressBar{background:var(--accent)}
+#musicBtn{position:static;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:9px 13px;min-height:44px;font-size:12px}
+#musicBtn:hover{color:var(--accent);border-color:var(--accent)}
+.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--accent);color:var(--accent-text);padding:12px 18px;font-size:15px;text-decoration:none}
+.skip:focus{left:10px;top:10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.menubtn{display:none;background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-family:Georgia,serif;font-size:15px;letter-spacing:1px;cursor:pointer;min-height:44px}
+.menubtn:hover{color:var(--accent);border-color:var(--accent)}
+.rdrop{min-width:300px;padding:14px}
+.rdrop .rrow{margin-bottom:12px}
+.rdrop .rrow:last-child{margin-bottom:2px}
+.rdrop .rlabel{display:block;font-size:11px;letter-spacing:2px;color:var(--faint);margin-bottom:6px}
+.rdrop .rbtns{display:flex;gap:6px;flex-wrap:wrap}
+.rbtn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:Georgia,serif;font-size:13.5px;cursor:pointer;min-height:44px}
+.rbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.chapsearch{width:calc(100% - 24px);margin:10px 12px;padding:11px 12px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;font-family:Georgia,serif;font-size:15px;box-sizing:border-box}
+.searchwrap{margin:20px 0 6px}
+.searchwrap label{display:block;font-size:11px;letter-spacing:3px;color:var(--accent);margin-bottom:8px}
+.searchwrap input{width:100%;box-sizing:border-box;padding:13px 14px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;font-family:Georgia,serif;font-size:16px}
+.chapmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 10px;color:var(--muted);font-size:13.5px}
+.bmbtn{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:9px 15px;font-family:Georgia,serif;font-size:13.5px;cursor:pointer;min-height:44px}
+.bmbtn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+#toTop{position:fixed;left:14px;bottom:14px;z-index:50;width:48px;height:48px;border-radius:50%;background:var(--surface);color:var(--muted);border:1px solid var(--border);font-size:19px;cursor:pointer;display:none}
+#toTop:hover{color:var(--accent);border-color:var(--accent)}
+.actprog{font-size:12.5px;color:var(--faint);letter-spacing:1px;margin:-6px 0 16px}
+.actprog .bar{height:5px;background:var(--surface);border:1px solid var(--border);border-radius:3px;margin-top:5px;overflow:hidden}
+.actprog .bar i{display:block;height:100%;background:var(--accent)}
+.spotlight{position:relative;z-index:2;clear:both;border:1px solid var(--accent);background:var(--card);padding:22px;margin:30px 0 12px;text-align:center}
+.spotlight img{width:100%;max-width:340px;height:auto;display:block;margin:0 auto 14px;border:1px solid var(--border)}
+.spotlight .sname{font-size:24px;letter-spacing:3px;color:var(--text)}
+.spotlight .stitle{color:var(--accent);letter-spacing:2px;font-size:13px;margin-top:4px}
+.spotlight p{font-size:15.5px}
+.spotlight .quote{font-style:italic;color:var(--muted)}
+.bmremove{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:6px 11px;cursor:pointer;font-family:Georgia,serif;min-height:40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (max-width:760px){
+.menubtn{display:inline-block}
+.toolbar .tools{display:none;width:100%;flex-direction:column;align-items:stretch;gap:2px}
+.toolbar .tools.open{display:flex}
+.toolbar .tools>a{min-height:44px;display:flex;align-items:center;padding:10px 7px}
+.toolbar .tools .chapmenu summary{min-height:44px;display:flex;align-items:center}
+.chapmenu .drop{position:static;max-height:55vh;box-shadow:none;width:auto;min-width:0}
+.rdrop{min-width:0}
+#musicBtn{align-self:flex-start}
+}
+
+.bgfix{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
+.bgfix img{width:100%;height:100%;object-fit:cover;object-position:center 15%;opacity:.45;display:block}
+.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ov1),var(--ov2))}
+main,footer{position:relative;z-index:1}
+</style><script>(function(){try{var s=JSON.parse(localStorage.getItem('gowReader')||'{}');var d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.font)d.setAttribute('data-font',s.font);if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh',s.lh);}catch(e){}})();</script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="bgfix" aria-hidden="true"><img src="archimedes-bg.jpg" alt=""></div>
+<header><nav class="toolbar" aria-label="Main"><a class="brand" href="index.html">GARDEN OF WORLDS</a>
+<button id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="mainMenu">&#9776; Menu</button>
+<div class="tools" id="mainMenu"><a href="index.html">Home</a><details class="chapmenu"><summary class="active" aria-current="page" aria-label="Open the chapter list">Chapters &#9662;</summary><div class="drop"><input class="chapsearch" type="search" placeholder="Jump to a chapter…" aria-label="Search chapters by number or title"><div class="acthead">ACT I — THE UNCHOSEN</div><a href="chapter1.html">The Gardener and the Unchosen<span>CHAPTER 1</span></a><a href="chapter2.html">The Greediest Bear<span>CHAPTER 2</span></a><a href="chapter3.html">The Ordinary Tamer<span>CHAPTER 3</span></a><a href="chapter4.html">The First Test<span>CHAPTER 4</span></a><a href="chapter5.html">The Permit<span>CHAPTER 5</span></a><a href="chapter6.html">Small Jobs<span>CHAPTER 6</span></a><a href="chapter7.html">The River Job<span>CHAPTER 7</span></a><a href="chapter8.html">What the Mountain Keeps<span>CHAPTER 8</span></a><a href="chapter9.html">Forty Silver<span>CHAPTER 9</span></a><a href="chapter10.html">The Long Road<span>CHAPTER 10</span></a><a href="chapter11.html">The Winter Sum<span>CHAPTER 11</span></a><a href="chapter12.html">Three Years<span>CHAPTER 12</span></a><a href="chapter13.html">The Grown Pair<span>CHAPTER 13</span></a><a href="chapter14.html">The Grey Sow<span>CHAPTER 14</span></a><a href="chapter15.html">Stations<span>CHAPTER 15</span></a><div class="acthead">ACT II — THE GUILD</div><a href="chapter16.html">The River Season<span>CHAPTER 16</span></a><a href="chapter17.html">What the Water Gives<span>CHAPTER 17</span></a><a href="chapter18.html">Stations at the Ford<span>CHAPTER 18</span></a><a href="chapter19.html">Pedigree Weather<span>CHAPTER 19</span></a><a href="chapter20.html">The Door, Offered<span>CHAPTER 20</span></a><a href="chapter21.html">The Wallow Rota<span>CHAPTER 21</span></a><a href="chapter22.html">Luke's Winter<span>CHAPTER 22</span></a><a href="chapter23.html">The High Pass<span>CHAPTER 23</span></a><a href="chapter24.html">The Boy the Fee Ate<span>CHAPTER 24</span></a><a href="chapter25.html">What Corin Offered<span>CHAPTER 25</span></a><a href="chapter26.html">The Sum, Again<span>CHAPTER 26</span></a><a href="chapter27.html">The Salt Shore<span>CHAPTER 27</span></a><a href="chapter28.html">The Tiger in the Salt<span>CHAPTER 28</span></a><a href="chapter29.html">The River Plains<span>CHAPTER 29</span></a><a href="chapter30.html">The Bull of the Plains<span>CHAPTER 30</span></a><a href="chapter31.html">The Coast Road<span>CHAPTER 31</span></a><a href="chapter32.html">The Bird in the Storm<span>CHAPTER 32</span></a><a href="chapter33.html">The Crossing<span>CHAPTER 33</span></a><a href="chapter34.html">The Gorilla Chooses<span>CHAPTER 34</span></a><a href="chapter35.html">The Wild South<span>CHAPTER 35</span></a><a href="chapter36.html">The Mantis in the Deep Green<span>CHAPTER 36</span></a><a href="chapter37.html">The Long Road Home<span>CHAPTER 37</span></a><a href="chapter38.html">URSUS<span>CHAPTER 38</span></a><a href="chapter39.html">The Job Nobody Priced<span>CHAPTER 39</span></a><a href="chapter40.html">Stations, Again<span>CHAPTER 40</span></a><div class="acthead">ACT III — THE EMPIRE</div><a href="chapter41.html">The Weight of the Register<span>CHAPTER 41</span></a><a href="chapter42.html">Work That Isn't Seen<span>CHAPTER 42</span></a><a href="chapter43.html">The Kind Prince<span>CHAPTER 43</span></a><a href="chapter44.html">The Paper War<span>CHAPTER 44</span></a><a href="chapter45.html">The Worst of the Brothers<span>CHAPTER 45</span></a><a href="chapter46.html">The Survey<span>CHAPTER 46</span></a><a href="chapter47.html">The Charter Duel<span>CHAPTER 47</span></a><a href="chapter48.html">The Warning<span>CHAPTER 48</span></a><a href="chapter49.html">The Shield<span>CHAPTER 49</span></a><a href="chapter50.html">The Captain's Measure<span>CHAPTER 50</span></a><a href="chapter51.html">Rain Over Lamina<span>CHAPTER 51</span></a><a href="chapter52.html">The Silk Court<span>CHAPTER 52</span></a><a href="chapter53.html">The File<span>CHAPTER 53</span></a><a href="chapter54.html">The Appointment<span>CHAPTER 54</span></a><a href="chapter55.html">The Eve of the Banner<span>CHAPTER 55</span></a><a href="chapter56.html">The First Banner<span>CHAPTER 56</span></a><a href="chapter57.html">The Hills' Case<span>CHAPTER 57</span></a><a href="chapter58.html">The Salt Queen Rises<span>CHAPTER 58</span></a><a href="chapter59.html">The King at Sea<span>CHAPTER 59</span></a><a href="chapter60.html">The Tree Line Closes<span>CHAPTER 60</span></a><a href="chapter61.html">The Loyal Declarations<span>CHAPTER 61</span></a><a href="chapter62.html">The Guilds Choose<span>CHAPTER 62</span></a><a href="chapter63.html">First Blood<span>CHAPTER 63</span></a><a href="chapter64.html">The Divided Map<span>CHAPTER 64</span></a><a href="chapter65.html">The March East<span>CHAPTER 65</span></a><a href="chapter66.html">The East Opens<span>CHAPTER 66</span></a><a href="chapter67.html">The Hills Refuse<span>CHAPTER 67</span></a><a href="chapter68.html">The Emperor's Hand<span>CHAPTER 68</span></a><a href="chapter69.html">The Salt War<span>CHAPTER 69</span></a><a href="chapter70.html">The Dike Battle<span>CHAPTER 70</span></a><a href="chapter71.html">The Road Home<span>CHAPTER 71</span></a><a href="chapter72.html">The Long Sail<span>CHAPTER 72</span></a><a href="chapter73.html">The Deep Green War<span>CHAPTER 73</span></a><a href="chapter74.html">Graciano's Day<span>CHAPTER 74</span></a><a href="chapter75.html">The Plains<span>CHAPTER 75</span></a><div class="acthead">ACT IV — THE CONTINENT</div><a href="chapter76.html">The Counting<span>CHAPTER 76</span></a><a href="chapter77.html">The Empty Chairs<span>CHAPTER 77</span></a><a href="chapter78.html">Sebu's Terms<span>CHAPTER 78</span></a><a href="chapter79.html">The Hills' Duke<span>CHAPTER 79</span></a><a href="chapter80.html">Salt and Grain<span>CHAPTER 80</span></a><a href="chapter81.html">The Healers' Reckoning<span>CHAPTER 81</span></a><a href="chapter82.html">The Correction at Work<span>CHAPTER 82</span></a><a href="chapter83.html">The Steered Contract<span>CHAPTER 83</span></a><a href="chapter84.html">The Companies<span>CHAPTER 84</span></a><a href="chapter85.html">The Asking<span>CHAPTER 85</span></a><a href="chapter86.html">The Warden's Book<span>CHAPTER 86</span></a><a href="chapter87.html">The Night Thunder<span>CHAPTER 87</span></a><a href="chapter88.html">The Grandfather's Circuit<span>CHAPTER 88</span></a><a href="chapter89.html">The Pearl of the Pans<span>CHAPTER 89</span></a><a href="chapter90.html">The Hungry Year<span>CHAPTER 90</span></a><a href="chapter91.html">The Green Sacrifice<span>CHAPTER 91</span></a><a href="chapter92.html">The Harbour Mother<span>CHAPTER 92</span></a><a href="chapter93.html">The Lake That Breathes<span>CHAPTER 93</span></a><a href="chapter94.html">The Strait's Weather<span>CHAPTER 94</span></a><a href="chapter95.html">The Storm's Eye<span>CHAPTER 95</span></a><a href="chapter96.html">The Sweet Spring<span>CHAPTER 96</span></a><a href="chapter97.html">The Landlord's Rent<span>CHAPTER 97</span></a><a href="chapter98.html">The Forest's Terms<span>CHAPTER 98</span></a><a href="chapter99.html">The Light Out of Season<span>CHAPTER 99</span></a><a href="chapter100.html">The Roost Restored<span>CHAPTER 100</span></a><a href="chapter101.html">The Mountain Walks<span>CHAPTER 101</span></a><a href="chapter102.html">The Road Moved<span>CHAPTER 102</span></a><a href="chapter103.html">The Stirring at the Heart<span>CHAPTER 103</span></a><a href="chapter104.html">The Road to the Moon Lake<span>CHAPTER 104</span></a><a href="chapter105.html">The First Keeper<span>CHAPTER 105</span></a><a href="chapter106.html">The Testing<span>CHAPTER 106</span></a><a href="chapter107.html">The Understanding<span>CHAPTER 107</span></a><a href="chapter108.html">The Submission<span>CHAPTER 108</span></a><a href="chapter109.html">The Acknowledgement<span>CHAPTER 109</span></a><a href="chapter110.html">The Quiet Continent<span>CHAPTER 110</span></a></div></details><a href="characters.html">Characters</a><a href="sigils.html">Sigils</a><a href="map.html">Map</a><a href="index.html#bookmarks">Bookmarks</a><details class="chapmenu readerset"><summary aria-label="Reader settings">Reader &#9881;</summary><div class="drop rdrop" role="group" aria-label="Reader settings">
+<div class="rrow"><span class="rlabel">THEME</span><div class="rbtns"><button class="rbtn" data-theme-set="dim" aria-pressed="false">Dim</button><button class="rbtn" data-theme-set="dark" aria-pressed="false">Dark</button><button class="rbtn" data-theme-set="light" aria-pressed="false">Light</button></div></div>
+<div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
+<div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
+<div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
+</div></details></div></nav><div id="progressBar"></div></header>
+<main id="content"><div class="kicker">ACT III · THE EMPIRE</div><h1>Chapter 41 — The Weight of the Register</h1><div class="topnav"><a href="chapter40.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter42.html">Next chapter →</a></div><div class="chapmeta"><span>&#9201; ~34 min read</span><button class="bmbtn" data-bm="41" data-title="The Weight of the Register" data-url="chapter41.html" aria-pressed="false">&#128278; Bookmark this chapter</button></div>
+<p>Spring came to Alaya the way a creditor comes to a house that has finally paid: politely, in daylight, and with a long memory for everything promised in the winter.</p>
+<p>The lane held. That was the first fact of the season, and the valley checked it the way it checked all important facts — by using it, hard, from the first thaw. Carts went up loaded and came down loaded. The drain sang in the dark underneath, taking the hill's meltwater for free, asking nothing, and the bank above the funnel — the bank Greed had argued with, in the autumn, with his whole body — sat in its new seat with green already showing at the torn edge, where Teresa's saved roots were holding the hill the way they had always held it: from inside.</p>
+<p>"You are inspecting it again," Gabriela said from the lane's head, where Habagat was riding the morning's first warm air in slow, pleased circles. "The lane has begun to feel <em>watched</em>."</p>
+<p>"The lane slipped once," Atom said.</p>
+<p>Greed, who had stopped at the funnel to consider the bank with the proprietary attention of a creature reviewing his own work, sent his opinion into Atom's mind with the whole subject in it, the way his sends ran now.</p>
+<p><em>The bank is sitting well. It has learned the place.</em></p>
+<p>"It has," Atom said aloud, in the open lane, in front of Gabriela and two carters and Kiko's entire herd, which was occupying the lower switchback in the manner of a small, bearded parliament. "You taught it the place. There's a difference."</p>
+<p>"Write it in the log, Rizal," Atom said.</p>
+<p>"It is written," Rizal said. "Under <em>tolls, unofficial</em>. The book grows stranger and more accurate in equal measure. I have stopped being able to tell the difference, and decided that is the book working."</p>
+<hr />
+<p>Rosa's shop on a market morning was the valley's second government, and everybody in Alaya understood the order of the two.</p>
+<p>"The bear," Rosa said as Atom ducked in with the morning's list, "is not coming behind the counter."</p>
+<p>"He's in the doorway."</p>
+<p>"He is <em>occupying</em> the doorway, which in a shop is the same thing wearing a bigger coat. Pilar, tell him what his bear owes for it."</p>
+<p>"Nothing," Pilar said, without looking up from the day-book. "The doorway is a station. Stations are paid, not charged. I have entered him as <em>furniture, load-bearing</em>, under the lane's accounts — whose surplus you have already spent twice in your head on a new axle and Hazel's winter stock, and which therefore stands at exactly what it stood at yesterday. Twenty silver in the box, all shares paid, and two at the bottom that are not ours to spend, and are not entered as spent, ever, in any book I keep."</p>
+<p>"She's better at that speech than you are now," Rosa said, with enormous satisfaction. "I taught her the accounts. I did not teach her the <em>sermon</em>. The sermon she grew herself, like a herb."</p>
+<p>"I learned the sermon," Pilar said, "from listening to you refuse credit to the Greywater factor's clerk in three languages, one of which you invented during the refusal."</p>
+<p>Alex came in by the side door while the laughter was still going, the way he had taken to coming into places since the winter — not slowly, exactly; Alex would have bitten anyone who said slowly; but <em>economically</em>, a man counting a currency he had once thrown around. His plain instructor's coat hung on a frame the road had thinned, and behind him stood his grey wolf — Wind, scarred ear, old soldier's eyes — who reviewed Greed's choice of billet, approved it, and sat in the sun to do nothing at a professional standard.</p>
+<p>"You're all laughing," Alex said, "which means either the flour's come or somebody's died well. Which?"</p>
+<p>"Neither. Pilar did the strongbox sermon. Sit down before you fall down, and if you say you're not tired I'll put it in the day-book as a debt, because this shop does not accept false coin."</p>
+<p>"I am not tired. I am <em>arriving</em>. There is a difference, and the difference is the whole of me." He sat, though, without conceding the chair had won. "I came because there's a rider on the Greywater road with more seals on his satchel than a wedding contract, asking at the mill for the guild. Not the council. Not the shop. The <em>guild</em>, by name — URSUS — in a valley where until last year the only people who used that name were in this room."</p>
+<p>The shop went quiet — not alarm; Alaya had used up its alarm on mountains — but <em>attention</em>, the whole room turning the way a field turns when the wind changes.</p>
+<p>"Seals," Rosa said. "How many?"</p>
+<p>"Too many to count at a mill door. Enough that the miller sent his boy running, and the miller's boy does not run for less than a fire or a wedding."</p>
+<hr />
+<p>The rider came up the lane at the second hour, and the whole valley, without being summoned, arranged itself somewhere it could see him pass.</p>
+<p>"The registrar's office at the valley town. For the guild URSUS, lowest class, of Alaya. A commendation. To be delivered to the guildmaster's hand, and the delivery witnessed."</p>
+<p>"I'm Atom. This is the guild. You're looking at most of it. The rest is up the lane arguing with a hillside, and it'll be down by dinner."</p>
+<p>"You are the guildmaster," he said, carefully.</p>
+<p>"On market days. The rest of the week I'm the man who checks the bear's straps. It's the same man. The job's mostly straps."</p>
+<p>Something in the rider's face — some instruction about the dignity of the delivery — gave up, and was replaced by something younger. "They told me at the office to expect—" He stopped.</p>
+<p>"Paper?" Atom said.</p>
+<p>"<em>More</em>," the rider said, with feeling. "Sir."</p>
+<p>It was heavy. Not with parchment — there were only two sheets — but with <em>seals</em>.</p>
+<p>Seven of them. Down the foot of the second sheet and up its margin, in wax of three colours: the valley registrar's seal, which Atom knew; the valley town office's; the provincial registry's, which he had seen once, on the charter copy that went up the chain of offices in the autumn; and four more he did not know at all — a seal with a tower, a seal with a set of scales, a seal with a bird he could not name, and at the very foot, in dark wax, a seal no bigger than a thumbnail carrying nothing but a ring of fine, unreadable lettering around a single upright line, like a road, or a blade, or the stroke of a pen that had signed nothing yet.</p>
+<p>"Seven," Rosa said over his shoulder, in the tone of a woman counting eggs in another woman's basket. "I've buried husbands of women who got fewer seals on their wedding papers. What did we <em>do</em>?"</p>
+<p>"We fixed a lane."</p>
+<p>"Read it," Alex said quietly. "Aloud. Paper that arrives with witnesses should be read with witnesses. That's not manners. That's armour."</p>
+<p>Atom read it aloud.</p>
+<p>For most of its length it was exactly what it claimed to be: a commendation. The registrar's office recorded the restoration of the Alaya lane and the clearing of the imperial drain beneath it — <em>works of public benefit, executed in three days, at a cost of fourteen silver, every hand paid at the same day rate, in the open</em> — and commended the guild URSUS, lowest class, for <em>promptness, order, and a standard of public accounting which the office is pleased to hold up</em>. There was a line for the drain — <em>an imperial work of the conquest years, recovered to service</em> — which Rizal received with the stillness of a man watching his own name go into a book he did not keep. There was a line for the stations. And there was a line Atom read twice, the second time more slowly:</p>
+<p>"<em>— the office notes, further, that the said guild holds no fee of its members, charges no assessment upon any catch, and sells its days only, at a fair rate openly counted; which articles, being without precedent in the register, are recorded herewith in full, that the record be complete —</em>"</p>
+<p>"Who reads files?" Kiko said from the doorway, where Rosa's look had admitted one boy and no goats. "It's a lane. We <em>live</em> on the lane."</p>
+<p>"Men in Lamina read files," Alex said. "Men whose whole work is files. A carter knows a road by driving it. A registrar knows it by reading that it was mended, and by whom, and at what price, and under what articles — and a road he has read about is a road he can send things down, and questions he can ask with the paper open in front of him like a map. You have been <em>noticed in writing</em>, boy. It is not a bad thing and it is not a good thing. It is a <em>heavy</em> thing. A commendation is a stone hung over a door: it honours the house, and every man who passes under it afterwards knows exactly whose door it is."</p>
+<p>Greed chose that moment to arrive in the hall doorway — having relocated, children and all, at a bear's pace when the shop's sun moved — and put his great head over the rider's shoulder, at a height that made the young man go very still, and breathe, once, thoughtfully, across the commendation in Atom's hands.</p>
+<p><em>Paper,</em> the bear sent, into Atom's mind only, with the whole of his considered judgement in it. <em>It smells of other hands. Many hands. None of them fed it.</em></p>
+<p>"He says," Atom translated, because some sends were for the room even if the room never knew it, "that it smells of a lot of hands for a thing that only says we mended a road."</p>
+<p>"Out of the mouths of bears," said the rider faintly, still not moving, "and registrars. May I — is he going to—"</p>
+<p>"He's reading it. He reads everything held still in front of him. It's mostly smell. Sit down, rider. Rosa's government feeds witnesses. It's in the day-book."</p>
+<hr />
+<p>Corin needed no witnessing. Bright Antler's captain had been coming to Alaya since before URSUS had a name, since the days when he had offered a boy a place and a pedigree and been refused with a politeness that had taken him a whole winter to recognise as final. He came now as what the road had made of them: a rival become a colleague, becoming a friend. Tusk walked beside his cart — the great Stoneback boar, Earth in every slab of him, scarred and unhurried — and at the funnel boar and bear regarded each other with the stillness of two old walls acknowledging the valley was big enough for both, and then Tusk sneezed, enormously, and Greed made the low rumbling sound that in him passed for laughter, and the visit began the way all the road's visits began: with the beasts settling the diplomacy while the men were still taking off their hats.</p>
+<p>"You've had paper," Corin said at Rosa's table, the commendation lying between them like a third guest. "Half the Greywater road knows it — a carter told me at the toll-post, a man selling dried fish told me the number of seals, wrong, but the fact he had a number at all is the part I'd have you hear. Seven seals, Atom. Bright Antler is a chartered house with a banner and a breeding record back to my grandfather. The finest commendation we ever received had <em>three</em> — for bringing a grain convoy through a flooded pass with the loss of one sack. Either the Empire has grown very generous with wax, or the lane is not what the seals are about. I came to tell you which I believe, and the rest of it, before you hear it from a man who doesn't eat at this table."</p>
+<p>"Tell it all," Atom said. "In the open. It's the house rule."</p>
+<p>"Bright Antler has been asked questions," Corin said. "About you. About URSUS. Twice this winter, and once since the thaw — politely, always politely, by men who were not rude and not threatening and not, in any way I could put in a complaint, out of order. Once by a registrar's man at the provincial office, over wine he paid for, who asked whether it was true the Alaya guild charged no joining fee, and how such a guild <em>ate</em>. Once by a fellow at the toll-post collecting guild histories for a new Lamina register, who wanted the Antler's account of the summit job — who held which station, what the bear did at the funnel, what it cost, who counted the money. And once—" Corin's mouth did something that was not a smile "—by a very pleasant young man in Lamina itself, who walked me to my horse as a courtesy and asked me, as one captain to an absent colleague, whether the bear had shown any attribute yet. Any at all. He asked it the way a man asks after another man's wife's health. As if it were the natural next question in the world."</p>
+<p>The room was very quiet. In the rafters, Habagat shifted once, and settled.</p>
+<p>"What did you tell them?" Gabriela said.</p>
+<p>"The truth. I am too old and too chartered to lie to registrars; it comes back like a bad debt. I told them you charge no fee because your charter forbids it and you'd starve in order before you'd break it. I told them the summit job cost what the slate said, because I was there and the slate was wiped clean in front of three villages. I told them the bear stood in a funnel and held a hill, the way bears of his size and set will, if they're put right and fed right and handled by a man who checks his own straps. And I told the pleasant young man that if Greed had an attribute, he'd be the first bear in the register's history to hide it out of modesty, and that what I'd seen at three paces was a bear — which is the truth, as far as any man at three paces will ever be given it."</p>
+<p>"You did well," Atom said quietly.</p>
+<p>"I did what the road does. I answered for a neighbour the way I'd want answering for." Corin's hand tightened on the cup. "But hear the shape of it, Atom. They are not asking about a <em>lane</em>. They are asking about a <em>guild</em> — its articles, its stations, its money, its bear — and they are asking the men around it, not the guild itself. That is how a file gets built: walking round a house, measuring it from every side, writing down what the neighbours say, until there is a drawing of the house in an office in Lamina more complete than the house's own memory of itself. I have seen it done twice. Once to a house that fell — the file was read out at its hearing like a charge sheet, every true word of it, and the truth was the worst of it. And once to a house that stands yet, in the north, because it did the one thing that beats a file."</p>
+<p>"Which is?" Apolinario said, in the dry tone of a strategist hearing a strategy.</p>
+<p>"Kept its own paper truer than theirs. Every contract copied. Every rate counted aloud and written. Every refusal with its reason. Every promise, and whether it was kept. So that when file and book were ever laid side by side, it was <em>their</em> paper that had the holes in it." He turned back to Atom, and delivered the warning the way he had clearly carried it down the whole Greywater road, wrapped, like a coal. "<strong>Paper travels, Atom. Make sure yours is true.</strong> It travels farther than carts, faster than rumour, into rooms you will never enter, before men you will never meet, who will decide what you are from it — and the only say you will ever have in that room is the paper you sent into it ahead of you. So send true paper, even the parts that cost you — <em>especially</em> the parts that cost you, because a file with a hole in it is a file a stranger gets to finish writing."</p>
+<p>Greed, from the doorway, where he had been following the conversation with the attention he usually reserved for the movement of food, sent his verdict into Atom's mind, two clauses placed like stones.</p>
+<p><em>The boar's man speaks road. His words are heavy because they are true.</em></p>
+<p>Late that night, when the hall had emptied, Atom sat with Rizal by the fire and watched the road book take the day in: the commendation copied in full, the seals described one by one, Corin's visit entered plain, his warning plainer.</p>
+<p>"Describe that one again," Atom said, nodding at the last seal's entry. "The little one. I want it in the book the way it was on the page."</p>
+<p>"A ring of letters too fine to read without a glass," Rizal said, "around one line, upright. No beast. No tower. No scales. I have copied seals for registrars. That is not a registrar's seal, Atom. Registrars put their office on their seals — a tower, a book, a bridge — so any clerk can read the office off the wax. A seal that does not name its office is a seal whose office does not need naming, in the rooms where it is used." He closed the book gently. "I do not know whose it is. I know it is the only seal on the page that was not there to be read by <em>us</em>."</p>
+<p>"Then it's in the book now," Atom said. "Read or not. Ours is true, Rizal. Whatever it is — ours is true."</p>
+<hr />
+<p>The second paper came the next morning, and it came, as if the Empire had a sense of theatre it kept carefully hidden from its subjects, by the same rider.</p>
+<p>"Read it aloud," Alex said from his chair. "Armour."</p>
+<p>The parchment was the thick, pale kind that does not curl, and the hand was the finest Atom had ever seen on a document — a Lamina hand, trained the way swordsmen are trained, every letter a small act of discipline.</p>
+<p>It was a contract offer.</p>
+<p>The Office of Roads and Registers, in Lamina, proposed to engage the guild URSUS — named, classed and described in the preamble with a completeness that made Pilar's pencil move on its own: <em>URSUS of Alaya, lowest class, six members, no fee held of members, no assessment upon catches, days sold only at a fair rate openly counted</em> — for four days' work: to escort the spring registry chests from the valley town to the provincial office, three chests, sealed, containing the winter's registrations, assessments and guild returns for the whole valley system; to guard them by night; to deliver them into the provincial registrar's own hand; and to bring back the stamped copies and the office's spring warrants. The regular courier company had declined the work — the offer stated this with flat courtesy and did not say why, and the why hung in the air anyway: the high ford running brown and fast, the toll-bridge under repair, and a chest of assessments being a chest of other men's grievances.</p>
+<p>The offer set out the payment in its beautiful hand, in a column, the way a man lays out knives.</p>
+<p>For the four days, for six members and their beasts, with carts and provisions found by the guild: <strong>thirty-six silver</strong>.</p>
+<p>The hall heard it in silence. Thirty-six silver was — Atom did the sum aloud, the way he did all sums, because a sum said aloud in company cannot grow in the dark — "nine silver a day for the guild. The box stands at twenty. Thirty-six is very nearly twice the box, for four days' work the six of us could do. Andres?"</p>
+<p>"The days are honest," Apolinario said slowly — and the stammer, which came on him when a thing had more than one side and he was walking round it, came now, lightly, before the sentence that mattered. "It is the <em>price</em> that is walking round <em>us</em>. Our rate is known. It is in the ch-charter. It is in the commendation they have just sent us, copied out of our own articles, under seven seals. Price the work as the guild prices everything, Pilar. On the slate. In the open."</p>
+<p>Pilar was already at the slate — the hall's slate, scarred with four years of sums — and she chalked the job the way the guild had chalked every job since a boy and a bear were first priced like furniture and found the pricing good: the days, the pairs, the carts, the feed, the tolls, the ford, the nights, the risk of the road, each with its figure, each figure said aloud twice, once by Pilar and once by Rosa from the day-book. At the bottom, in Pilar's exact hand, the sum.</p>
+<p>"<strong>Twelve silver</strong>," Pilar said. "All in. Fairly. The same figure we would chalk for the council, for Greywater, for a stranger, for a friend. Twelve is the rate for the work. It is not a low figure. It is not a high figure. It is <em>the</em> figure."</p>
+<p>"Twelve," Rosa said. "And they have offered thirty-six. Three times the rate — for a guild whose charter, which they have read and copied and sealed, says the rate is the rate. In forty years at that counter I have been overpaid exactly as often as I have been underpaid by accident, and the number is <em>none</em>, because nobody with an office overpays by accident. An overpayment is a purchase, children. It is only ever a question of what is being bought that is not in the column. Read the rest of the paper, Atom. Read the small hand. There's always a small hand."</p>
+<p>Rizal had already found it. Rizal found the small hand on every document the way Bakal found the weakness in a stone: by putting his whole attention on it and waiting for it to confess. "At the foot. Below the payment column. A clause, in the same fine hand, smaller. <em>The office, in consideration of the expedition required and the sensitive nature of the registers carried, directs that the engagement be conducted without public notice, and that no entry of the engagement be made in any local record, slate, or book, the office's own record being sufficient.</em>" He looked up, and his quiet face was not quiet. "They will pay three times the rate. And the part above the work is for the work to leave <em>no paper of ours</em>. Their record is to be the only record."</p>
+<p>"They mean to buy the slate," Teresa said from the door. Eleven words were Teresa's usual allowance for a day's philosophy, and she spent them the way she spent everything: once, quietly, and finally. "The work is twelve. The silence is twenty-four. They are not buying the escort. They are buying the <em>silence</em>."</p>
+<p>He thought about a drain under a lane, filed and forgotten. He thought about a captain on a spring road saying <em>paper travels</em>. He thought about a small dark seal whose office did not need naming in the rooms where it was used.</p>
+<p>"The rate is the rate," Atom said.</p>
+<p>He said it to the hall, to the rider in the doorway with his breakfast going cold, to the founders at the wall, to the slate. "We'll take the work. The work is honest — chests that have to travel, a road that has to be walked, a ford that has to be crossed — and we're the guild for it. We'll take it at twelve silver, counted on this slate, entered in our book, our names and the office's name side by side, the chests counted out and counted in, in the open, at both ends. And the clause comes out. Not amended. <em>Out.</em> We sell days. We have never sold the slate."</p>
+<p>"And if they refuse?" the rider said, in the voice of a young man watching a sum he cannot make balance. "If it's thirty-six and silence, or nothing?"</p>
+<p>"You're refusing twenty-four silver," Alex said from his chair, in the mild tone of a man setting one last fence on a course, "to keep a page in a book. Say it back to me, boy, so the room hears you say it knowing what it costs."</p>
+<p>"I'm refusing twenty-four silver because the page is worth more. The day this guild takes three times its rate and leaves no record, the charter is a story we tell, every man who ever paid us the fair rate was a fool for trusting it, and every man who reads our file after will know the exact price at which we stopped. Twelve silver buys the office an escort. Twenty-four more would buy them the only thing we own that Lamina can't make for itself — a name that means the paper is true. Our rate and our book are the entire estate. I'm not selling either. Write the answer, Rizal. Fair hand, plain words, the slate copied into it exactly, and the clause declined by name, with its reason standing up in company — the way Rosa taught us to refuse: in person, and with the reason on its feet."</p>
+<p>"Twelve silver," Kiko said from the steps, shaking his head with the genuine sorrow of sixteen. "We could have had thirty-six. The goats could have had — I don't even know what goats have, at thirty-six silver. <em>Hills.</em>"</p>
+<p>"The goats," Atom said, "have hills. They live on one. That's the whole trouble with money, Kiko. Past a certain point it only buys you what you already have, at three times the price, with a clause."</p>
+<hr />
+<p>The office's answer came on the third day, without theatre: a single sheet, the same beautiful hand, two seals, and nine words of substance in a thicket of courtesy.</p>
+<p><em>The office accepts the guild's terms. The clause is struck.</em></p>
+<p>Below that, where the payment column had stood, stood the guild's own figure — twelve silver — copied into the Lamina hand, and beneath it, in a smaller, leaning hand that was not the copyist's, one unsigned line:</p>
+<p><em>The office notes the guild's answer, and files it with respect.</em></p>
+<p>"—we give the eyes a good show," Gabriela said. "Stations, guildmaster. Name them. The road's listening."</p>
+<p>They named them at the slate that evening, the way they named every job now, in stations, honestly, with no clock anywhere near it. Apolinario held the plan, Kidlat asleep on the sunniest stone, moving crews in his head the way other men moved pieces: not fast, and never twice. The sky was Gabriela's and Habagat's. The banks and the ford's temper were Teresa's, because Teresa read ground the way Rizal read paper. The anchor was Andres's, which meant it was Lupa's, which meant it was not discussed. The road book was Rizal's. The chests were Greed's.</p>
+<p>Atom checked the harness that night by lamplight, strap by strap — the makeshift harness, founding-era work, patched and re-stitched, worked open by design around the places where the bear's properties grew and released, so nothing it protected could ever be strapped down shut. He ran his thumb along the worn place at the shoulder, where the funnel's work had told on it, and made a note in his head, and then, because notes in heads were how drains got forgotten, made it in the road book too: <em>harness, shoulder strap, wearing. Mend before summer, or replace the strap. Not the harness. The harness is true. Mend the strap.</em></p>
+<p>"You write about his straps," Rizal observed, "the way registrars write about bridges."</p>
+<p><em>The strap itches,</em> Greed sent, from the doorway, where he was being fed his journey's-eve supper by three children and Hazel, in relays. <em>It has itched since the hill. I did not mention it. It was a small itch.</em></p>
+<p><em>Furniture walks,</em> the bear sent, with immense dignity. <em>The road is long. I will be the best of it.</em></p>
+<hr />
+<p>The world beyond the valley began, as it always began, at the Greywater toll-post — and then, for the first time in Atom's life, it did not stop beginning.</p>
+<p>Leandro Locsin was a Lamina man — thirtyish, neat, dry, ink on his second finger, and a mind Atom had begun, warily, to respect: the office's eyes, yes, but eyes that <em>looked</em>, which was rarer in Atom's experience of offices than malice. His beast was a small, grave registry hound, Earth, that trotted at his horse's heel and was trained — Leandro said it with a clerk's pride — to find a dropped seal in a dark warehouse by scent alone.</p>
+<p>At the crossroads inn the guild boards stood three deep — charters painted, a lesser house dissolved and its space already nailed over — and near the bottom, in chalk, in a carter's hand, not an office's: <em>URSUS — Alaya — no fee, fair rate, ask any carter.</em></p>
+<p>"Chalk," Leandro said. "The boards are for charters. Charters are painted. That line is chalk, which means a carter wrote it, which means—"</p>
+<p>"—it'll wash off in the first rain," Atom said, "and another carter will write it again. Theirs is painted by the house. Ours is chalked by the road. It has to be earned again every time it rains. We prefer it. It's the only advertising that can't lie for long."</p>
+<p>Leandro looked at the line a moment longer, and then — a Lamina clerk, on an imperial road, before witnesses — he took a stub of chalk from the inn's ledge and wrote beneath it, in a small, precise copyist's hand: <em>Confirmed. Office of Roads and Registers, spring.</em> "Now it is chalk in two hands. It will wash off at exactly the same speed, and be true for exactly as long. I shall deny preferring your board to the office's register in any room with a ceiling."</p>
+<p>The ford was on the third day, and the ford, priced into the slate as a figure — <em>the ford, at whatever temper the ford is in</em> — presented its temper at dawn: brown and fast, shouldering down between its banks with the spring melt, carrying whole branches like a river in a hurry to be somewhere wider. The toll-bridge, two miles down, was still a skeleton of new timbers. The alternative was a day and a half round by the lower road, and the office's chests on their carts at the ford's edge, seals dry, for now, unaware that paper's oldest enemy was running brown and cold, three feet deep, across the only road home.</p>
+<p>"The water's up a hand since yesterday," Teresa said from the bank, Dahon folded at her shoulder, her eyes on the far side. "It'll be up another by noon. Gravel on this side, stone on the far side, and a hole in the middle where the winter took a bite out of it. Carts can cross if they're crossed <em>now</em>, one at a time, on a line, with weight downstream of them to break the push of it." She looked at Atom. "It's a station, bear boy. It's the funnel wearing water. You know whose it is."</p>
+<p>Atom knew. He had known since Apolinario drew the road and put the bear's mark at the ford the way you put a full stop at the end of a sentence that has to hold.</p>
+<p>He checked the straps first. In the open, on the bank, with the office's clerk and two carters and the whole column watching, he went over Greed's harness strap by strap with his own hands — buckles, the worn shoulder strap with its mend now marked in the book, the open workings where the properties grew — tugged each strap twice, and nodded, and only then walked the bear down into the brown water, downstream of the first cart, and set him.</p>
+<p>Greed set himself the way he had set himself in the funnel against the hill: all his stone-weight in it, his great rooted tread finding the ford's bottom — gravel, stone, and the winter's bite — and making an arrangement with it. <strong>Stone</strong> in the hide and the stance, the weight a running river would have to move before it moved anything behind him. <strong>Roots</strong> — not seen, never seen, not by any eye that could name them — in the bank at his back and the torn gravel at his feet, the living grammar of the place recruited quietly onto the place's own side, so the ground at the crossing held the way held ground holds, and afterwards no man there could have said why the footing had been so good except that the bear had been standing on it. And <strong>River-water</strong> itself, worn as Greed wore all his residences: not as a weapon, never as a show — as <em>knowledge</em>, in the body, of what water does when it pushes, and how a shoulder set at this angle sheds a current the way a boulder sheds it, filing the river's argument, politely, under <em>past</em>.</p>
+<p><em>The water is loud,</em> the bear sent, standing belly-deep in the spring ford with the melt running white around his shoulders. <em>It does not lie. It says it is strong. It is strong. Cross the carts now, behind me, one at a time. I am set.</em></p>
+<p>They built it. Habagat quartered the ford and screamed the current's changes down to Gabriela, who relayed them in her flat voice like a woman reading weather at a harbour mouth — "Push strengthening at the middle. Hole's where Teresa said it was. Bear's holding it like a gate." Lupa stood on the far bank with the crossing line made fast to his harness and the whole pull of a loaded cart in a running river coming down the rope to him, and stood as a landmark stands, because the ground under him had agreed, years ago, to behave. Bakal went into the water beside the chest cart and put his green shoulder to its wheel when the wheel found the winter's hole, and the Metal in him ran down into his hands on the iron-shod rim, and the wheel came up the way the keystone had come out of the drain's throat: cooperating, in the hands of a creature whose gift was knowing where a thing's strength lived.</p>
+<p>"You'll write <em>that</em> in your report?" Atom said, when the last cart stood dripping on the far bank and Greed came up out of the ford shaking a river off himself in a sheet.</p>
+<p>"I shall write that the crossing was effected at the ford, at walking pace, without loss, the guild's bear stationed downstream of the carts as a breakwater, in which position it held for the duration. I shall write that the guildmaster checked the bear's harness personally, on the bank, before the station. I shall write that the chests arrived dry." He paused, wringing out his sash. "I shall not write that a clerk of the Office of Roads and Registers crossed a spring ford at the knee with his hand on a cart like a carter's boy, because some paper, guildmaster, is the office's own slate, and I am permitted my vanities. But in eleven years of escorting paper, I have never seen a guild work a ford like a <em>road crew</em>. The others work a ford like a battle. Speeches, banners, beasts shown off like cavalry. You worked it like men mending a lane that happened to be wet."</p>
+<p>"It was a lane that happened to be wet. That's the whole guild, Leandro. You've been three days finding it out, and the office paid twelve silver for the finding. I hope the office feels it got its money's worth."</p>
+<hr />
+<p>They delivered the chests into the provincial registrar's own hand on the fourth day, in an office with a real ceiling and a portrait of the Emperor — handsome, cold-eyed, the thin circlet dark against the long hair, frost at the picture's edge like a signature — which Atom looked at once, and then did not look at again, because a portrait is not a man and he had work to do. The seals were counted out loud, in the open, off a slate the office itself provided: three chests, eleven seals, all whole. The stamped copies and spring warrants were counted in the same way, into URSUS's keeping for the road back. The registrar — an older Leandro, the same ink on a different finger, forty years of paper in his face — signed the delivery book, and then said:</p>
+<p>"Your guild was offered the courier rate, I am told. The office's rate. Three times."</p>
+<p>"We were offered three times <em>our</em> rate. For the work, and for no record. We took our rate, and made the record. It's in your delivery book now, registrar, in your own hand, under your own signature. Twelve silver, four days, chests dry, ford crossed, no loss. If the file in Lamina says anything different, your book is the page that argues with it."</p>
+<p>The payment was counted that evening, back in Alaya, in the hall, in the open — the valley's favourite music. The office paid on delivery, by Leandro's hand, out of a sealed purse whose seal Pilar broke before witnesses before a coin moved. Twelve silver, counted aloud, Rosa calling the tally and Pilar writing it; and the expenses chalked against it in the same breath, so no one in the hall ever had to wonder what the Empire's money had done between the ford and the box: carts and drivers, three silver, receipted in the book; feed for six beasts and two cart horses over four days, one silver and change, every sack entered; tolls, charged for the carts and waived for the chests, entered both ways, because a true book records a kindness as carefully as a cost. Eight silver, clear, to the guild's box — and Atom counted the box after, aloud, before anyone who cared to listen, which was, as always, the entire hall.</p>
+<p>"Twenty-eight silver," he said, "all shares accounted, all the road's bills paid, and at the bottom of the box—" He did not need to say it; the hall said it with him, quietly, the way a congregation says the line it knows, and Pilar, writing, said it plainest of all, because the book was hers to keep true:</p>
+<p>"Two silver. Ising's. Unspent. Not the guild's. Held."</p>
+<p>"Twenty-eight," Rosa said, "and it got there at the <em>fair</em> rate, by refusing twenty-four silver of the Empire's money in front of witnesses. There's a sermon in that, and I intend to preach it at the Greywater factor's clerk."</p>
+<p>"Preach it at Kiko first," Gabriela said. "He's still mourning the goats' hills."</p>
+<p>In Lamina — a capital he had never seen, in an office he had never entered, before men he had never met — there was a file now, with his guild's name on it: a lane, a charter's articles, a refusal with its reason standing up in company, a ford crossed at walking pace for twelve silver, and a line in a leaning hand that said the office filed his answer <em>with respect</em>. The file was heavier than it had been in the winter. Everything true the guild did from now on would make it heavier still, and everything in it would be read, one day, by somebody deciding what URSUS was.</p>
+<p>He went over the sleeping bear's harness one last time, in the dark, by touch — buckle, strap, the worn place at the shoulder, marked now in the book for mending — the way a man checks a door he has built, on a night when he has learned, for the first time, how far away the door can be heard opening.</p>
+<p><em>The paper has gone,</em> Greed sent, out of his sleep, without opening an eye — a report, and then, in the bear's own time, the verdict after it. <em>Our smell goes with it. It smells true.</em></p>
+<p>"It smells true," Atom said aloud, in the dark, to his bear, to the lane, to the hill listening over both of them. "That's the whole of the job, old friend. Whatever they do with it in Lamina — it smells true when it leaves us."</p>
+<p><em>The register has our name now. See that the name and the book agree.</em></p>
+<p><em>End of Chapter 41</em></p>
+<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 41, \"t\": \"The Weight of the Register\", \"url\": \"chapter41.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(41)===-1){_rd.push(41);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter40.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter42.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><script>
+(function(){
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var mb=document.getElementById('menuBtn'),mm=document.getElementById('mainMenu');
+if(mb&&mm){mb.addEventListener('click',function(){var open=mm.classList.toggle('open');mb.setAttribute('aria-expanded',String(open));mb.textContent=open?'\u2715 Close':'\u2630 Menu';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.classList.contains('open')){mm.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='\u2630 Menu';mb.focus();}});}
+var S=load('gowReader',{});
+function applyS(){var d=document.documentElement;
+if(S.theme)d.setAttribute('data-theme',S.theme);else d.removeAttribute('data-theme');
+if(S.font)d.setAttribute('data-font',S.font);else d.removeAttribute('data-font');
+if(S.fs)d.style.setProperty('--fs',S.fs+'px');else d.style.removeProperty('--fs');
+if(S.lh)d.style.setProperty('--lh',S.lh);else d.style.removeProperty('--lh');
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',String((S.theme||'dim')===b.getAttribute('data-theme-set')));});
+document.querySelectorAll('[data-font-set]').forEach(function(b){b.setAttribute('aria-pressed',String((S.font||'serif')===b.getAttribute('data-font-set')));});
+document.querySelectorAll('[data-lh-set]').forEach(function(b){b.setAttribute('aria-pressed',String(String(S.lh||'1.85')===b.getAttribute('data-lh-set')));});
+save('gowReader',S);}
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){S.theme=b.getAttribute('data-theme-set');applyS();});});
+document.querySelectorAll('[data-font-set]').forEach(function(b){b.addEventListener('click',function(){S.font=b.getAttribute('data-font-set');applyS();});});
+document.querySelectorAll('[data-lh-set]').forEach(function(b){b.addEventListener('click',function(){S.lh=b.getAttribute('data-lh-set');applyS();});});
+document.querySelectorAll('[data-fs]').forEach(function(b){b.addEventListener('click',function(){var dlt=parseInt(b.getAttribute('data-fs'),10);var cur=S.fs||17;S.fs=dlt===0?17:Math.min(22,Math.max(14,cur+dlt));applyS();});});
+applyS();
+document.querySelectorAll('.chapsearch').forEach(function(inp){
+inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();var drop=inp.parentElement;
+drop.querySelectorAll('a').forEach(function(a){a.style.display=(!q||a.textContent.toLowerCase().indexOf(q)>-1)?'':'none';});
+drop.querySelectorAll('.acthead').forEach(function(h){var vis=false;var el=h.nextSibling;
+while(el&&!(el.classList&&el.classList.contains('acthead'))){if(el.tagName==='A'&&el.style.display!=='none')vis=true;el=el.nextSibling;}
+h.style.display=vis?'':'none';});});});
+var BMS=load('gowBookmarks',[]);
+document.querySelectorAll('.bmbtn').forEach(function(btn){
+var n=parseInt(btn.getAttribute('data-bm'),10);
+function paint(){var on=BMS.some(function(b){return b.n===n;});btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'\uD83D\uDD16 Bookmarked':'\uD83D\uDD16 Bookmark this chapter';}
+btn.addEventListener('click',function(){var i=BMS.findIndex(function(b){return b.n===n;});
+if(i>-1)BMS.splice(i,1);else BMS.push({n:n,t:btn.getAttribute('data-title'),url:btn.getAttribute('data-url')});
+save('gowBookmarks',BMS);paint();});
+paint();});
+var tt=document.getElementById('toTop');
+if(tt){window.addEventListener('scroll',function(){tt.style.display=window.scrollY>600?'block':'none';},{passive:true});
+tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+var isx=document.getElementById('idxSearch');
+if(isx){isx.addEventListener('input',function(){var q=isx.value.trim().toLowerCase();
+document.querySelectorAll('.actgroup').forEach(function(g){var vis=0;
+g.querySelectorAll('a.card').forEach(function(c){var m=!q||(c.getAttribute('data-search')||'').indexOf(q)>-1;c.style.display=m?'':'none';if(m)vis++;});
+g.style.display=vis?'':'none';});});}
+document.querySelectorAll('.actprog').forEach(function(el){
+var lo=parseInt(el.getAttribute('data-lo'),10),hi=parseInt(el.getAttribute('data-hi'),10);var read=load('gowRead',[]);
+var cnt=0;for(var i=lo+1;i<=hi;i++){if(read.indexOf(i)>-1)cnt++;}
+var tot=hi-lo;el.innerHTML='You have read '+cnt+' of '+tot+' chapters in this act<div class="bar"><i style="width:'+(tot?Math.round(cnt/tot*100):0)+'%"></i></div>';});
+var bml=document.getElementById('bmList');
+if(bml){function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function renderBM(){var items=load('gowBookmarks',[]);var sec=document.getElementById('bookmarks');
+if(!items.length){sec.style.display='none';return;}
+sec.style.display='block';
+bml.innerHTML=items.slice().sort(function(a,b){return a.n-b.n;}).map(function(b){
+return '<div class="card" style="cursor:default"><span class="num">CHAPTER '+b.n+'</span><span class="title">'+esc(b.t)+'</span><span class="sub"><a href="'+b.url+'">Resume reading \u2192</a> &nbsp; <button class="bmremove" data-rm="'+b.n+'">Remove</button></span></div>';}).join('');
+bml.querySelectorAll('[data-rm]').forEach(function(btn){btn.addEventListener('click',function(){
+var n=parseInt(btn.getAttribute('data-rm'),10);save('gowBookmarks',load('gowBookmarks',[]).filter(function(b){return b.n!==n;}));renderBM();});});}
+renderBM();}
+})();
+</script></body></html>

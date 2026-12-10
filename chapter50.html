@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 50 — The Captain&#x27;s Measure — Garden of Worlds Novel</title><style>
+body{margin:0;background:#07090d;color:#e8e4d8;font-family:Georgia,'Times New Roman',serif}
+.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 16px;background:#0a0d12;border-bottom:1px solid #2c3a2e}
+.toolbar .brand{color:#c9a227;text-decoration:none;letter-spacing:3px;font-size:15px}
+.toolbar .tools{display:flex;gap:2px 10px;flex-wrap:wrap;align-items:center}
+.toolbar .tools a{color:#e8e4d8;text-decoration:none;font-size:14px;letter-spacing:1px;padding:11px 7px;display:inline-block}
+.toolbar .tools a:hover{color:#c9a227}
+#musicBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:rgba(10,13,18,.82);color:#b9b2a0;border:1px solid #2c3a2e;border-radius:999px;padding:7px 13px;font-family:Georgia,serif;font-size:12px;letter-spacing:1px;cursor:pointer}
+#musicBtn:hover{color:#c9a227;border-color:#c9a227}
+.chapmenu{position:relative}
+.chapmenu summary{cursor:pointer;list-style:none;color:#e8e4d8;font-size:14px;letter-spacing:1px;padding:11px 7px}
+.chapmenu summary::-webkit-details-marker{display:none}
+.chapmenu summary:hover{color:#c9a227}
+.chapmenu .drop{position:absolute;right:0;top:calc(100% + 10px);background:#0d120c;border:1px solid #2c3a2e;min-width:270px;max-height:70vh;overflow:auto;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.chapmenu .drop a{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid #22301f;font-size:14px;letter-spacing:0}
+.chapmenu .drop a:last-child{border-bottom:none}
+.chapmenu .drop a span{color:#7d7663;font-size:11px;letter-spacing:1px;white-space:nowrap}
+.chapmenu .drop .acthead{color:#c9a227;font-size:11px;letter-spacing:3px;padding:13px 14px 7px;border-bottom:1px solid #22301f;background:#0a0d12}
+#progressBar{position:fixed;top:0;left:0;height:3px;width:0;background:#c9a227;z-index:60}
+.kicker{color:#c9a227;font-size:12px;letter-spacing:4px;text-align:center;margin:2px 0 10px}
+.topnav{display:flex;justify-content:space-between;gap:12px;margin:14px 0 26px;padding-bottom:13px;border-bottom:1px solid #2c3a2e}
+.topnav a{font-size:13.5px;text-decoration:none}
+.grouphead{color:#c9a227;font-size:15px;letter-spacing:3px;margin:36px 0 16px}
+.continuebtn{display:block;text-align:center;background:#c9a227;color:#0a0d12;padding:14px 20px;font-size:16px;letter-spacing:1px;text-decoration:none;border-radius:6px;margin:24px 0 6px}
+.continuebtn:hover{background:#dcb93a}
+main{max-width:680px;margin:0 auto;padding:28px 24px 60px;background:rgba(6,8,11,.84);box-shadow:0 0 44px rgba(0,0,0,.55)}
+h1{font-size:28px;letter-spacing:2px;color:#c9a227;font-weight:normal;line-height:1.3}
+h2{font-size:21px;color:#e8e4d8;font-weight:normal;margin-top:36px;line-height:1.4}
+h3{font-size:17px;color:#c9a227;font-weight:normal;margin-top:28px}
+p,li{font-size:17px;line-height:1.85;color:#ddd7c6}
+a{color:#c9a227}
+hr{border:none;border-top:1px solid #2c3a2e;margin:36px 0}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px}
+th,td{border:1px solid #2c3a2e;padding:8px 10px;text-align:left;line-height:1.5;vertical-align:top}
+th{color:#c9a227;letter-spacing:1px}
+blockquote{border-left:3px solid #c9a227;margin:20px 0;padding:4px 0 4px 18px;color:#b9b2a0;font-style:italic}
+.card{display:block;border:1px solid #2c3a2e;background:#0d120c;padding:20px 22px;margin:0 0 16px;text-decoration:none}
+.card .num{font-size:12px;letter-spacing:2px;color:#7d7663}
+.card .title{display:block;margin-top:6px;font-size:20px;color:#e8e4d8}
+.card .sub{display:block;margin-top:6px;font-size:13px;color:#b9b2a0;line-height:1.5}
+a.card:hover{border-color:#c9a227}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid #2c3a2e}
+.nav a{font-size:15px;text-decoration:none}
+footer{text-align:center;padding:20px;color:#7d7663;font-size:13px}
+.tagline{color:#b9b2a0;font-size:15px;line-height:1.7;text-align:center;max-width:520px;margin:10px auto 26px}
+.credit{text-align:center;color:#7d7663;letter-spacing:1px;font-size:14px}
+.head{text-align:center;padding-top:14px}
+/* === Reader themes, settings & accessibility (persisted via localStorage 'gowReader') === */
+:root{--bg:#07090d;--surface:#0a0d12;--card:#0d120c;--mainbg:rgba(6,8,11,.84);--text:#e8e4d8;--body:#ddd7c6;--muted:#b9b2a0;--faint:#a79d84;--border:#2c3a2e;--accent:#c9a227;--accent-text:#0a0d12;--ov1:rgba(7,9,13,.45);--ov2:rgba(7,9,13,.62);--fs:17px;--lh:1.85;--read-font:Georgia,'Times New Roman',serif}
+html[data-theme="dark"]{--bg:#000000;--surface:#060606;--card:#0a0a0a;--mainbg:rgba(0,0,0,.92);--ov1:rgba(0,0,0,.55);--ov2:rgba(0,0,0,.78)}
+html[data-theme="light"]{--bg:#f4efe3;--surface:#ece4cf;--card:#faf6ec;--mainbg:rgba(250,246,236,.95);--text:#2a2519;--body:#3a3320;--muted:#5d5646;--faint:#5d5646;--border:#c6ba9c;--accent:#8a6d1c;--accent-text:#fff8e7;--ov1:rgba(244,239,227,.50);--ov2:rgba(244,239,227,.74)}
+html[data-font="sans"]{--read-font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+body{background:var(--bg);color:var(--text)}
+.toolbar{background:var(--surface);border-bottom-color:var(--border)}
+.toolbar .brand{color:var(--accent)}
+.toolbar .tools a{color:var(--text)}
+.toolbar .tools a:hover,.chapmenu summary:hover{color:var(--accent)}
+.toolbar .tools a.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.chapmenu summary{color:var(--text)}
+.chapmenu summary.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.chapmenu .drop{background:var(--card);border-color:var(--border)}
+.chapmenu .drop a{border-bottom-color:var(--border)}
+.chapmenu .drop a span{color:var(--faint)}
+.chapmenu .drop .acthead{color:var(--accent);background:var(--surface);border-bottom-color:var(--border)}
+main{background:var(--mainbg)}
+h1{color:var(--accent)}
+h3{color:var(--accent)}
+p,li{color:var(--body);font-size:var(--fs);line-height:var(--lh);font-family:var(--read-font)}
+a{color:var(--accent)}
+hr{border-top-color:var(--border)}
+th,td{border-color:var(--border)}
+th{color:var(--accent)}
+blockquote{border-left-color:var(--accent);color:var(--muted)}
+.card{background:var(--card);border-color:var(--border)}
+.card .num{color:var(--faint)}
+.card .title{color:var(--text)}
+.card .sub{color:var(--muted)}
+a.card:hover{border-color:var(--accent)}
+.nav{border-top-color:var(--border)}
+.topnav{border-bottom-color:var(--border)}
+footer{color:var(--faint)}
+.tagline{color:var(--muted)}
+.credit{color:var(--faint)}
+.kicker{color:var(--accent)}
+.grouphead{color:var(--accent)}
+.continuebtn{background:var(--accent);color:var(--accent-text)}
+.continuebtn:hover{background:var(--accent);filter:brightness(1.12)}
+#progressBar{background:var(--accent)}
+#musicBtn{position:static;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:9px 13px;min-height:44px;font-size:12px}
+#musicBtn:hover{color:var(--accent);border-color:var(--accent)}
+.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--accent);color:var(--accent-text);padding:12px 18px;font-size:15px;text-decoration:none}
+.skip:focus{left:10px;top:10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.menubtn{display:none;background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-family:Georgia,serif;font-size:15px;letter-spacing:1px;cursor:pointer;min-height:44px}
+.menubtn:hover{color:var(--accent);border-color:var(--accent)}
+.rdrop{min-width:300px;padding:14px}
+.rdrop .rrow{margin-bottom:12px}
+.rdrop .rrow:last-child{margin-bottom:2px}
+.rdrop .rlabel{display:block;font-size:11px;letter-spacing:2px;color:var(--faint);margin-bottom:6px}
+.rdrop .rbtns{display:flex;gap:6px;flex-wrap:wrap}
+.rbtn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:Georgia,serif;font-size:13.5px;cursor:pointer;min-height:44px}
+.rbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.chapsearch{width:calc(100% - 24px);margin:10px 12px;padding:11px 12px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;font-family:Georgia,serif;font-size:15px;box-sizing:border-box}
+.searchwrap{margin:20px 0 6px}
+.searchwrap label{display:block;font-size:11px;letter-spacing:3px;color:var(--accent);margin-bottom:8px}
+.searchwrap input{width:100%;box-sizing:border-box;padding:13px 14px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;font-family:Georgia,serif;font-size:16px}
+.chapmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 10px;color:var(--muted);font-size:13.5px}
+.bmbtn{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:9px 15px;font-family:Georgia,serif;font-size:13.5px;cursor:pointer;min-height:44px}
+.bmbtn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+#toTop{position:fixed;left:14px;bottom:14px;z-index:50;width:48px;height:48px;border-radius:50%;background:var(--surface);color:var(--muted);border:1px solid var(--border);font-size:19px;cursor:pointer;display:none}
+#toTop:hover{color:var(--accent);border-color:var(--accent)}
+.actprog{font-size:12.5px;color:var(--faint);letter-spacing:1px;margin:-6px 0 16px}
+.actprog .bar{height:5px;background:var(--surface);border:1px solid var(--border);border-radius:3px;margin-top:5px;overflow:hidden}
+.actprog .bar i{display:block;height:100%;background:var(--accent)}
+.spotlight{position:relative;z-index:2;clear:both;border:1px solid var(--accent);background:var(--card);padding:22px;margin:30px 0 12px;text-align:center}
+.spotlight img{width:100%;max-width:340px;height:auto;display:block;margin:0 auto 14px;border:1px solid var(--border)}
+.spotlight .sname{font-size:24px;letter-spacing:3px;color:var(--text)}
+.spotlight .stitle{color:var(--accent);letter-spacing:2px;font-size:13px;margin-top:4px}
+.spotlight p{font-size:15.5px}
+.spotlight .quote{font-style:italic;color:var(--muted)}
+.bmremove{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:6px 11px;cursor:pointer;font-family:Georgia,serif;min-height:40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (max-width:760px){
+.menubtn{display:inline-block}
+.toolbar .tools{display:none;width:100%;flex-direction:column;align-items:stretch;gap:2px}
+.toolbar .tools.open{display:flex}
+.toolbar .tools>a{min-height:44px;display:flex;align-items:center;padding:10px 7px}
+.toolbar .tools .chapmenu summary{min-height:44px;display:flex;align-items:center}
+.chapmenu .drop{position:static;max-height:55vh;box-shadow:none;width:auto;min-width:0}
+.rdrop{min-width:0}
+#musicBtn{align-self:flex-start}
+}
+
+.bgfix{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
+.bgfix img{width:100%;height:100%;object-fit:cover;object-position:center 15%;opacity:.45;display:block}
+.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ov1),var(--ov2))}
+main,footer{position:relative;z-index:1}
+</style><script>(function(){try{var s=JSON.parse(localStorage.getItem('gowReader')||'{}');var d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.font)d.setAttribute('data-font',s.font);if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh',s.lh);}catch(e){}})();</script></head>
+<body><a class="skip" href="#content">Skip to content</a><div class="bgfix" aria-hidden="true"><img src="archimedes-bg.jpg" alt=""></div>
+<header><nav class="toolbar" aria-label="Main"><a class="brand" href="index.html">GARDEN OF WORLDS</a>
+<button id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="mainMenu">&#9776; Menu</button>
+<div class="tools" id="mainMenu"><a href="index.html">Home</a><details class="chapmenu"><summary class="active" aria-current="page" aria-label="Open the chapter list">Chapters &#9662;</summary><div class="drop"><input class="chapsearch" type="search" placeholder="Jump to a chapter…" aria-label="Search chapters by number or title"><div class="acthead">ACT I — THE UNCHOSEN</div><a href="chapter1.html">The Gardener and the Unchosen<span>CHAPTER 1</span></a><a href="chapter2.html">The Greediest Bear<span>CHAPTER 2</span></a><a href="chapter3.html">The Ordinary Tamer<span>CHAPTER 3</span></a><a href="chapter4.html">The First Test<span>CHAPTER 4</span></a><a href="chapter5.html">The Permit<span>CHAPTER 5</span></a><a href="chapter6.html">Small Jobs<span>CHAPTER 6</span></a><a href="chapter7.html">The River Job<span>CHAPTER 7</span></a><a href="chapter8.html">What the Mountain Keeps<span>CHAPTER 8</span></a><a href="chapter9.html">Forty Silver<span>CHAPTER 9</span></a><a href="chapter10.html">The Long Road<span>CHAPTER 10</span></a><a href="chapter11.html">The Winter Sum<span>CHAPTER 11</span></a><a href="chapter12.html">Three Years<span>CHAPTER 12</span></a><a href="chapter13.html">The Grown Pair<span>CHAPTER 13</span></a><a href="chapter14.html">The Grey Sow<span>CHAPTER 14</span></a><a href="chapter15.html">Stations<span>CHAPTER 15</span></a><div class="acthead">ACT II — THE GUILD</div><a href="chapter16.html">The River Season<span>CHAPTER 16</span></a><a href="chapter17.html">What the Water Gives<span>CHAPTER 17</span></a><a href="chapter18.html">Stations at the Ford<span>CHAPTER 18</span></a><a href="chapter19.html">Pedigree Weather<span>CHAPTER 19</span></a><a href="chapter20.html">The Door, Offered<span>CHAPTER 20</span></a><a href="chapter21.html">The Wallow Rota<span>CHAPTER 21</span></a><a href="chapter22.html">Luke's Winter<span>CHAPTER 22</span></a><a href="chapter23.html">The High Pass<span>CHAPTER 23</span></a><a href="chapter24.html">The Boy the Fee Ate<span>CHAPTER 24</span></a><a href="chapter25.html">What Corin Offered<span>CHAPTER 25</span></a><a href="chapter26.html">The Sum, Again<span>CHAPTER 26</span></a><a href="chapter27.html">The Salt Shore<span>CHAPTER 27</span></a><a href="chapter28.html">The Tiger in the Salt<span>CHAPTER 28</span></a><a href="chapter29.html">The River Plains<span>CHAPTER 29</span></a><a href="chapter30.html">The Bull of the Plains<span>CHAPTER 30</span></a><a href="chapter31.html">The Coast Road<span>CHAPTER 31</span></a><a href="chapter32.html">The Bird in the Storm<span>CHAPTER 32</span></a><a href="chapter33.html">The Crossing<span>CHAPTER 33</span></a><a href="chapter34.html">The Gorilla Chooses<span>CHAPTER 34</span></a><a href="chapter35.html">The Wild South<span>CHAPTER 35</span></a><a href="chapter36.html">The Mantis in the Deep Green<span>CHAPTER 36</span></a><a href="chapter37.html">The Long Road Home<span>CHAPTER 37</span></a><a href="chapter38.html">URSUS<span>CHAPTER 38</span></a><a href="chapter39.html">The Job Nobody Priced<span>CHAPTER 39</span></a><a href="chapter40.html">Stations, Again<span>CHAPTER 40</span></a><div class="acthead">ACT III — THE EMPIRE</div><a href="chapter41.html">The Weight of the Register<span>CHAPTER 41</span></a><a href="chapter42.html">Work That Isn't Seen<span>CHAPTER 42</span></a><a href="chapter43.html">The Kind Prince<span>CHAPTER 43</span></a><a href="chapter44.html">The Paper War<span>CHAPTER 44</span></a><a href="chapter45.html">The Worst of the Brothers<span>CHAPTER 45</span></a><a href="chapter46.html">The Survey<span>CHAPTER 46</span></a><a href="chapter47.html">The Charter Duel<span>CHAPTER 47</span></a><a href="chapter48.html">The Warning<span>CHAPTER 48</span></a><a href="chapter49.html">The Shield<span>CHAPTER 49</span></a><a href="chapter50.html">The Captain's Measure<span>CHAPTER 50</span></a><a href="chapter51.html">Rain Over Lamina<span>CHAPTER 51</span></a><a href="chapter52.html">The Silk Court<span>CHAPTER 52</span></a><a href="chapter53.html">The File<span>CHAPTER 53</span></a><a href="chapter54.html">The Appointment<span>CHAPTER 54</span></a><a href="chapter55.html">The Eve of the Banner<span>CHAPTER 55</span></a><a href="chapter56.html">The First Banner<span>CHAPTER 56</span></a><a href="chapter57.html">The Hills' Case<span>CHAPTER 57</span></a><a href="chapter58.html">The Salt Queen Rises<span>CHAPTER 58</span></a><a href="chapter59.html">The King at Sea<span>CHAPTER 59</span></a><a href="chapter60.html">The Tree Line Closes<span>CHAPTER 60</span></a><a href="chapter61.html">The Loyal Declarations<span>CHAPTER 61</span></a><a href="chapter62.html">The Guilds Choose<span>CHAPTER 62</span></a><a href="chapter63.html">First Blood<span>CHAPTER 63</span></a><a href="chapter64.html">The Divided Map<span>CHAPTER 64</span></a><a href="chapter65.html">The March East<span>CHAPTER 65</span></a><a href="chapter66.html">The East Opens<span>CHAPTER 66</span></a><a href="chapter67.html">The Hills Refuse<span>CHAPTER 67</span></a><a href="chapter68.html">The Emperor's Hand<span>CHAPTER 68</span></a><a href="chapter69.html">The Salt War<span>CHAPTER 69</span></a><a href="chapter70.html">The Dike Battle<span>CHAPTER 70</span></a><a href="chapter71.html">The Road Home<span>CHAPTER 71</span></a><a href="chapter72.html">The Long Sail<span>CHAPTER 72</span></a><a href="chapter73.html">The Deep Green War<span>CHAPTER 73</span></a><a href="chapter74.html">Graciano's Day<span>CHAPTER 74</span></a><a href="chapter75.html">The Plains<span>CHAPTER 75</span></a><div class="acthead">ACT IV — THE CONTINENT</div><a href="chapter76.html">The Counting<span>CHAPTER 76</span></a><a href="chapter77.html">The Empty Chairs<span>CHAPTER 77</span></a><a href="chapter78.html">Sebu's Terms<span>CHAPTER 78</span></a><a href="chapter79.html">The Hills' Duke<span>CHAPTER 79</span></a><a href="chapter80.html">Salt and Grain<span>CHAPTER 80</span></a><a href="chapter81.html">The Healers' Reckoning<span>CHAPTER 81</span></a><a href="chapter82.html">The Correction at Work<span>CHAPTER 82</span></a><a href="chapter83.html">The Steered Contract<span>CHAPTER 83</span></a><a href="chapter84.html">The Companies<span>CHAPTER 84</span></a><a href="chapter85.html">The Asking<span>CHAPTER 85</span></a><a href="chapter86.html">The Warden's Book<span>CHAPTER 86</span></a><a href="chapter87.html">The Night Thunder<span>CHAPTER 87</span></a><a href="chapter88.html">The Grandfather's Circuit<span>CHAPTER 88</span></a><a href="chapter89.html">The Pearl of the Pans<span>CHAPTER 89</span></a><a href="chapter90.html">The Hungry Year<span>CHAPTER 90</span></a><a href="chapter91.html">The Green Sacrifice<span>CHAPTER 91</span></a><a href="chapter92.html">The Harbour Mother<span>CHAPTER 92</span></a><a href="chapter93.html">The Lake That Breathes<span>CHAPTER 93</span></a><a href="chapter94.html">The Strait's Weather<span>CHAPTER 94</span></a><a href="chapter95.html">The Storm's Eye<span>CHAPTER 95</span></a><a href="chapter96.html">The Sweet Spring<span>CHAPTER 96</span></a><a href="chapter97.html">The Landlord's Rent<span>CHAPTER 97</span></a><a href="chapter98.html">The Forest's Terms<span>CHAPTER 98</span></a><a href="chapter99.html">The Light Out of Season<span>CHAPTER 99</span></a><a href="chapter100.html">The Roost Restored<span>CHAPTER 100</span></a><a href="chapter101.html">The Mountain Walks<span>CHAPTER 101</span></a><a href="chapter102.html">The Road Moved<span>CHAPTER 102</span></a><a href="chapter103.html">The Stirring at the Heart<span>CHAPTER 103</span></a><a href="chapter104.html">The Road to the Moon Lake<span>CHAPTER 104</span></a><a href="chapter105.html">The First Keeper<span>CHAPTER 105</span></a><a href="chapter106.html">The Testing<span>CHAPTER 106</span></a><a href="chapter107.html">The Understanding<span>CHAPTER 107</span></a><a href="chapter108.html">The Submission<span>CHAPTER 108</span></a><a href="chapter109.html">The Acknowledgement<span>CHAPTER 109</span></a><a href="chapter110.html">The Quiet Continent<span>CHAPTER 110</span></a></div></details><a href="characters.html">Characters</a><a href="sigils.html">Sigils</a><a href="map.html">Map</a><a href="index.html#bookmarks">Bookmarks</a><details class="chapmenu readerset"><summary aria-label="Reader settings">Reader &#9881;</summary><div class="drop rdrop" role="group" aria-label="Reader settings">
+<div class="rrow"><span class="rlabel">THEME</span><div class="rbtns"><button class="rbtn" data-theme-set="dim" aria-pressed="false">Dim</button><button class="rbtn" data-theme-set="dark" aria-pressed="false">Dark</button><button class="rbtn" data-theme-set="light" aria-pressed="false">Light</button></div></div>
+<div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
+<div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
+<div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
+</div></details></div></nav><div id="progressBar"></div></header>
+<main id="content"><div class="kicker">ACT III · THE EMPIRE</div><h1>Chapter 50 — The Captain's Measure</h1><div class="topnav"><a href="chapter49.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter51.html">Next chapter →</a></div><div class="chapmeta"><span>&#9201; ~32 min read</span><button class="bmbtn" data-bm="50" data-title="The Captain&#x27;s Measure" data-url="chapter50.html" aria-pressed="false">&#128278; Bookmark this chapter</button></div>
+<p>Atom told them at breakfast, because breakfast was when URSUS did its honest business, and he had carried the thing alone for a night and that was long enough.</p>
+<p>"I gave my word," he said. "To the Emperor. Alone, after the warning. He asked. He didn't order — I want that said first, because it's the part that matters and the part nobody will believe. He asked whether URSUS would stand with the Empire if standing was ever needed. I said yes."</p>
+<p>"And why did he ask?" Gabriela said, her cup stopped halfway up.</p>
+<p>"That part isn't mine to tell."</p>
+<p>Andres set his bread down carefully. Rizal's pen stopped exactly on a comma. Teresa said nothing, but Dahon turned his head at her shoulder, and that was Teresa attending.</p>
+<p>"I know how it sounds," Atom said. "If any of you had done it, I'd be sitting where you're sitting."</p>
+<p>"You would ask once," Andres said, "and then you'd check your bear's straps and get on with the work, because the bear would already have told you the shape of it. He has, hasn't he."</p>
+<p>Atom looked at the doorway, where Greed occupied the yard entrance like a warm hill with opinions about draughts. The bear's eyes were open. They had been open since Atom sat down.</p>
+<p><em>The word is given,</em> Greed sent, placed and plain. <em>And the giving was free. That is the whole of what the road needs to know today.</em></p>
+<p>"He says the word is given and the giving was free," Atom said aloud, "and that's the whole of what the road needs to know today."</p>
+<p>"That is," Apolinario said slowly, "a g-good answer. A secret that is <em>his</em> —" a tilt of the head toward the palace hill "— you may not share, whatever it costs you at this table. That is the road's rule. We have all carried other men's loads sealed. This one is merely heavier, and the man is merely the Emperor. I d-do not like it. I am not required to like it. Drink your tea."</p>
+<p>Rizal's pen moved. "For the book: <em>the guildmaster gave his word to the Emperor, in the Emperor's asking, and the guild stands by the giving.</em> Nothing under it. A page with nothing under it is the loudest page we own."</p>
+<p>Teresa spoke, which rearranged the table the way a stone rearranges a river. "You checked the straps this morning. Twice. Then it is a true thing and a heavy one, and you are carrying it the way you carry true heavy things. Eat, guildmaster. Lamina is not finished with us. There will be a second paper. There is always a second paper."</p>
+<p>The second paper arrived before the tea was cold — and it did not come by a registrar. It came by a Royal Guard: a young lieutenant in black-and-gold, serious since approximately birth, a sealed tube at his belt. At the gate stood his bonded: a long, low hound the colour of banked coals, ember-eyed, its stillness saying Fire by implication and entirely convincingly.</p>
+<p>"Guildmaster Atom of URSUS. Lieutenant Simeon Ola, Royal Guards. I am to deliver this into your hand, wait for your answer, and carry it back in your own words. Those are my orders, and they are the whole of them, in case the guild keeps a book."</p>
+<p>"The guild keeps a book," Rizal confirmed. "It will be glad to know the Guards keep their orders the same way. Short, and all of them."</p>
+<p>Ola broke the seal himself — Atom noted it: no clerk had opened the thing on its way down the hill — and handed over a single sheet of palace-weight paper in a soldier's handwriting: large, unhurried, every letter finished. Atom read it twice, then aloud, because that was the custom.</p>
+<p>"<em>The Captain of the Royal Guard presents his respects to the guildmaster of URSUS and to the founders of his guild. The Guard has heard the guild's name in this city for a season, and has now heard it in a higher room. The Guard does not price what it has not measured. The guild is therefore invited — as a courtesy between houses that keep things — to the Royal Guards' grounds, tomorrow at the second hour, where the Captain proposes a trial of beasts, Guards-fashion, between his own bonded and the guildmaster's bear. No purse. No wager recorded. No obligation on the guild's standing, whichever way the ground decides. The guild's whole company is welcome at the rail. — Faust, Captain.</em>"</p>
+<p>"No purse," Andres said at last, with deep suspicion. "A Lamina paper with no money in it. In a year of wonders, that may be the largest."</p>
+<p>"It has money in it," Gabriela said. "It's just not coin. The Emperor asked for our word in a room with the doors shut. Tomorrow the whole Sword Court gets to watch what the word is <em>worth</em>, in a ring, in daylight."</p>
+<p>"And if we refuse?" Atom asked Ola.</p>
+<p>"Then I carry the refusal back in your own words, and the Captain files it. A refusal is also a measurement. His word." The lieutenant considered Atom. "He also said — this is not in the letter — that rumour is just measurement done by cowards."</p>
+<p>Greed, in the doorway, made a low sound in his chest, like a door closing in a stone house — the sound of a fact being filed approvingly.</p>
+<p><em>He measures honestly,</em> he sent. <em>Or he wishes to be thought to. Either way, the ground will know.</em></p>
+<p>"He says the ground will know," Atom said. "Tell the Captain URSUS accepts his courtesy, with thanks, and will be at his ground tomorrow at the second hour. Tell him the guild does not price what it has not measured either. Tell him the bear approves of his letter. The bear does not approve of most letters. The bear has eaten two."</p>
+<p>"One and a half," Rizal said, without looking up. "The book is accurate even about the bear." Ola rendered it as two anyway — a report should not shame its subject over half a letter — saluted, the field kind, short and to the whole company, and went out past his hound.</p>
+<p>"You turn twenty-three tomorrow," Rizal said, in the tone of a man reading a toll tally. "The book notes it. I thought someone should say it before the Captain of the Royal Guard says it for us, in his own way, with a ring and a crowd."</p>
+<p>"Then we'll count it the way we count everything," he said. "In the open, and after the work."</p>
+<hr />
+<p>The Royal Guards' grounds lay behind the palace the way a drawn sword lies behind a shield — not hidden, exactly; simply understood to be there, and understood to be the reason the shield could afford to be decorative.</p>
+<p>They went up in the morning through Lamina's straight avenues, the centipede banner doing its old silent work on the crowd's posture — shoulders straightening, voices lowering, beasts coming to heel. Atom walked at Greed's shoulder, his founders in road order behind him — tiger, bull, kestrel, gorilla, mantis. The gate sergeant passed them through black iron with a lock that sounded like a verdict: a great oval of raked pale earth, a built ring at its heart — a low curb of set stones forty paces across — stands along one side, pens along the other, every tamer at the rail in black-and-gold, and every head turned to watch URSUS come in.</p>
+<p>"The whole corps is here," Apolinario murmured. "That is not a courtesy crowd, Atom. That is the <em>bench</em>. Every tamer in the Royal Guards, and their beasts — and that is the princes' stand, and it is not empty."</p>
+<p>Prince Artemio stood at the stand's rail, arms folded, in drill armour — black, the gold worn to old-coin colour, helmet under one arm. The jaw scar pulled his mouth fractionally down, as it had in the garrison yard a season ago. Beside the stand, in a pen built like a siege work, his war-boar stood with its chin on the gate — cart-sized, black, tusks curving up like scarred ivory rams, Earth in every line of it.</p>
+<p>Faust came out of the captains' house the way a sentence comes out of a careful man: without hurry, and with everything in it finished before it arrived. Not the broad, scarred captain Atom had built from the letter, but tall and lean, grey at the temples, clean-shaven, a face that gave away nothing it had not decided to give — except the eyes. The eyes were a working tamer's, and they were on Greed, reading him the way Rizal's pen read a road book: at speed, with respect and without mercy.</p>
+<p>He stopped three paces short — a tamer's distance, the distance you give another man's bonded — and looked at the bear a full ten seconds before he looked at the bear's tamer. Atom understood he had just been given the first honest compliment the palace had ever paid him: the captain had read the beast first, because the beast was the text, and Atom was only the binding.</p>
+<p>"Guildmaster. Your bear is bigger than his description."</p>
+<p>"His description was written by a registrar," Atom said. "Registrars measure in forms. A form has edges. He doesn't, much."</p>
+<p>"The registrar also wrote, under <em>attribute</em>: <em>none observed.</em>" Faust let that sit exactly as long as it deserved. "In thirty-one years I have read that line eleven times. Nine were errors, one was a kennel's lie to raise a price, and one was a beast who killed three men who had priced her by her paper. I have been careful with that line ever since."</p>
+<p>"The trial is Guards-fashion, and for our guests I will say the fashion aloud, once. Two beasts in the ring. Tamers at the curb, outside it — a tamer's voice may reach his beast; his hand may not; his feet may not. No steel, no harness in the ring, no second beast, no interference from any rail. The trial ends three ways: a beast leaves the ring entire, over the curb, all four feet; a beast is held — pinned, controlled, and counted to ten by me, aloud, without escape; or a beast <em>submits</em>."</p>
+<p>"How does a beast submit, Captain?" Atom asked, because the whole guild needed it answered, and asking plain questions in front of professionals was the fastest way to be mistaken for one. "Every valley has its own sign for it, and half of them contradict the other half. I'd rather learn yours here than guess it in there."</p>
+<p>"In the Guards' fashion, a bonded beast submits as he has been taught since his first year, so no man and no beast need ever guess: he sits, sets his weight down, lowers his head below his shoulders, and raises one forefoot, open, and holds it so, until his tamer releases him. It is not a natural posture. It is a <em>chosen</em> one. A beast who submits has <em>decided</em>, and the Guards honour the decision by stopping the world for it. When I see the sign, I call the trial ended, and any beast who strikes after my call answers to me." He turned back to Atom. "Your bear has not been taught the sign. If the day goes against him, call him off yourself, and I will take your call as the submission, and no man here will think the less of either of you. Is that fair?"</p>
+<p>"It is fair, Captain."</p>
+<p>"It is also," Faust said, with the faintest movement at the corner of his mouth, "unlikely to be required, if the bear's description is as wrong about the rest of him as it was about his size. Warden. Bring him out."</p>
+<p>The far gate opened, and the grounds changed temperature.</p>
+<p>It came out of the pen shadow upright, the way a man comes out of a doorway — and kept coming, until it stood nine feet tall standing easy, with more available if it chose to spend it. Shoulders like a yoke-team, arms reaching nearly to its knees, ending in true hands, broad as spades. Its coat was the deep brown-black of old forest shade — except where the Plant in it had written itself across the animal like ivy across a wall: living green, a mantle of moss and small flat leaves across the shoulders and forearms. In its grey-streaked beard a vine had put out three small white flowers.</p>
+<p>It walked to the ring on knuckles and feet, set one hand gently on the curb — testingly, the way Atom tested a ford stone — and surveyed ground, rails and stand with a fellow professional's grave courtesy. Then it looked at Greed.</p>
+<p>Greed raised his head, scented the air, and did a thing Atom had seen perhaps six times in ten years: he stood up to his full height, forefeet off the ground, a bear gone vertical like a tower deciding to be taller, and looked back, eye to eye across forty paces, for as long as the Bigfoot cared to hold the look, and a moment longer.</p>
+<p><em>Big,</em> Greed sent, with enormous and uncomplicated respect. <em>And old. And he knows his ground the way I know the lane.</em></p>
+<p>"He says you're big," Atom said across the ground, in the clear voice the work had given him, "and old, and that you know your ground. He means all three as compliments. He doesn't give the third one often."</p>
+<p>"His name is not given out," Faust said, at Atom's shoulder. "Guards-fashion. The register calls him the Captain's Bigfoot. The corps calls him <em>the Sergeant</em>, because in thirty-one years no beast in these grounds has ever failed to do what he has decided should be done, including, on four occasions, me. You may call him that. He permits it."</p>
+<p>"The Sergeant," Atom said. "Bear. Mind your manners. He's senior to both of us."</p>
+<p><em>He has flowers in his beard,</em> Greed sent, in the tone of a creature filing a fact of genuine importance. <em>A beast who keeps flowers in his beard is not careless. I will be careful.</em></p>
+<p>Atom unbuckled the harness himself at the curb, strap by strap — the fashion said no harness in the ring, and a man does his creed more carefully, not less, when it is watched. Thumb along the worn place at the shoulder. He folded the makeshift leather and set it square on the curb stone. At the far curb Faust did the same office for the Sergeant with his own hands, a captain on one knee checking a great wrist the way Atom checked straps. For the two men at the curbs, whatever the court made of it, the trial was already the thing it should be: <em>work, done by the people whose work it was.</em></p>
+<p>"Tamers to the curb," Faust said, and the ground's noise went out of it like breath out of a bellows. "Guildmaster. Your bear may have the entering of it. It is the guest's right, and he is the guest."</p>
+<p>Greed walked into the ring the way he walked into rivers — without ceremony and entirely on purpose — stood at its heart, shook himself once, enormously, so the dust of road and lodging yard rose off him in a small personal weather system and settled, and was still. The Sergeant entered from the far side on his knuckles, unhurried, and for a moment nobody in the grounds of the Royal Guard breathed at all.</p>
+<p>"Begin," Faust said, quietly, the way a man starts a clock.</p>
+<hr />
+<p>The Sergeant began it Guards-fashion: correctly, without waste, in a manner that told Atom within ten seconds the corps' name for him was not a joke but a job description.</p>
+<p>The Plant in him was not a weapon he threw. It was a country he governed. Up through the packed earth — earth raked that morning, earth Atom would have sworn was dead as a road — came green: first a darkening under the dust, then the vines, thick as a man's wrist, slick and muscular and <em>fast</em>, uncoiling in a ring around Greed with the efficiency of a thing that had done this in this ring for thirty years. They did not strike at the bear. They <em>arrived</em> — around his feet, over his feet, up around the great forelegs in loops, tightening with the slow courtesy of ivy taking a wall it fully intends to keep.</p>
+<p>"The ring is his," Apolinario said quietly. "It has been his for thirty years. But look at Atom. Atom is not worried. Atom is <em>counting</em>."</p>
+<p>Greed stood in the tightening green and did not move at all.</p>
+<p><em>It is holding my feet,</em> he sent. <em>And it is polite about it. It thinks I will pull.</em></p>
+<p>"Will you?" Atom said aloud, from the curb, conversationally, in the hearing of the entire Sword Court.</p>
+<p><em>If I pull, the loops learn my strength and spend it. Let it finish spending first.</em></p>
+<p>The vines finished their work — Greed bound at all four legs, the loops sunk a hand's depth into the raked earth — and the Sergeant stood easy at fifteen paces, watching the bear the way a foreman watches a load settle on a rope, with <em>no triumph in it at all</em>. He was <em>measuring</em> the bear, exactly as his captain had promised. This was not a fight the Guards had arranged. It was a <em>reading</em>, in the Guards' own language.</p>
+<p>Not fallen. <em>Sat</em> — deliberately, Greed's whole weight settling backward into the earth, and the vines, made for a standing beast who would pull against them, found their geometry quietly ruined. A loop around a standing leg is a shackle. A loop around a sitting bear's leg is a <em>decoration</em>. The sitting bear got his teeth — not into the vines, the expected way — but under them, at the root side, where the green went into the ground and the ground was only earth.</p>
+<p>And then Greed stood up.</p>
+<p>Atom had watched Greed move stone in Boholia, blocks the size of cart-beds, shouldered aside like furniture, and thought he knew the size of the strength he had spent his life beside. He did not. What stood up in the ring was not a bear pulling against a binding. It was a bear <em>declining</em> one. The vines came out of the ground the way stitches come out of cloth when the cloth decides — roots, earth, the raked surface lifting in green-muscled ropes and clods, loop after loop coming free not snapped but <em>uprooted</em>. Greed stood in the ruin of it, four feet free, wearing garlands of torn vine like a festival, shook himself once, and looked at the Sergeant with grave courtesy.</p>
+<p><em>Your ground is good ground,</em> he sent, for translation, with dirt still falling off him. <em>Tell him I said so. It held me almost a whole breath.</em></p>
+<p>"He says your ground is good ground," Atom called to Faust, because a tamer's voice may reach the ring and Atom intended the captain to have the bear's report entire. "He says it held him almost a whole breath. From him, Captain, that is a <em>citation</em>."</p>
+<p>The Sergeant hit Greed at ten paces off a rising gather of those enormous legs, and the sound was not a crash. It was lower and cleaner: two weights, both honestly come by, meeting in the middle of a ring and agreeing to disagree about which of them was the ground.</p>
+<p>Greed gave a full pace — the first pace Atom had ever seen him give to anything that wasn't a river in flood. The Sergeant's spade-broad hands were at the bear's shoulders, not striking, <em>gripping</em>, his whole nine feet behind them in a shove that was pure, educated, professional <em>shoving</em>. One pace. Two. Greed's hind feet ploughed furrows in the raked earth, and the curb was coming — and thirty years of the Sergeant's arithmetic said a beast put out over the curb had been <em>measured</em>, and the Sergeant intended the measurement to be exact.</p>
+<p>"Atom," Gabriela said at the rail, not loud.</p>
+<p>"I see it."</p>
+<p><em>He is stronger than the stones,</em> Greed sent — and there was no fear in it, but something Atom had heard perhaps four times in ten years, always before the best work of Greed's life. There was <em>interest</em> in it. <em>He pushes like a river. Everything in one direction. All of him.</em></p>
+<p>"Then be the bank," Atom said aloud, in the plain voice he used for road work, the voice that had talked the bear through rockslides and flood-fords and one memorable toll-bridge, and he did not raise it, because Greed had never needed him to. "Banks don't argue with rivers, bear. They just decide where the river <em>goes</em>."</p>
+<p>Greed stopped giving ground — not all at once, but the way a bank stops a river: by ceasing to be movable in increments. The furrows under his hind feet deepened, and then <em>ended</em>. For three long seconds the two stood locked, motionless, the great arms trembling, moss and flowers shaking loose, Greed's head low, his whole body gone to the stillness of a hill deciding. Then Greed moved, and it was the move of the whole trial, and it was not clever, and it was not a trick, and no man at any rail mistook it for anything but what it was.</p>
+<p>He went <em>forward</em>. Through the shove. One step — the Sergeant's hands sliding on the coat, finding the shoulder, losing it. A second, slower, the bear's head coming up under the great hands and into the Bigfoot's chest like a battering ram that has read poetry and chosen the ram's part anyway. A third. And now the ring's arithmetic reversed itself before the entire Sword Court: the Sergeant, never walked backward in his own ring in thirty-one years, gave a pace. And another. His hands changed their work — from shoving to <em>holding</em>, from holding to bracing, spread in the gesture of a creature who has stopped trying to move a weight and started trying to <em>survive</em> it. Greed walked him backward across his own ground, pace by unhurried pace, past the ring's heart, past the torn green ruin of the vines, the whole nine feet of him spending everything he had on the single proposition that the bear could be <em>stopped</em> —</p>
+<p>— and the bear could not be stopped, and the ring knew it, and the rails knew it, and at twenty paces from the far curb, with his heels coming to the curb stones and the trial's first ending opening behind him like a door, the Sergeant did the thing that made Atom love him, professionally and permanently, in the middle of his own bear's finest hour.</p>
+<p>He did not take the door.</p>
+<p>A beast put out over the curb loses the trial and keeps his dignity entire — no shame attaches to being <em>sent</em>. The Sergeant, at the curb's edge, with the bear's whole weight arriving through him like weather, chose otherwise. He dropped — not fell, <em>dropped</em>, deliberately, down and sideways in a rolling fall that took him <em>away</em> from the curb and back toward the ring's heart, sacrificing everything except the trial itself. He came up out of the roll <em>behind</em> the bear's shoulder, with a speed no creature that size had any business owning, and his arms went around Greed's neck and shoulder in the hold that ended trials: the pinning lock, which Faust named aloud, in the voice of a man watching his own signature being written by another hand.</p>
+<p>"The lock. Count with me if he holds it. <em>One—</em>"</p>
+<p>The lock was craft, and Atom honoured it even as his heart went up into his throat. The Sergeant's whole weight rode the bear's back and shoulder, arms cinched, chin tucked behind Greed's ear where teeth could not politely reach — not to crush, never to crush; the fashion did not permit it — but to <em>tip</em>, to walk the bear's balance out from under him the way you walk a ladder down, patiently, by inches. Greed went to one knee. The ring made a sound. The knee sank into the raked earth to the joint.</p>
+<p>"<em>Two—</em>" said Faust, steady as a metronome.</p>
+<p><em>He is very good,</em> Greed sent. Even in Atom's mind, his breathing had the placed, plain quality of a creature spending itself in an orderly fashion and keeping accounts. <em>If I go down, I do not get up. He knows it. I know it. That is fair.</em></p>
+<p>"Then don't go down," Atom said from the curb — and his voice was not plain now, and he did not care, and neither, he would learn later, did a single man at any rail who heard it. "Greed. Bear. You have carried <em>me</em> up a mountain in a blizzard. You have carried a <em>bridge</em>. Stand up."</p>
+<p>"<em>Three—</em>"</p>
+<p>Greed stood up.</p>
+<p>There was no technique in it for the register to record. There was only the bear, on one knee under the Empire's measure, deciding the knee was not where he lived, and rising: hind legs driving first, forelegs coming under him with the Sergeant's entire nine feet and thirty years riding his back, the great arms sliding, <em>sliding</em>, the lock's geometry coming apart the way the vines' had — not broken but <em>outgrown</em>, a hold built for every beast the ring had ever held discovering it had been built one bear too small. The Sergeant rode it as long as riding was possible, then came off sideways and down, hit the earth on his shoulder, rolled hugely, and came up on one knee at the ring's heart, chest going like a bellows, and looked at the bear.</p>
+<p>Greed sat down.</p>
+<p>Not the Guards' sign — nobody had taught him the Guards' sign, and Atom felt his whole heart turn over at what the bear did instead, because it was better than the sign; it was the sign's <em>ancestor</em>. Greed set his weight down at two paces from the kneeling Sergeant, in the posture of a bear at a riverbank in the evening, lowered his head below his shoulders until his chin was nearly in the dust, and held it there, offering the kneeling Bigfoot the one thing a winning beast can offer that no fashion can require: <em>the next move, freely given, to the loser.</em></p>
+<p><em>I am not finished,</em> Greed sent, in case the curb had misread it, with immense and battered dignity. <em>But he is hurt in the shoulder. I felt it go, in the lock. A bear does not finish a hurt opponent for an audience. Tell the Captain. The trial is his to call.</em></p>
+<p>"He's calling it, Captain," Atom said — and his voice carried the length of the ring and did not shake, and he was proud of that for the rest of the day. "Not as a submission; the bear's particular about the word, and so am I. He says the Sergeant's hurt in the shoulder — he felt it go in the lock — and he won't finish a hurt opponent for an audience. The trial is yours to call. Those are his words, and I'll stand on them in any book in this city."</p>
+<p>Captains did not enter the ring during a trial — Atom understood that from the rails: a ripple of indrawn breath from men who had served thirty years without seeing it. But Faust crossed the curb stones without hesitation, went down on one knee beside his bonded, and put his bare hand flat against the great shoulder. The Sergeant turned his head and looked at his tamer, and the two held a conversation in the silence Atom recognised the way you recognise your own language in a foreign country: <em>a report, and a verdict, and thirty-one years inside both of them.</em></p>
+<p>The Sergeant raised one great hand and set it, open, against his captain's forearm, and held it there. Then he sat. He set his weight down in the earth of his own ring, lowered his great head below his shoulders — slowly, with the whole ground watching and no man in it breathing — raised one forefoot, open, the spade-broad hand turned up to the Lamina sky, and held it so.</p>
+<p>"Hold," Faust said — not loud, and the word went round the grounds like a stone's ripple round a pond. "The trial is ENDED. The sign is given. The Sergeant submits —" and his voice, for the first and only time that day, changed its register by the width of a hair "— and the corps will note <em>how</em> he submits: on his own ground, by his own decision, to the first beast in thirty-one years who offered him the courtesy of the next move and let him spend it on honour instead. Warden. The Sergeant's shoulder. <em>Now</em>, please — and bring the good kit."</p>
+<p>The grounds erupted — and the Guards were not cheering <em>against</em> their own. Half of them were cheering the Sergeant. They cheered the bear and their own beast in the same breath, the way men cheer weather that has beaten them fairly, and the Sergeant received his half with the grave, flower-bearded composure of a senior officer applauded by his own regiment for losing, correctly, at last, to something worth losing to.</p>
+<p>Greed, still sitting in his borrowed posture with his chin in the dust, opened one eye.</p>
+<p><em>Is it finished?</em> he sent. <em>My neck is tired. This is a stupid posture. I do not know how he holds it with the flowers.</em></p>
+<p>"It's finished, bear," Atom said aloud, and went over the curb into the ring himself — fashion or no fashion, the trial was called, and his bear was sitting in the dirt with a torn ear being cheered by the Royal Guards of the Romano Empire, and there were limits to what a curb could be asked to contain. "You can stop being a riverbank now. Captain — the bear says your Sergeant's posture is stupid and his neck is tired and he doesn't know how the Sergeant holds it with the flowers. The bear's compliments come out that way. The whole guild can translate."</p>
+<p>"The bear may tell the Sergeant so himself, when the Sergeant's shoulder is bound," Faust said, "and the Sergeant will treasure it. He has been waiting thirty-one years for an opponent whose compliments he had to <em>earn</em>." The captain straightened and looked at Atom, tamer to tamer. "Guildmaster. My letter said the Guard does not price what it has not measured. The Guard has measured. I will say the price aloud, where my corps can hear it, because a measurement a man won't say in front of his own is rumour. The bear is the strongest beast I have ever put in a ring, and I have put <em>princes'</em> beasts in this ring. By strength alone, with no attribute any eye here could name, against the best Plant beast in the Empire, on his own ground, in his own fashion. If the Empire ever needs a wall held, it will not be short of volunteers to hold it beside you. It will be short of <em>room</em>."</p>
+<p>Artemio came down from the stand while the ring was still full of Guards. He did not hurry. Passing his boar's pen gate he laid two fingers briefly against the scarred tusk without looking down, the way a man answers a colleague, and stopped at the curb stones, looking in at the bear, the Sergeant, the captain, the healer, and Teresa binding Greed's torn ear, Dahon supervising from the curb stone like a black full stop.</p>
+<p>"Guildmaster. I owe the register a correction, and I make my corrections where the error was made, which was in my own head, in public, so the correction can be public too. It costs less that way. My brother Emilio has opinions about your guild that he delivers like artillery. My brother Graciano has courtesies. I had a <em>category</em>." He looked at Greed, and the prince's face did the thing Atom had never seen it do, which was to be <em>wrong</em>, openly, and at parade rest.</p>
+<p>"URSUS is not what I thought," Artemio said. "I thought: a road guild with a large bear and a talent for being <em>loved</em>, which in my trade is usually what a thing has instead of the other thing. I have watched the other thing now. The bear is the other thing. And the guild stood at that rail for an hour and did not throw one stone, shout one instruction out of turn, or claim one inch of a victory that belonged to the bear alone. Armies are not held together by strength, guildmaster. They are held together by the men at the rail. Your rail is —" he searched, with the visible effort of a man whose vocabulary ran to <em>duty</em> and <em>ground</em> and <em>hold</em>, and found the word his trade keeps for the highest thing in it "— your rail is <em>steady</em>. The Sword Court will hear it from me. I am the first of my house to say it, and I do not say it cheaply, and my house does not unsay things."</p>
+<p>"My father asked for your word in a shut room. The court has wondered all week what the word was worth. It needn't wonder now. Neither," he said, "do I."</p>
+<hr />
+<p>The Guards fed them. Of course the Guards fed them — the whole afternoon had been one long act of professional hospitality in the Guards' own language, and the language's final tense was <em>dinner</em>. URSUS was seated not at a guest's end — Rizal noted it aloud for the book — but <em>along</em> the mess table, interleaved with Guards tamers like a new verse in an old song. The Sergeant, shoulder bound in the good kit, presided from a place of honour at the hall's end, the flowers still in his beard, receiving the corps' toasts with the composure of a man who has decided that losing, done properly, is simply another form of seniority. Greed ate at Atom's side out of a trough produced for honoured guests of the bear persuasion, and was asleep by the second helping, chin on its edge, the torn ear bound in Teresa's cleanest bandage.</p>
+<p>Faust sat across from Atom and talked — not about the trial, which the whole hall was doing at full volume in relays, but about <em>work</em>, which was the greater compliment. The Sergeant's shoulder: strained, not torn, a month of light duty, discussed with the exact practicality of a man discussing a bridge's cracked pier. And Greed's harness, about which Faust had one criticism — the worn place at the shoulder strap — delivered with an address written in his soldier's hand on the back of a mess chit: <em>the man who does the Guards' own leather, guildmaster. Tell him the Captain sent you. Tell him about the worn place before he finds it himself. He respects a tamer who finds his own worn places.</em></p>
+<p>"You're very free with your corps' secrets, Captain," Atom said, when the chit was safe in his shirt's log pocket.</p>
+<p>"They are not secrets. They are <em>standards</em>. A standard a man keeps secret is a standard he is ashamed of. The Guards' whole usefulness to the Empire is that we are the thing other things are measured against. You may tell your book—" a nod at Rizal, whose pen had not stopped since the ring and whose dinner was going cold "—that the Captain of the Royal Guard said this: the Empire will be at war one day, guildmaster. Not soon, I pray, and not of my choosing. When that day comes, the Empire will discover what it actually has — not what the register says, not what the parades say. It will reach for its measures in the dark. I am in the business of making sure that when it reaches, it finds true ones. Today the Empire found one it did not know it had. That is not a small day in my trade, whatever the register calls it. It calls it a <em>courtesy</em>."</p>
+<p>Later, when the Sergeant had been led away to his pen with the flowers still in his beard and the whole hall rising, briefly and without being asked, as he passed, Atom stood with Greed at the ring's edge in the dusk. The raked earth had been raked again while the mess was still eating — except one dark patch at its heart where the vines had come up and been torn out, roots and all, that the rakes had gone around, respectfully, the way you go around a grave.</p>
+<p><em>He was the best I have fought,</em> Greed sent, standing in the dusk with his bound ear turned to the cooling air. <em>Not the strongest thing. The best. There is a difference and he knows it, and now I know it too.</em></p>
+<p>"You both know it," Atom said aloud, and took the harness down off the curb stone where it had waited all afternoon, and checked the straps by lamplight and habit — strap by strap, thumb along the worn place at the shoulder, the Captain's chit crackling in his pocket — before settling it on the bear for the walk down through the city, the founders coming out of the mess behind him, full and loud and <em>priced</em>, now, at a number the whole capital would use by morning.</p>
+<p><em>The court has a number for us now,</em> Greed sent, as they went down through the gate the sergeant held for them, with a salute that was the field kind, short, and to the whole company. <em>Numbers are their custom. Let them keep it. We know what the ground said.</em></p>
+<p>"The ground said plenty," Atom agreed, and grinned in the dark at nobody — twenty-three years old, his word given to an Emperor in a shut room and his bear's worth given to an Empire in an open ring, both of them true, both of them his, and the road home waiting at the bottom of the hill like it always had. "Happy birthday, bear."</p>
+<p><em>It was your birthday,</em> Greed sent, with the serene finality of a creature correcting the record. <em>I had the better day. That is also a custom. Ours.</em></p>
+<p><em>End of Chapter 50</em></p>
+<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 50, \"t\": \"The Captain's Measure\", \"url\": \"chapter50.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(50)===-1){_rd.push(50);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter49.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter51.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><script>
+(function(){
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var mb=document.getElementById('menuBtn'),mm=document.getElementById('mainMenu');
+if(mb&&mm){mb.addEventListener('click',function(){var open=mm.classList.toggle('open');mb.setAttribute('aria-expanded',String(open));mb.textContent=open?'\u2715 Close':'\u2630 Menu';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.classList.contains('open')){mm.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='\u2630 Menu';mb.focus();}});}
+var S=load('gowReader',{});
+function applyS(){var d=document.documentElement;
+if(S.theme)d.setAttribute('data-theme',S.theme);else d.removeAttribute('data-theme');
+if(S.font)d.setAttribute('data-font',S.font);else d.removeAttribute('data-font');
+if(S.fs)d.style.setProperty('--fs',S.fs+'px');else d.style.removeProperty('--fs');
+if(S.lh)d.style.setProperty('--lh',S.lh);else d.style.removeProperty('--lh');
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',String((S.theme||'dim')===b.getAttribute('data-theme-set')));});
+document.querySelectorAll('[data-font-set]').forEach(function(b){b.setAttribute('aria-pressed',String((S.font||'serif')===b.getAttribute('data-font-set')));});
+document.querySelectorAll('[data-lh-set]').forEach(function(b){b.setAttribute('aria-pressed',String(String(S.lh||'1.85')===b.getAttribute('data-lh-set')));});
+save('gowReader',S);}
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){S.theme=b.getAttribute('data-theme-set');applyS();});});
+document.querySelectorAll('[data-font-set]').forEach(function(b){b.addEventListener('click',function(){S.font=b.getAttribute('data-font-set');applyS();});});
+document.querySelectorAll('[data-lh-set]').forEach(function(b){b.addEventListener('click',function(){S.lh=b.getAttribute('data-lh-set');applyS();});});
+document.querySelectorAll('[data-fs]').forEach(function(b){b.addEventListener('click',function(){var dlt=parseInt(b.getAttribute('data-fs'),10);var cur=S.fs||17;S.fs=dlt===0?17:Math.min(22,Math.max(14,cur+dlt));applyS();});});
+applyS();
+document.querySelectorAll('.chapsearch').forEach(function(inp){
+inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();var drop=inp.parentElement;
+drop.querySelectorAll('a').forEach(function(a){a.style.display=(!q||a.textContent.toLowerCase().indexOf(q)>-1)?'':'none';});
+drop.querySelectorAll('.acthead').forEach(function(h){var vis=false;var el=h.nextSibling;
+while(el&&!(el.classList&&el.classList.contains('acthead'))){if(el.tagName==='A'&&el.style.display!=='none')vis=true;el=el.nextSibling;}
+h.style.display=vis?'':'none';});});});
+var BMS=load('gowBookmarks',[]);
+document.querySelectorAll('.bmbtn').forEach(function(btn){
+var n=parseInt(btn.getAttribute('data-bm'),10);
+function paint(){var on=BMS.some(function(b){return b.n===n;});btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'\uD83D\uDD16 Bookmarked':'\uD83D\uDD16 Bookmark this chapter';}
+btn.addEventListener('click',function(){var i=BMS.findIndex(function(b){return b.n===n;});
+if(i>-1)BMS.splice(i,1);else BMS.push({n:n,t:btn.getAttribute('data-title'),url:btn.getAttribute('data-url')});
+save('gowBookmarks',BMS);paint();});
+paint();});
+var tt=document.getElementById('toTop');
+if(tt){window.addEventListener('scroll',function(){tt.style.display=window.scrollY>600?'block':'none';},{passive:true});
+tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+var isx=document.getElementById('idxSearch');
+if(isx){isx.addEventListener('input',function(){var q=isx.value.trim().toLowerCase();
+document.querySelectorAll('.actgroup').forEach(function(g){var vis=0;
+g.querySelectorAll('a.card').forEach(function(c){var m=!q||(c.getAttribute('data-search')||'').indexOf(q)>-1;c.style.display=m?'':'none';if(m)vis++;});
+g.style.display=vis?'':'none';});});}
+document.querySelectorAll('.actprog').forEach(function(el){
+var lo=parseInt(el.getAttribute('data-lo'),10),hi=parseInt(el.getAttribute('data-hi'),10);var read=load('gowRead',[]);
+var cnt=0;for(var i=lo+1;i<=hi;i++){if(read.indexOf(i)>-1)cnt++;}
+var tot=hi-lo;el.innerHTML='You have read '+cnt+' of '+tot+' chapters in this act<div class="bar"><i style="width:'+(tot?Math.round(cnt/tot*100):0)+'%"></i></div>';});
+var bml=document.getElementById('bmList');
+if(bml){function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function renderBM(){var items=load('gowBookmarks',[]);var sec=document.getElementById('bookmarks');
+if(!items.length){sec.style.display='none';return;}
+sec.style.display='block';
+bml.innerHTML=items.slice().sort(function(a,b){return a.n-b.n;}).map(function(b){
+return '<div class="card" style="cursor:default"><span class="num">CHAPTER '+b.n+'</span><span class="title">'+esc(b.t)+'</span><span class="sub"><a href="'+b.url+'">Resume reading \u2192</a> &nbsp; <button class="bmremove" data-rm="'+b.n+'">Remove</button></span></div>';}).join('');
+bml.querySelectorAll('[data-rm]').forEach(function(btn){btn.addEventListener('click',function(){
+var n=parseInt(btn.getAttribute('data-rm'),10);save('gowBookmarks',load('gowBookmarks',[]).filter(function(b){return b.n!==n;}));renderBM();});});}
+renderBM();}
+})();
+</script></body></html>
