@@ -138,7 +138,9 @@ footer{color:var(--faint)}
 .bgfix img{width:100%;height:100%;object-fit:cover;object-position:center 15%;opacity:.45;display:block}
 .bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ov1),var(--ov2))}
 main,footer{position:relative;z-index:1}
-.herovid{height:78vh;min-height:420px}.bgfix video{opacity:.95 !important}.bgfix::after{opacity:.32}.spotlight{background:color-mix(in srgb,var(--card) 48%,transparent);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}.card{background:color-mix(in srgb,var(--card) 52%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}</style><script>(function(){try{var s=JSON.parse(localStorage.getItem('gowReader')||'{}');var d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.font)d.setAttribute('data-font',s.font);if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh',s.lh);}catch(e){}})();</script></head>
+#musicBtn{position:fixed;right:14px;bottom:14px;z-index:60;background:rgba(10,13,18,.86);color:#e8e4d8;border:1px solid #c9a227;border-radius:999px;padding:10px 16px;font-family:Georgia,serif;font-size:13px;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#musicBtn:hover{color:#c9a227}
+.herovid{height:78vh;min-height:420px;position:relative}.herochip{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(10,13,18,.72);color:#e8e4d8;border:1px solid #c9a227;border-radius:999px;padding:11px 20px;font-family:Georgia,serif;font-size:14px;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;z-index:5}.herochip:hover{color:#c9a227}.bgfix video{opacity:.95 !important}.bgfix::after{opacity:.32}.spotlight{background:color-mix(in srgb,var(--card) 48%,transparent);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}.card{background:color-mix(in srgb,var(--card) 52%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}</style><script>(function(){try{var s=JSON.parse(localStorage.getItem('gowReader')||'{}');var d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.font)d.setAttribute('data-font',s.font);if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh',s.lh);}catch(e){}})();</script></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="bgfix" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="archimedes-bg.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;opacity:.45;display:block"><source src="archimedes-loop.mp4" type="video/mp4"></video></div>
 <header><nav class="toolbar" aria-label="Main"><a class="brand" href="index.html">GARDEN OF WORLDS</a>
 <button id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="mainMenu">&#9776; Menu</button>
@@ -147,10 +149,13 @@ main,footer{position:relative;z-index:1}
 <div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
 <div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
 <div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
-</div></details><button id="musicBtn" onclick="toggleMusic()">&#127925; Music: Off</button></div></nav></header>
+</div></details></div></nav></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; Music: Off</button>
 <main id="content">
 <div class="head"><h1>GARDEN OF WORLDS</h1><div class="credit">THE WEB NOVEL · by MR. TOFU</div></div>
-<div class="herovid" aria-hidden="true"></div>
+<div class="herovid"><button class="herochip" id="heroChip" onclick="toggleMusic()">&#127925; The Gardener's Evening &mdash; tap to play</button></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var c=document.getElementById('heroChip'),a=document.getElementById('bgm');if(!c||!a)return;function sync(){c.innerHTML=a.paused?'&#127925; The Gardener’s Evening &mdash; tap to play':'&#127925; The Gardener’s Evening &mdash; playing';}a.addEventListener('play',sync);a.addEventListener('pause',sync);sync();});
+</script>
 
 <section class="spotlight" aria-label="Spotlight: Archimedes">
 <div class="stitle">SPOTLIGHT · GOD OF ALL</div>
