@@ -60,7 +60,7 @@ body{background:var(--bg);color:var(--text)}
 .toolbar .tools a.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
 .chapmenu summary{color:var(--text)}
 .chapmenu summary.active{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
-.chapmenu .drop{background:var(--card);border-color:var(--border)}
+.chapmenu .drop{background:color-mix(in srgb,var(--card) 42%,transparent);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border-color:var(--border)}
 .chapmenu .drop a{border-bottom-color:var(--border)}
 .chapmenu .drop a span{color:var(--faint)}
 .chapmenu .drop .acthead{color:var(--accent);background:var(--surface);border-bottom-color:var(--border)}
@@ -126,7 +126,7 @@ footer{color:var(--faint)}
 @media (max-width:760px){
 .menubtn{display:inline-block}
 .toolbar .tools{display:none;width:100%;flex-direction:column;align-items:stretch;gap:2px}
-.toolbar .tools.open{display:flex;background:rgba(8,10,14,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:10px;padding:6px}
+.toolbar .tools.open{display:flex;background:transparent}
 .toolbar .tools>a{min-height:44px;display:flex;align-items:center;padding:10px 7px}
 .toolbar .tools .chapmenu summary{min-height:44px;display:flex;align-items:center}
 .chapmenu .drop{position:static;max-height:55vh;box-shadow:none;width:auto;min-width:0}
@@ -138,7 +138,7 @@ footer{color:var(--faint)}
 .bgfix img{width:100%;height:100%;object-fit:cover;object-position:center 15%;opacity:.45;display:block}
 .bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ov1),var(--ov2))}
 main,footer{position:relative;z-index:1}
-</style><script>(function(){try{var s=JSON.parse(localStorage.getItem('gowReader')||'{}');var d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.font)d.setAttribute('data-font',s.font);if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh',s.lh);}catch(e){}})();</script></head>
+.herovid{height:78vh;min-height:420px}.bgfix video{opacity:.95 !important}.bgfix::after{opacity:.32}.spotlight{background:color-mix(in srgb,var(--card) 48%,transparent);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}.card{background:color-mix(in srgb,var(--card) 52%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}</style><script>(function(){try{var s=JSON.parse(localStorage.getItem('gowReader')||'{}');var d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.font)d.setAttribute('data-font',s.font);if(s.fs)d.style.setProperty('--fs',s.fs+'px');if(s.lh)d.style.setProperty('--lh',s.lh);}catch(e){}})();</script></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="bgfix" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="archimedes-bg.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;opacity:.45;display:block"><source src="archimedes-loop.mp4" type="video/mp4"></video></div>
 <header><nav class="toolbar" aria-label="Main"><a class="brand" href="index.html">GARDEN OF WORLDS</a>
 <button id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="mainMenu">&#9776; Menu</button>
@@ -150,6 +150,7 @@ main,footer{position:relative;z-index:1}
 </div></details><button id="musicBtn" onclick="toggleMusic()">&#127925; Music: Off</button></div></nav></header>
 <main id="content">
 <div class="head"><h1>GARDEN OF WORLDS</h1><div class="credit">THE WEB NOVEL · by MR. TOFU</div></div>
+<div class="herovid" aria-hidden="true"></div>
 
 <section class="spotlight" aria-label="Spotlight: Archimedes">
 <div class="stitle">SPOTLIGHT · GOD OF ALL</div>
