@@ -149,7 +149,7 @@ main,footer{position:relative;z-index:1}
 <div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
 <div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
 <div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
-</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; The Gardener&rsquo;s Evening</button>
+</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; Music: Off</button>
 <main id="content"><div class="kicker">ACT III · THE EMPIRE</div><h1>Chapter 49 — The Shield</h1><div class="topnav"><a href="chapter48.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter50.html">Next chapter →</a></div><div class="chapmeta"><span>&#9201; ~34 min read</span><button class="bmbtn" data-bm="49" data-title="The Shield" data-url="chapter49.html" aria-pressed="false">&#128278; Bookmark this chapter</button></div>
 <p>The Emperor's door was not the largest door in the palace.</p>
 <p>Atom had passed larger ones all morning — the gate in the old sense, where people could be stopped; the bronze doors of the commendation hall, tall enough for a mounted man. This door, at the end of a short corridor of unadorned stone, was only a door. Dark wood, iron-banded, no carving, no gold. It looked like the door of a storehouse that expected weather.</p>
@@ -263,8 +263,17 @@ main,footer{position:relative;z-index:1}
 <p>It was not a portrait of a weapon. It was not a policy.</p>
 <p>It was a <em>warning</em>, hung over a capital by the only man who knew what it was warning <em>against</em> — and now there were two of them, and the second one was walking out under it with his bear at his shoulder and his word in the book, at the rate, in the open, toward a road that was about to become a war.</p>
 <p><em>End of Chapter 49</em></p>
-<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 49, \"t\": \"The Shield\", \"url\": \"chapter49.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(49)===-1){_rd.push(49);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter48.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter50.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><script>
-function toggleMusic(){window.open('music.mp3','_blank');}
+<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 49, \"t\": \"The Shield\", \"url\": \"chapter49.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(49)===-1){_rd.push(49);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter48.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter50.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><audio id="bgm" loop preload="none" src="music.mp3"></audio>
+<script>
+var bgm=document.getElementById('bgm'),mBtn=document.getElementById('musicBtn');
+function setBtn(){mBtn.innerHTML=bgm.paused?'&#127925; Music: Off':'&#127925; Music: On';}
+function toggleMusic(){if(bgm.paused){bgm.play();localStorage.setItem('gowmusic','on');}else{bgm.pause();localStorage.setItem('gowmusic','off');}setBtn();}
+var savedT=parseFloat(localStorage.getItem('gowmusicT')||'0');
+function saveT(){try{localStorage.setItem('gowmusicT',String(bgm.currentTime||0));}catch(e){}}
+setInterval(saveT,2000);window.addEventListener('pagehide',saveT);
+bgm.addEventListener('loadedmetadata',function(){if(savedT>0&&bgm.duration&&savedT<bgm.duration-1){try{bgm.currentTime=savedT;}catch(e){}}});
+if(localStorage.getItem('gowmusic')!=='off'){var p=bgm.play();if(p){p.then(setBtn).catch(function(){});}}
+bgm.addEventListener('play',setBtn);bgm.addEventListener('pause',setBtn);
 </script><script>
 (function(){
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}

@@ -149,7 +149,7 @@ main,footer{position:relative;z-index:1}
 <div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
 <div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
 <div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
-</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; The Gardener&rsquo;s Evening</button>
+</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; Music: Off</button>
 <main id="content"><div class="kicker">ACT II · THE GUILD</div><h1>Chapter 34 — The Gorilla Chooses</h1><div class="topnav"><a href="chapter33.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter35.html">Next chapter →</a></div><div class="chapmeta"><span>&#9201; ~42 min read</span><button class="bmbtn" data-bm="34" data-title="The Gorilla Chooses" data-url="chapter34.html" aria-pressed="false">&#128278; Bookmark this chapter</button></div>
 <p>Sebu charged for its welcome.</p>
 <p>There was a berth fee, a mooring fee, a fee for the harbour lines, and a fee for the clerk who explained the fees. Atom suspected there was also a charge concealed in the harbourmaster's courteous smile, though he never found its line in the tariff. The company paid what the board demanded, openly and at the posted rate, while Greed filled the harbour office doorway, Apolinario studied the tide tables as though checking a fellow professional's arithmetic, and Andres watched a clerk weigh a basket of fish, then the basket, then the fish again.</p>
@@ -343,8 +343,17 @@ main,footer{position:relative;z-index:1}
 <p>Atom stood at the rail with wind in his face, nineteen years old with the twentieth somewhere in the year coming, and Greed asleep below on a full stomach, and did not write anything at all, for once, in any book.</p>
 <p>Some sums you just stand inside, while the sea does them.</p>
 <p><em>End of Chapter 34</em></p>
-<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 34, \"t\": \"The Gorilla Chooses\", \"url\": \"chapter34.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(34)===-1){_rd.push(34);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter33.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter35.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><script>
-function toggleMusic(){window.open('music.mp3','_blank');}
+<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 34, \"t\": \"The Gorilla Chooses\", \"url\": \"chapter34.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(34)===-1){_rd.push(34);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter33.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter35.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><audio id="bgm" loop preload="none" src="music.mp3"></audio>
+<script>
+var bgm=document.getElementById('bgm'),mBtn=document.getElementById('musicBtn');
+function setBtn(){mBtn.innerHTML=bgm.paused?'&#127925; Music: Off':'&#127925; Music: On';}
+function toggleMusic(){if(bgm.paused){bgm.play();localStorage.setItem('gowmusic','on');}else{bgm.pause();localStorage.setItem('gowmusic','off');}setBtn();}
+var savedT=parseFloat(localStorage.getItem('gowmusicT')||'0');
+function saveT(){try{localStorage.setItem('gowmusicT',String(bgm.currentTime||0));}catch(e){}}
+setInterval(saveT,2000);window.addEventListener('pagehide',saveT);
+bgm.addEventListener('loadedmetadata',function(){if(savedT>0&&bgm.duration&&savedT<bgm.duration-1){try{bgm.currentTime=savedT;}catch(e){}}});
+if(localStorage.getItem('gowmusic')!=='off'){var p=bgm.play();if(p){p.then(setBtn).catch(function(){});}}
+bgm.addEventListener('play',setBtn);bgm.addEventListener('pause',setBtn);
 </script><script>
 (function(){
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}

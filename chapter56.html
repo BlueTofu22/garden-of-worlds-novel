@@ -149,7 +149,7 @@ main,footer{position:relative;z-index:1}
 <div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
 <div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
 <div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
-</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; The Gardener&rsquo;s Evening</button>
+</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; Music: Off</button>
 <main id="content"><div class="kicker">ACT III · THE EMPIRE</div><h1>Chapter 56 — The First Banner</h1><div class="topnav"><a href="chapter55.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter57.html">Next chapter →</a></div><div class="chapmeta"><span>&#9201; ~32 min read</span><button class="bmbtn" data-bm="56" data-title="The First Banner" data-url="chapter56.html" aria-pressed="false">&#128278; Bookmark this chapter</button></div>
 <p>The wardens began leaving their posts at first light, and they left them the way Boholia did everything that mattered: in order, without hurry, and better than they found them.</p>
 <p>Atom saw the first of it from the saddle station above the gorge, where URSUS had kept its pitch since the contract was renewed — <em>road-keeping and safe passage on the hill roads of Boholia, at the guild's own stated rate, counted in the open, as is the guild's custom</em>. The guild kept the road. It had taken eleven days to learn what that sentence weighed. The road was everyone's — that was the creed, older than the guild, older than Atom — and in Boholia, since the appointment, <em>everyone</em> had begun to arrive in two kinds, and both kinds used the road, and the guild fed both and guided both and charged neither a bent coin more than the rate, and some nights Atom lay awake doing the arithmetic of a creed built for weather and breakdowns, now asked to hold a kingdom.</p>
@@ -244,8 +244,17 @@ main,footer{position:relative;z-index:1}
 <p><em>We are here. We are keeping our own account now. Come up and ask.</em></p>
 <p>Atom walked his stretch of the road under it, and kept it, for everyone.</p>
 <p><em>End of Chapter 56</em></p>
-<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 56, \"t\": \"The First Banner\", \"url\": \"chapter56.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(56)===-1){_rd.push(56);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter55.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter57.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><script>
-function toggleMusic(){window.open('music.mp3','_blank');}
+<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 56, \"t\": \"The First Banner\", \"url\": \"chapter56.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(56)===-1){_rd.push(56);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter55.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter57.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><audio id="bgm" loop preload="none" src="music.mp3"></audio>
+<script>
+var bgm=document.getElementById('bgm'),mBtn=document.getElementById('musicBtn');
+function setBtn(){mBtn.innerHTML=bgm.paused?'&#127925; Music: Off':'&#127925; Music: On';}
+function toggleMusic(){if(bgm.paused){bgm.play();localStorage.setItem('gowmusic','on');}else{bgm.pause();localStorage.setItem('gowmusic','off');}setBtn();}
+var savedT=parseFloat(localStorage.getItem('gowmusicT')||'0');
+function saveT(){try{localStorage.setItem('gowmusicT',String(bgm.currentTime||0));}catch(e){}}
+setInterval(saveT,2000);window.addEventListener('pagehide',saveT);
+bgm.addEventListener('loadedmetadata',function(){if(savedT>0&&bgm.duration&&savedT<bgm.duration-1){try{bgm.currentTime=savedT;}catch(e){}}});
+if(localStorage.getItem('gowmusic')!=='off'){var p=bgm.play();if(p){p.then(setBtn).catch(function(){});}}
+bgm.addEventListener('play',setBtn);bgm.addEventListener('pause',setBtn);
 </script><script>
 (function(){
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
