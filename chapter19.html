@@ -149,7 +149,7 @@ main,footer{position:relative;z-index:1}
 <div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
 <div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
 <div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
-</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; The Gardener&rsquo;s Evening</button>
+</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; Music: Off</button>
 <main id="content"><div class="kicker">ACT II · THE GUILD</div><h1>Chapter 19 — Pedigree Weather</h1><div class="topnav"><a href="chapter18.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter20.html">Next chapter →</a></div><div class="chapmeta"><span>&#9201; ~32 min read</span><button class="bmbtn" data-bm="19" data-title="Pedigree Weather" data-url="chapter19.html" aria-pressed="false">&#128278; Bookmark this chapter</button></div>
 <p>The rain came to the valley the way money came to Luke's family: from above, in quantity, and with complete confidence that it belonged there.</p>
 <p>It rained for three days over Alaya and for three days over the high farms above the ford, and on the fourth morning the river — which in a dry month was a polite green thread a boy could step across in two places and a bear in one — stood up in its banks and remembered that it was, in fact, a river, with a river's opinions about roads, fences, livestock, and the arrangements of men.</p>
@@ -246,8 +246,17 @@ main,footer{position:relative;z-index:1}
 <p>Outside, the river went down an inch at a time toward being a polite green thread again; and downstream, at a lean-to in a poor village, a bear slept in the dry with a boy asleep against his shoulder; and the whole valley between them turned over in its sleep under the same weather, which fell on the papered and the unpapered alike, and asked them all, impartially, the only question it had ever asked:</p>
 <p><em>Where do you stand?</em></p>
 <p><em>End of Chapter 19</em></p>
-<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 19, \"t\": \"Pedigree Weather\", \"url\": \"chapter19.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(19)===-1){_rd.push(19);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter18.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter20.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><script>
-function toggleMusic(){window.open('music.mp3','_blank');}
+<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 19, \"t\": \"Pedigree Weather\", \"url\": \"chapter19.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(19)===-1){_rd.push(19);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter18.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter20.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><audio id="bgm" loop preload="none" src="music.mp3"></audio>
+<script>
+var bgm=document.getElementById('bgm'),mBtn=document.getElementById('musicBtn');
+function setBtn(){mBtn.innerHTML=bgm.paused?'&#127925; Music: Off':'&#127925; Music: On';}
+function toggleMusic(){if(bgm.paused){bgm.play();localStorage.setItem('gowmusic','on');}else{bgm.pause();localStorage.setItem('gowmusic','off');}setBtn();}
+var savedT=parseFloat(localStorage.getItem('gowmusicT')||'0');
+function saveT(){try{localStorage.setItem('gowmusicT',String(bgm.currentTime||0));}catch(e){}}
+setInterval(saveT,2000);window.addEventListener('pagehide',saveT);
+bgm.addEventListener('loadedmetadata',function(){if(savedT>0&&bgm.duration&&savedT<bgm.duration-1){try{bgm.currentTime=savedT;}catch(e){}}});
+if(localStorage.getItem('gowmusic')!=='off'){var p=bgm.play();if(p){p.then(setBtn).catch(function(){});}}
+bgm.addEventListener('play',setBtn);bgm.addEventListener('pause',setBtn);
 </script><script>
 (function(){
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}

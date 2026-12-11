@@ -149,7 +149,7 @@ main,footer{position:relative;z-index:1}
 <div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
 <div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
 <div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
-</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; The Gardener&rsquo;s Evening</button>
+</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; Music: Off</button>
 <main id="content"><div class="kicker">ACT II · THE GUILD</div><h1>Chapter 23 — The High Pass</h1><div class="topnav"><a href="chapter22.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter24.html">Next chapter →</a></div><div class="chapmeta"><span>&#9201; ~32 min read</span><button class="bmbtn" data-bm="23" data-title="The High Pass" data-url="chapter23.html" aria-pressed="false">&#128278; Bookmark this chapter</button></div>
 <p>The rider reached Alaya at dusk, on the first day of the worst week of the year, on a horse that had opinions about the weather and was losing the argument. He asked in the market, at volume, because he was too tired for manners — for the bear. Not <em>a</em> tamer. <em>The bear</em>, by description.</p>
 <p>The instructions had come from Iloila.</p>
@@ -325,8 +325,17 @@ main,footer{position:relative;z-index:1}
 <p>"Home," Atom said aloud — to the street, to the market, to the mountain, white and distant behind everything. "Together. And yes. There's food."</p>
 <p>The road went on. It always had. It just went, now, through country that had started to say their names ahead of them — and a boy and a bear walked down it at a bear's unhurried pace, toward a lean-to, a hearth, and a list with seven lines in it.</p>
 <p><em>End of Chapter 23</em></p>
-<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 23, \"t\": \"The High Pass\", \"url\": \"chapter23.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(23)===-1){_rd.push(23);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter22.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter24.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><script>
-function toggleMusic(){window.open('music.mp3','_blank');}
+<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 23, \"t\": \"The High Pass\", \"url\": \"chapter23.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(23)===-1){_rd.push(23);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><a href="chapter22.html">← Previous chapter</a><a href="index.html">Novel Home</a><a href="chapter24.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><audio id="bgm" loop preload="none" src="music.mp3"></audio>
+<script>
+var bgm=document.getElementById('bgm'),mBtn=document.getElementById('musicBtn');
+function setBtn(){mBtn.innerHTML=bgm.paused?'&#127925; Music: Off':'&#127925; Music: On';}
+function toggleMusic(){if(bgm.paused){bgm.play();localStorage.setItem('gowmusic','on');}else{bgm.pause();localStorage.setItem('gowmusic','off');}setBtn();}
+var savedT=parseFloat(localStorage.getItem('gowmusicT')||'0');
+function saveT(){try{localStorage.setItem('gowmusicT',String(bgm.currentTime||0));}catch(e){}}
+setInterval(saveT,2000);window.addEventListener('pagehide',saveT);
+bgm.addEventListener('loadedmetadata',function(){if(savedT>0&&bgm.duration&&savedT<bgm.duration-1){try{bgm.currentTime=savedT;}catch(e){}}});
+if(localStorage.getItem('gowmusic')!=='off'){var p=bgm.play();if(p){p.then(setBtn).catch(function(){});}}
+bgm.addEventListener('play',setBtn);bgm.addEventListener('pause',setBtn);
 </script><script>
 (function(){
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
