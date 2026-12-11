@@ -149,7 +149,7 @@ main,footer{position:relative;z-index:1}
 <div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
 <div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
 <div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
-</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; Music: Off</button>
+</div></details></div></nav><div id="progressBar"></div></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; The Gardener&rsquo;s Evening</button>
 <main id="content"><div class="kicker">ACT I · THE UNCHOSEN</div><h1>Chapter 1 — The Gardener and the Unchosen</h1><div class="topnav"><span></span><a href="index.html">Novel Home</a><a href="chapter2.html">Next chapter →</a></div><div class="chapmeta"><span>&#9201; ~31 min read</span><button class="bmbtn" data-bm="1" data-title="The Gardener and the Unchosen" data-url="chapter1.html" aria-pressed="false">&#128278; Bookmark this chapter</button></div>
 <p>Beyond space and time there is a garden.</p>
 <p>It does not sit above the clouds, because clouds are weather, and weather belongs to worlds. This place came before weather and will presumably be politely ignoring it long after. Light lay across it the way light lies across a summer morning in its first kind hour, and it showed no sign of intending to become any other sort of light at all.</p>
@@ -378,13 +378,8 @@ main,footer{position:relative;z-index:1}
 <p>Neither of them knew it was the beginning of anything.</p>
 <p>The gardener did. But he wasn't telling. He was just going to watch.</p>
 <p><em>End of Chapter 1</em></p>
-<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 1, \"t\": \"The Gardener and the Unchosen\", \"url\": \"chapter1.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(1)===-1){_rd.push(1);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><span></span><a href="index.html">Novel Home</a><a href="chapter2.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><audio id="bgm" loop preload="none" src="music.mp3"></audio>
-<script>
-var bgm=document.getElementById('bgm'),mBtn=document.getElementById('musicBtn');
-function setBtn(){mBtn.innerHTML=bgm.paused?'&#127925; Music: Off':'&#127925; Music: On';}
-function toggleMusic(){if(bgm.paused){bgm.play();localStorage.setItem('gowmusic','on');}else{bgm.pause();localStorage.setItem('gowmusic','off');}setBtn();}
-if(localStorage.getItem('gowmusic')==='on'){var p=bgm.play();if(p){p.then(setBtn).catch(function(){});}}
-bgm.addEventListener('play',setBtn);bgm.addEventListener('pause',setBtn);
+<hr /><script>try{localStorage.setItem('gowLastChapter',"{\"n\": 1, \"t\": \"The Gardener and the Unchosen\", \"url\": \"chapter1.html\"}");var _rd=JSON.parse(localStorage.getItem('gowRead')||'[]');if(_rd.indexOf(1)===-1){_rd.push(1);localStorage.setItem('gowRead',JSON.stringify(_rd));}}catch(e){}var pb=document.getElementById('progressBar');function updPB(){var h=document.documentElement;var mx=h.scrollHeight-h.clientHeight;pb.style.width=(mx>0?(h.scrollTop/mx)*100:0)+'%';}window.addEventListener('scroll',updPB,{passive:true});updPB();</script><div class="nav"><span></span><a href="index.html">Novel Home</a><a href="chapter2.html">Next chapter →</a></div></main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><script>
+function toggleMusic(){window.open('music.mp3','_blank');}
 </script><script>
 (function(){
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}

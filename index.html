@@ -149,20 +149,12 @@ main,footer{position:relative;z-index:1}
 <div class="rrow"><span class="rlabel">TEXT SIZE</span><div class="rbtns"><button class="rbtn" data-fs="-1" aria-label="Decrease text size">A&#8722;</button><button class="rbtn" data-fs="0" aria-label="Reset text size">A</button><button class="rbtn" data-fs="1" aria-label="Increase text size">A+</button></div></div>
 <div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
 <div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
-</div></details></div></nav></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; Music: Off</button>
+</div></details></div></nav></header><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; The Gardener&rsquo;s Evening</button>
 <main id="content">
 <div class="head"><h1>GARDEN OF WORLDS</h1><div class="credit">THE WEB NOVEL · by MR. TOFU</div></div>
-<div class="herovid"><button class="herochip" id="heroChip" onclick="toggleMusic()">&#127925; The Gardener's Evening &mdash; tap to play</button></div>
-<script>
-document.addEventListener('DOMContentLoaded',function(){var c=document.getElementById('heroChip'),a=document.getElementById('bgm');if(!c||!a)return;function sync(){c.innerHTML=a.paused?'&#127925; The Gardener’s Evening &mdash; tap to play':'&#127925; The Gardener’s Evening &mdash; playing';}a.addEventListener('play',sync);a.addEventListener('pause',sync);sync();});
-</script>
-</main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><audio id="bgm" loop preload="none" src="music.mp3"></audio>
-<script>
-var bgm=document.getElementById('bgm'),mBtn=document.getElementById('musicBtn');
-function setBtn(){mBtn.innerHTML=bgm.paused?'&#127925; Music: Off':'&#127925; Music: On';}
-function toggleMusic(){if(bgm.paused){bgm.play();localStorage.setItem('gowmusic','on');}else{bgm.pause();localStorage.setItem('gowmusic','off');}setBtn();}
-if(localStorage.getItem('gowmusic')==='on'){var p=bgm.play();if(p){p.then(setBtn).catch(function(){});}}
-bgm.addEventListener('play',setBtn);bgm.addEventListener('pause',setBtn);
+<div class="herovid"><button class="herochip" id="heroChip" onclick="toggleMusic()">&#127925; The Gardener's Evening &mdash; tap to open in its own tab</button></div>
+</main><footer>Story &amp; art direction: MR. TOFU</footer><button id="toTop" aria-label="Back to top">&#8593;</button><script>
+function toggleMusic(){window.open('music.mp3','_blank');}
 </script><script>
 (function(){
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
