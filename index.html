@@ -150,7 +150,7 @@ main,footer{position:relative;z-index:1}
 <div class="rrow"><span class="rlabel">FONT</span><div class="rbtns"><button class="rbtn" data-font-set="serif" aria-pressed="false">Serif</button><button class="rbtn" data-font-set="sans" aria-pressed="false">Sans</button></div></div>
 <div class="rrow"><span class="rlabel">SPACING</span><div class="rbtns"><button class="rbtn" data-lh-set="1.6" aria-pressed="false">Compact</button><button class="rbtn" data-lh-set="1.85" aria-pressed="false">Comfortable</button><button class="rbtn" data-lh-set="2.15" aria-pressed="false">Wide</button></div></div>
 </div></details><button id="musicBtn" onclick="toggleMusic()" title="The Gardener's Evening">&#127925; Music: Off</button></div></nav></header>
-<main id="content"></main><button id="toTop" aria-label="Back to top">&#8593;</button><audio id="bgm" loop preload="none" src="music.mp3"></audio>
+<button id="toTop" aria-label="Back to top">&#8593;</button><audio id="bgm" loop preload="none" src="music.mp3"></audio>
 <script>
 var bgm=document.getElementById('bgm'),mBtn=document.getElementById('musicBtn');
 function setBtn(){mBtn.innerHTML=bgm.paused?'&#127925; Music: Off':'&#127925; Music: On';}
