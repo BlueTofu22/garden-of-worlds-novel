@@ -227,5 +227,11 @@ vs.forEach(function(v){v.loop=true;v.muted=true;
 v.addEventListener('ended',function(){kick(v);});
 v.addEventListener('pause',function(){if(!document.hidden)kick(v);});});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)vs.forEach(kick);});
+/* Tap-anywhere start (Ye, 12 Dec 2026): strict browsers that block autoplay leave the
+   hero behind a native play button; the first tap/click anywhere is the user's gesture,
+   so kick the videos then. Passive listeners only — never preventDefault/stopPropagation,
+   so menu links and toggles behave exactly as before. */
+document.addEventListener('pointerdown',function(){vs.forEach(kick);},{passive:true});
+document.addEventListener('click',function(){vs.forEach(kick);},{passive:true});
 setInterval(function(){if(!document.hidden)vs.forEach(kick);},1000);})();
 </script></body></html>
