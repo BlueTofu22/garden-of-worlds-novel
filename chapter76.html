@@ -2,18 +2,18 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 76 — The Counting — Garden of Worlds Novel</title><meta property="og:type" content="website"><meta property="og:site_name" content="Garden of Worlds"><meta property="og:title" content="Chapter 76 — The Counting — Garden of Worlds Novel"><meta property="og:image" content="https://bluetofu22.github.io/garden-of-worlds-novel/archimedes-bg.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bluetofu22.github.io/garden-of-worlds-novel/archimedes-bg.jpg"><style>
 body{margin:0;background:#07090d;color:#e8e4d8;font-family:Georgia,'Times New Roman',serif}
-.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 16px;background:#0a0d12;border-bottom:1px solid #2c3a2e}
-.toolbar .brand{color:#c9a227;text-decoration:none;letter-spacing:3px;font-size:15px}
+.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:5px 14px;background:rgba(10,13,18,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #2c3a2e}
+.toolbar .brand{color:#c9a227;text-decoration:none;letter-spacing:3px;font-size:14px}
 .toolbar .tools{display:flex;gap:2px 10px;flex-wrap:wrap;align-items:center}
-.toolbar .tools a{color:#e8e4d8;text-decoration:none;font-size:14px;letter-spacing:1px;padding:11px 7px;display:inline-block}
+.toolbar .tools a{color:#e8e4d8;text-decoration:none;font-size:14px;letter-spacing:1px;padding:5px 7px;display:inline-block}
 .toolbar .tools a:hover{color:#c9a227}
 #musicBtn{position:fixed;right:14px;bottom:14px;z-index:50;background:rgba(10,13,18,.82);color:#b9b2a0;border:1px solid #2c3a2e;border-radius:999px;padding:7px 13px;font-family:Georgia,serif;font-size:12px;letter-spacing:1px;cursor:pointer}
 #musicBtn:hover{color:#c9a227;border-color:#c9a227}
 .chapmenu{position:relative}
-.chapmenu summary{cursor:pointer;list-style:none;color:#e8e4d8;font-size:14px;letter-spacing:1px;padding:11px 7px}
+.chapmenu summary{cursor:pointer;list-style:none;color:#e8e4d8;font-size:14px;letter-spacing:1px;padding:5px 7px}
 .chapmenu summary::-webkit-details-marker{display:none}
 .chapmenu summary:hover{color:#c9a227}
-.chapmenu .drop{position:absolute;right:0;top:calc(100% + 10px);background:#0d120c;border:1px solid #2c3a2e;min-width:270px;max-height:70vh;overflow:auto;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.chapmenu .drop{position:absolute;right:0;top:calc(100% + 10px);background:rgba(13,18,12,.82);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #2c3a2e;min-width:270px;max-height:70vh;overflow:auto;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .chapmenu .drop a{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid #22301f;font-size:14px;letter-spacing:0}
 .chapmenu .drop a:last-child{border-bottom:none}
 .chapmenu .drop a span{color:#7d7663;font-size:11px;letter-spacing:1px;white-space:nowrap}
@@ -53,7 +53,7 @@ html[data-theme="dark"]{--bg:#000000;--surface:#060606;--card:#0a0a0a;--mainbg:r
 html[data-theme="light"]{--bg:#f4efe3;--surface:#ece4cf;--card:#faf6ec;--mainbg:rgba(250,246,236,.95);--text:#2a2519;--body:#3a3320;--muted:#5d5646;--faint:#5d5646;--border:#c6ba9c;--accent:#8a6d1c;--accent-text:#fff8e7;--ov1:rgba(244,239,227,.50);--ov2:rgba(244,239,227,.74)}
 html[data-font="sans"]{--read-font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
 body{background:var(--bg);color:var(--text)}
-.toolbar{background:transparent;border-bottom-color:transparent;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.toolbar{background:color-mix(in srgb,var(--surface) 16%,transparent);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);border-bottom:1px solid color-mix(in srgb,var(--border) 35%,transparent);text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .toolbar .brand{color:var(--accent)}
 .toolbar .tools a{color:var(--text)}
 .toolbar .tools a:hover,.chapmenu summary:hover{color:var(--accent)}
@@ -63,7 +63,7 @@ body{background:var(--bg);color:var(--text)}
 .chapmenu .drop{background:color-mix(in srgb,var(--card) 42%,transparent);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border-color:var(--border)}
 .chapmenu .drop a{border-bottom-color:var(--border)}
 .chapmenu .drop a span{color:var(--faint)}
-.chapmenu .drop .acthead{color:var(--accent);background:var(--surface);border-bottom-color:var(--border)}
+.chapmenu .drop .acthead{color:var(--accent);background:color-mix(in srgb,var(--surface) 55%,transparent);border-bottom-color:var(--border)}
 main{background:var(--mainbg)}
 h1{color:var(--accent)}
 h3{color:var(--accent)}
@@ -93,7 +93,7 @@ footer{color:var(--faint)}
 .skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--accent);color:var(--accent-text);padding:12px 18px;font-size:15px;text-decoration:none}
 .skip:focus{left:10px;top:10px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.menubtn{display:none;background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-family:Georgia,serif;font-size:15px;letter-spacing:1px;cursor:pointer;min-height:44px}
+.menubtn{display:none;background:transparent;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 14px;font-family:Georgia,serif;font-size:15px;letter-spacing:1px;cursor:pointer;min-height:44px}
 .menubtn:hover{color:var(--accent);border-color:var(--accent)}
 .rdrop{min-width:300px;padding:14px}
 .rdrop .rrow{margin-bottom:12px}
